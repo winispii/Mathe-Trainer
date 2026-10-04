@@ -500,6 +500,31 @@
       #frac-app .answer-action { width:100%; }
       #frac-app .visual { height:330px; flex-basis:330px; }
     }
+    #conversion-app .conversion-content { padding: 24px; }
+    #conversion-app .conversion-settings { display: grid; gap: 20px; }
+    #conversion-app .conversion-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; }
+    #conversion-app .conversion-option { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; cursor: pointer; }
+    #conversion-app .conversion-option:has(input:checked) { border-color: var(--primary); background: #eff6ff; }
+    #conversion-app .conversion-task { margin-top: 22px; padding: 24px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; text-align: center; }
+    #conversion-app .conversion-prompt { margin: 0 0 10px; color: var(--muted); }
+    #conversion-app .conversion-expression { margin: 0 0 20px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+    #conversion-app .conversion-answer-row { display: flex; justify-content: center; gap: 10px; }
+    #conversion-app .conversion-answer { width: min(100%, 220px); padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    #conversion-app .conversion-stats { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    #conversion-app .conversion-stat { min-width: 110px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+    #conversion-app .conversion-stat strong, #conversion-app .conversion-stat span { display: block; }
+    #conversion-app .conversion-stat span { color: var(--muted); font-size: .88rem; }
+    #conversion-app .conversion-feedback { min-height: 1.5em; margin: 14px 0 0; font-weight: 700; }
+    #conversion-app .conversion-feedback.good { color: var(--good); }
+    #conversion-app .conversion-feedback.bad { color: var(--bad); }
+    @media (max-width: 560px) {
+      #conversion-app .conversion-content { padding: 18px; }
+      #conversion-app .conversion-task { padding: 20px 14px; }
+      #conversion-app .conversion-answer-row { flex-direction: column; }
+      #conversion-app .conversion-answer { width: 100%; }
+      #conversion-app .conversion-stats { gap: 8px; }
+      #conversion-app .conversion-stat { min-width: 0; flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -509,9 +534,10 @@
       <nav aria-label="Programmauswahl">
         <button class="nav-btn" type="button" data-view="fraction">Brüche</button>
         <button class="nav-btn active" type="button" data-view="arithmetic">Grundrechenarten</button>
-        <button class="nav-btn" type="button" data-view="rounding">Runden</button>
-        <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="numberline-calc">Rechnen am Zahlenstrahl</button>
+        <button class="nav-btn" type="button" data-view="rounding">Runden</button>
+        <button class="nav-btn" type="button" data-view="conversion">Umrechnungen</button>
+        <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
       </nav>
     </aside>
 
@@ -775,6 +801,54 @@
                 <div class="calculation-stat"><strong id="calculation-attempts">0</strong><span>Versuche</span></div>
               </div>
               <button class="calculation-next" id="calculation-reset" type="button" style="display:block;margin:16px auto 0;">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="conversion" class="app-panel">
+        <div class="card" id="conversion-app">
+          <header>
+            <h1>Umrechnungen</h1>
+            <p>Übe wichtige Größen und Einheiten. Gib das Ergebnis exakt an.</p>
+          </header>
+          <div class="conversion-content">
+            <div class="conversion-settings">
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="conversion-options">
+                  <label class="conversion-option"><input type="radio" name="conversion-level" value="1" checked> Stufe 1: eine Einheit weiter</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-level" value="2"> Stufe 2: auch mehrere Einheiten weiter</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Größe oder Aufgabenbündel</legend>
+                <div class="conversion-options">
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="length-time-money" checked> Zeit, Geld und Länge</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="mixed"> Gemischte Aufgaben</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="length"> Länge</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="time"> Zeit</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="money"> Geld (Euro)</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="area"> Fläche</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="volume"> Volumen</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="speed"> Geschwindigkeit</label>
+                  <label class="conversion-option"><input type="radio" name="conversion-dimension" value="mass"> Masse</label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="conversion-task">
+              <p class="conversion-prompt" id="conversion-prompt" aria-live="polite"></p>
+              <p class="conversion-expression" id="conversion-expression"></p>
+              <div class="conversion-answer-row">
+                <input class="conversion-answer" id="conversion-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl eingeben" aria-label="Umgerechneter Wert">
+                <button class="primary" id="conversion-check" type="button">Prüfen</button>
+                <button class="secondary" id="conversion-next" type="button">Neue Aufgabe</button>
+              </div>
+              <p class="conversion-feedback" id="conversion-feedback" aria-live="polite"></p>
+              <div class="conversion-stats" aria-label="Ergebnis">
+                <div class="conversion-stat"><strong id="conversion-score">0</strong><span>Richtig</span></div>
+                <div class="conversion-stat"><strong id="conversion-attempts">0</strong><span>Versuche</span></div>
+              </div>
+              <button class="secondary" id="conversion-reset" type="button" style="margin-top:16px;">Statistik zurücksetzen</button>
             </div>
           </div>
         </div>
@@ -1714,6 +1788,103 @@
         generateTask();
       });
       renderTicks();
+      generateTask();
+    })();
+
+    (() => {
+      const dimensions = {
+        length: { name: 'Länge', units: [['mm', 0.001], ['cm', 0.01], ['dm', 0.1], ['m', 1], ['km', 1000]] },
+        time: { name: 'Zeit', units: [['ms', 0.001], ['s', 1], ['min', 60], ['h', 3600], ['d', 86400]] },
+        money: { name: 'Geld', units: [['ct', 0.01], ['€', 1]] },
+        area: { name: 'Fläche', units: [['mm²', 1e-6], ['cm²', 1e-4], ['dm²', 0.01], ['m²', 1], ['a', 100], ['ha', 10000], ['km²', 1e6]] },
+        volume: { name: 'Volumen', units: [['mm³', 1e-9], ['cm³', 1e-6], ['ml', 1e-6], ['cl', 1e-5], ['dl', 1e-4], ['dm³', 0.001], ['l', 0.001], ['m³', 1], ['kl', 1]] },
+        speed: { name: 'Geschwindigkeit', units: [['km/h', 1 / 3.6], ['m/s', 1]] },
+        mass: { name: 'Masse', units: [['mg', 0.001], ['g', 1], ['kg', 1000], ['t', 1e6]] },
+      };
+      const bundle = ['time', 'money', 'length'];
+      const values = [1, 2, 3, 5, 10, 12, 15, 20, 25, 50, 75, 100, 120, 250, 500];
+      const answerEl = document.getElementById('conversion-answer');
+      const promptEl = document.getElementById('conversion-prompt');
+      const expressionEl = document.getElementById('conversion-expression');
+      const feedbackEl = document.getElementById('conversion-feedback');
+      const scoreEl = document.getElementById('conversion-score');
+      const attemptsEl = document.getElementById('conversion-attempts');
+      let level = 1;
+      let correct = 0;
+      let attempts = 0;
+      let expected = 0;
+      let answered = false;
+
+      const randomInt = max => Math.floor(Math.random() * max);
+      const format = value => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 8, useGrouping: false }).format(value);
+
+      function generateTask() {
+        const selected = document.querySelector('input[name="conversion-dimension"]:checked').value;
+        const available = selected === 'mixed' ? Object.keys(dimensions) : selected === 'length-time-money' ? bundle : [selected];
+        const key = available[randomInt(available.length)];
+        const dimension = dimensions[key];
+        const adjacentOnly = level === 1;
+        const fromIndex = randomInt(dimension.units.length);
+        const targets = dimension.units.map((_, index) => index).filter(index => index !== fromIndex && (!adjacentOnly || Math.abs(index - fromIndex) === 1));
+        const targetIndex = targets[randomInt(targets.length)];
+
+        const amount = key === 'time'
+          ? values[randomInt(values.length)] * 27
+          : key === 'speed' && dimension.units[fromIndex][0] === 'km/h'
+            ? values[randomInt(values.length)] * 18
+            : values[randomInt(values.length)];
+        const [fromUnit, fromFactor] = dimension.units[fromIndex];
+        const [targetUnit, targetFactor] = dimension.units[targetIndex];
+        expected = amount * fromFactor / targetFactor;
+        answered = false;
+        promptEl.textContent = `${dimension.name}: Wandle genau um.`;
+        expressionEl.textContent = `${format(amount)} ${fromUnit} = ? ${targetUnit}`;
+        answerEl.value = '';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'conversion-feedback';
+        answerEl.focus();
+      }
+
+      function checkAnswer() {
+        if (answered) return;
+        const input = answerEl.value.trim().replace(',', '.');
+        if (input === '' || !Number.isFinite(Number(input))) {
+          feedbackEl.textContent = 'Bitte gib eine gültige Zahl ein.';
+          feedbackEl.className = 'conversion-feedback bad';
+          answerEl.focus();
+          return;
+        }
+        attempts++;
+        answered = true;
+        const exactAnswer = Number(format(expected).replace(',', '.'));
+        if (Number(input) === exactAnswer) {
+          correct++;
+          feedbackEl.textContent = 'Richtig!';
+          feedbackEl.className = 'conversion-feedback good';
+        } else {
+          feedbackEl.textContent = `Noch nicht richtig. Die Lösung lautet ${format(expected)}.`;
+          feedbackEl.className = 'conversion-feedback bad';
+        }
+        scoreEl.textContent = String(correct);
+        attemptsEl.textContent = String(attempts);
+        window.setTimeout(generateTask, 1400);
+      }
+
+      document.querySelectorAll('input[name="conversion-level"]').forEach(input => input.addEventListener('change', event => {
+        level = Number(event.target.value);
+        generateTask();
+      }));
+      document.querySelectorAll('input[name="conversion-dimension"]').forEach(input => input.addEventListener('change', generateTask));
+      document.getElementById('conversion-check').addEventListener('click', checkAnswer);
+      document.getElementById('conversion-next').addEventListener('click', generateTask);
+      answerEl.addEventListener('keydown', event => { if (event.key === 'Enter') checkAnswer(); });
+      document.getElementById('conversion-reset').addEventListener('click', () => {
+        correct = 0;
+        attempts = 0;
+        scoreEl.textContent = '0';
+        attemptsEl.textContent = '0';
+        generateTask();
+      });
       generateTask();
     })();
   </script>
