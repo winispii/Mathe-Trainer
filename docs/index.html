@@ -175,7 +175,7 @@
     .hint { margin: 0; color: var(--muted); font-size: .93rem; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-top: 27px;
     }
@@ -218,7 +218,7 @@
     #frac-app .percent-strip-group { display:grid; gap:8px; }
     #frac-app .percent-strip-unit { position:relative; height:52px; border:3px solid #213c75; border-radius:8px; overflow:hidden; background:#fff; }
     #frac-app .percent-strip-unit-fill { position:absolute; left:0; top:0; bottom:0; background:#4b89f4; }
-    #frac-app .percent-strip-unit-lines { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(90deg,transparent 0,transparent calc(5% - 1px),rgba(33,60,117,.62) calc(5% - 1px),rgba(33,60,117,.62) 5%); }
+    #frac-app .percent-strip-unit-lines { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),rgba(33,60,117,.62) calc(10% - 1px),rgba(33,60,117,.62) 10%); }
     #frac-app .circle-model { width: min(225px,68vw); height:auto; overflow:visible; }
     #frac-app .circle-model.single-circle { width: min(420px,92%); }
     #frac-app .circle-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:center; justify-items:center; }
@@ -239,7 +239,7 @@
     #frac-app .feedback.bad { color:var(--bad); }
     #frac-app .hint { min-height:41px; margin:9px auto 0; color:var(--muted); font-size:.93rem; max-width:520px; }
     #frac-app #next { align-self:center; margin-top:auto; }
-    #frac-app .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:15px 0; }
+    #frac-app .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:15px 0; }
     #frac-app .stat { background:#f1f6ff; border-radius:10px; padding:12px 9px; text-align:center; }
     #frac-app .stat strong { display:block; color:#123a91; font-size:1.5rem; }
     #frac-app .stat span { color:var(--muted); font-size:.82rem; }
@@ -261,6 +261,162 @@
     #frac-app .rules { padding-left:20px; color:#344054; line-height:1.5; }
     #frac-app .example { background:#fff8e6; border-left:4px solid #f5b700; padding:11px 12px; border-radius:0 8px 8px 0; margin-top:13px; }
     #frac-app .hidden { display:none; }
+
+    #frac-arithmetic .frac-calc-body {
+      padding: 28px 32px 32px;
+    }
+    #frac-arithmetic .frac-calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      align-items: start;
+    }
+    #frac-arithmetic .frac-calc-card {
+      background: var(--panel);
+      border: 1px solid rgba(219, 228, 240, .85);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    #frac-arithmetic .frac-calc-modes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    #frac-arithmetic .frac-calc-mode {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    #frac-arithmetic .frac-calc-mode:has(input:checked) {
+      border-color: var(--primary);
+      background: #edf4ff;
+      color: #163d93;
+    }
+    #frac-arithmetic .frac-calc-mode input {
+      margin: 0;
+      accent-color: var(--primary);
+    }
+    #frac-arithmetic .frac-task-box {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      border: 2px dashed #bfd0ef;
+      border-radius: 14px;
+      background: #f9fbff;
+      margin-top: 18px;
+    }
+    #frac-arithmetic .frac-task {
+      font-size: clamp(2.1rem, 7vw, 4rem);
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+    #frac-arithmetic .frac-answer-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      width: min(100%, 440px);
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    #frac-arithmetic .frac-answer {
+      flex: 1 1 200px;
+      min-width: 180px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    #frac-arithmetic .frac-answer:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px #dbeafe;
+    }
+    #frac-arithmetic .frac-btn {
+      cursor: pointer;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+    }
+    #frac-arithmetic .frac-btn:hover { background: var(--primary-dark); }
+    #frac-arithmetic .frac-feedback {
+      min-height: 28px;
+      margin-top: 14px;
+      font-weight: 800;
+    }
+    #frac-arithmetic .frac-feedback.good { color: var(--good); }
+    #frac-arithmetic .frac-feedback.bad { color: var(--bad); }
+    #frac-arithmetic .frac-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    #frac-arithmetic .frac-stat {
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    #frac-arithmetic .frac-stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #123a91;
+    }
+    #frac-arithmetic .frac-stat span {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    #frac-arithmetic .frac-help {
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    #frac-arithmetic .frac-next {
+      width: 100%;
+      margin-top: 18px;
+      background: #edf4ff;
+      border: 1px solid #bfd0ef;
+      color: #173d8a;
+    }
+    #frac-arithmetic .frac-next:hover { background: #e2edff; }
+    #frac-arithmetic .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-size: clamp(1.1rem, 3vw, 2.2rem);
+      font-weight: 800;
+      vertical-align: middle;
+      margin: 0 .12em;
+    }
+    #frac-arithmetic .fraction .bar {
+      height: 3px;
+      width: 1.5em;
+      background: currentColor;
+      margin: 5px 0;
+      border-radius: 3px;
+    }
 
     #rounding .rounding-task {
       padding: 22px;
@@ -359,7 +515,7 @@
     #rounding .round-feedback { min-height: 30px; margin: 12px 0 12px; font-weight: 800; }
     #rounding .round-feedback.good { color: var(--good); }
     #rounding .round-feedback.bad { color: var(--bad); }
-    #rounding .round-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    #rounding .round-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
     #rounding .round-stat { padding: 15px 10px; border: 1px solid var(--border); border-radius: 14px; background: #f8fafc; text-align: center; }
     #rounding .round-stat b { display: block; font-size: 1.6rem; }
     #rounding .round-stat span { color: var(--muted); font-size: .85rem; }
@@ -401,7 +557,7 @@
     #numberline .numberline-feedback { min-height: 32px; margin: 14px 0 8px; text-align: center; font-weight: 800; }
     #numberline .numberline-feedback.good { color: var(--good); }
     #numberline .numberline-feedback.bad { color: var(--bad); }
-    #numberline .numberline-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 420px; margin: 20px auto 0; }
+    #numberline .numberline-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 560px; margin: 20px auto 0; }
     #numberline .numberline-stat { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; text-align: center; }
     #numberline .numberline-stat strong { display: block; font-size: 1.4rem; }
     #numberline .numberline-stat span { color: var(--muted); font-size: .88rem; }
@@ -446,7 +602,7 @@
     #numberline-calc .calculation-feedback { min-height: 32px; margin: 14px 0 8px; text-align: center; font-weight: 800; }
     #numberline-calc .calculation-feedback.good { color: var(--good); }
     #numberline-calc .calculation-feedback.bad { color: var(--bad); }
-    #numberline-calc .calculation-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 420px; margin: 20px auto 0; }
+    #numberline-calc .calculation-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 560px; margin: 20px auto 0; }
     #numberline-calc .calculation-stat { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; text-align: center; }
     #numberline-calc .calculation-stat strong { display: block; font-size: 1.4rem; }
     #numberline-calc .calculation-stat span { color: var(--muted); font-size: .88rem; }
@@ -510,7 +666,7 @@
     #conversion-app .conversion-expression { margin: 0 0 20px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
     #conversion-app .conversion-answer-row { display: flex; justify-content: center; gap: 10px; }
     #conversion-app .conversion-answer { width: min(100%, 220px); padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-    #conversion-app .conversion-stats { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    #conversion-app .conversion-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
     #conversion-app .conversion-stat { min-width: 110px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: white; }
     #conversion-app .conversion-stat strong, #conversion-app .conversion-stat span { display: block; }
     #conversion-app .conversion-stat span { color: var(--muted); font-size: .88rem; }
@@ -532,7 +688,8 @@
     <aside class="sidebar">
       <div class="brand">Mathe-Trainings</div>
       <nav aria-label="Programmauswahl">
-        <button class="nav-btn" type="button" data-view="fraction">Brüche</button>
+        <button class="nav-btn" type="button" data-view="fraction">Bruch-Darstellungen</button>
+        <button class="nav-btn" type="button" data-view="fraction-arithmetic">Bruchrechnen</button>
         <button class="nav-btn active" type="button" data-view="arithmetic">Grundrechenarten</button>
         <button class="nav-btn" type="button" data-view="numberline-calc">Rechnen am Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="rounding">Runden</button>
@@ -580,8 +737,9 @@
               <p class="hint">Tipp: Mit der Eingabetaste kannst du deine Antwort prüfen.</p>
               <div class="stats" aria-label="Statistik">
                 <div class="stat"><strong id="correct">0</strong><span>Richtig</span></div>
-                <div class="stat"><strong id="wrong">0</strong><span>Noch einmal üben</span></div>
-                <div class="stat"><strong id="solved">0</strong><span>Gelöste Aufgaben</span></div>
+                <div class="stat"><strong id="attempts">0</strong><span>Versuche</span></div>
+                <div class="stat"><strong id="streak">0</strong><span>Serie</span></div>
+                <div class="stat"><strong id="rate">0 %</strong><span>Quote</span></div>
               </div>
               <div class="actions"><button class="secondary" id="resetButton" type="button">Statistik zurücksetzen</button></div>
             </div>
@@ -592,7 +750,7 @@
       <section id="fraction" class="app-panel">
         <div class="card" id="frac-app">
           <header>
-            <h1>Brüche-Trainer</h1>
+            <h1>Bruch-Darstellungs-Trainer</h1>
             <p>Wandle zwischen Modellen, Brüchen, Prozenten und Dezimalzahlen um.</p>
           </header>
           <div class="grid" style="display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:start; padding:22px;">
@@ -632,11 +790,59 @@
                 <label class="mode"><input type="checkbox" id="frac-mixedTraining"> <span><strong>Gemischtes Training</strong><br><span class="small">Wechselt zufällig zwischen Anfangs- und Enddarstellungen.</span></span></label>
               </div>
               <h3 style="margin:18px 0 8px; font-size:1rem;">Ergebnis</h3>
-              <div class="stats"><div class="stat"><strong id="frac-correct">0</strong><span>richtig</span></div><div class="stat"><strong id="frac-total">0</strong><span>Aufgaben</span></div><div class="stat"><strong id="frac-rate">–</strong><span>Trefferquote</span></div></div>
+              <div class="stats"><div class="stat"><strong id="frac-correct">0</strong><span>Richtig</span></div><div class="stat"><strong id="frac-total">0</strong><span>Versuche</span></div><div class="stat"><strong id="frac-streak">0</strong><span>Serie</span></div><div class="stat"><strong id="frac-rate">0 %</strong><span>Quote</span></div></div>
               <div class="progress" aria-label="Lernfortschritt"><div id="frac-progressBar"></div></div>
               <p class="small" id="frac-progressText">Noch keine Aufgabe beantwortet.</p>
               <button id="frac-reset" class="secondary">Statistik zurücksetzen</button>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="fraction-arithmetic" class="app-panel">
+        <div class="card" id="frac-arithmetic">
+          <header>
+            <h1>Bruchrechnen</h1>
+            <p>Übe Addition, Subtraktion, Multiplikation und Division mit Brüchen.</p>
+          </header>
+          <div class="frac-calc-body">
+            <div class="frac-calc-grid">
+              <div class="frac-calc-card">
+                <h2 style="margin:0 0 12px;">Aufgabentyp</h2>
+                <div class="frac-calc-modes" aria-label="Aufgabentypen">
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="same-add" checked> Addition gleichnamiger Brüche</label>
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="same-sub"> Subtraktion gleichnamiger Brüche</label>
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="unlike-add"> Addition ungleichnamiger Brüche</label>
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="unlike-sub"> Subtraktion ungleichnamiger Brüche</label>
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="multiply"> Multiplikation von Brüchen</label>
+                  <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="divide"> Division von Brüchen</label>
+                  <label class="frac-calc-mode" style="grid-column:1 / -1;"><input type="radio" name="frac-calc-mode" value="mixed"> Gemischte Aufgaben</label>
+                </div>
+                <div class="frac-task-box">
+                  <div id="frac-calc-task" class="frac-task" aria-live="polite">1/2 + 1/2 = ?</div>
+                  <div class="frac-answer-row">
+                    <input id="frac-calc-answer" class="frac-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Bruch oder Zahl eingeben" aria-label="Bruchantwort">
+                    <button id="frac-calc-check" class="frac-btn" type="button">Prüfen</button>
+                  </div>
+                  <div id="frac-calc-feedback" class="frac-feedback" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <aside class="frac-calc-card">
+                <h2 style="margin:0 0 10px;">Statistik</h2>
+                <div class="frac-stats">
+                  <div class="frac-stat"><strong id="frac-calc-score">0</strong><span>Richtig</span></div>
+                  <div class="frac-stat"><strong id="frac-calc-attempts">0</strong><span>Versuche</span></div>
+                  <div class="frac-stat"><strong id="frac-calc-streak">0</strong><span>Serie</span></div>
+                  <div class="frac-stat"><strong id="frac-calc-rate">0 %</strong><span>Quote</span></div>
+                </div>
+                <p class="frac-help" style="margin-top:18px;">
+                  <strong>Tipp:</strong> Gib Brüche in normaler Bruchschreibweise oder als Dezimalzahl ein. Bei Division und Multiplikation wird das Ergebnis automatisch geprüft.
+                </p>
+                <button id="frac-calc-next" class="frac-btn frac-next" type="button">Nächste Aufgabe</button>
+                <button id="frac-calc-reset" class="secondary" type="button" style="width:100%; margin-top:12px;">Statistik zurücksetzen</button>
+              </aside>
+            </div>
           </div>
         </div>
       </section>
@@ -677,9 +883,10 @@
                 <div class="round-feedback" id="round-feedback"></div>
 
                 <div class="round-stats">
-                  <div class="round-stat"><b id="round-score">0</b><span>richtig</span></div>
-                  <div class="round-stat"><b id="round-tries">0</b><span>versucht</span></div>
+                  <div class="round-stat"><b id="round-score">0</b><span>Richtig</span></div>
+                  <div class="round-stat"><b id="round-tries">0</b><span>Versuche</span></div>
                   <div class="round-stat"><b id="round-streak">0</b><span>Serie</span></div>
+                  <div class="round-stat"><b id="round-rate">0 %</b><span>Quote</span></div>
                 </div>
 
                 <div class="round-history" id="round-history"></div>
@@ -738,6 +945,8 @@
               <div class="numberline-stats" aria-label="Ergebnis">
                 <div class="numberline-stat"><strong id="numberline-score">0</strong><span>Richtig</span></div>
                 <div class="numberline-stat"><strong id="numberline-attempts">0</strong><span>Versuche</span></div>
+                <div class="numberline-stat"><strong id="numberline-streak">0</strong><span>Serie</span></div>
+                <div class="numberline-stat"><strong id="numberline-rate">0 %</strong><span>Quote</span></div>
               </div>
               <button class="numberline-next" id="numberline-reset" type="button" style="display:block;margin:16px auto 0;">Statistik zurücksetzen</button>
             </div>
@@ -799,6 +1008,8 @@
               <div class="calculation-stats" aria-label="Ergebnis">
                 <div class="calculation-stat"><strong id="calculation-score">0</strong><span>Richtig</span></div>
                 <div class="calculation-stat"><strong id="calculation-attempts">0</strong><span>Versuche</span></div>
+                <div class="calculation-stat"><strong id="calculation-streak">0</strong><span>Serie</span></div>
+                <div class="calculation-stat"><strong id="calculation-rate">0 %</strong><span>Quote</span></div>
               </div>
               <button class="calculation-next" id="calculation-reset" type="button" style="display:block;margin:16px auto 0;">Statistik zurücksetzen</button>
             </div>
@@ -847,6 +1058,8 @@
               <div class="conversion-stats" aria-label="Ergebnis">
                 <div class="conversion-stat"><strong id="conversion-score">0</strong><span>Richtig</span></div>
                 <div class="conversion-stat"><strong id="conversion-attempts">0</strong><span>Versuche</span></div>
+                <div class="conversion-stat"><strong id="conversion-streak">0</strong><span>Serie</span></div>
+                <div class="conversion-stat"><strong id="conversion-rate">0 %</strong><span>Quote</span></div>
               </div>
               <button class="secondary" id="conversion-reset" type="button" style="margin-top:16px;">Statistik zurücksetzen</button>
             </div>
@@ -883,14 +1096,15 @@
     })();
 
     (() => {
-      const state = { level: 1, operation: 'all', answer: 0, correct: 0, wrong: 0, solved: 0, locked: false };
+      const state = { level: 1, operation: 'all', answer: 0, correct: 0, attempts: 0, streak: 0, locked: false };
       const taskEl = document.getElementById('task');
       const answerEl = document.getElementById('answer');
       const feedbackEl = document.getElementById('feedback');
       const levelInfoEl = document.getElementById('levelInfo');
       const correctEl = document.getElementById('correct');
-      const wrongEl = document.getElementById('wrong');
-      const solvedEl = document.getElementById('solved');
+      const attemptsEl = document.getElementById('attempts');
+      const streakEl = document.getElementById('streak');
+      const rateEl = document.getElementById('rate');
       const checkButton = document.getElementById('checkButton');
 
       const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -941,8 +1155,10 @@
 
       function updateStats() {
         correctEl.textContent = state.correct;
-        wrongEl.textContent = state.wrong;
-        solvedEl.textContent = state.solved;
+        attemptsEl.textContent = state.attempts;
+        streakEl.textContent = state.streak;
+        const rate = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
+        rateEl.textContent = `${rate} %`;
       }
 
       function checkAnswer() {
@@ -955,19 +1171,21 @@
           return;
         }
         const value = Number(input);
-        state.solved++;
+        state.attempts++;
         state.locked = true;
         if (Number.isInteger(value) && value === state.answer) {
           state.correct++;
+          state.streak++;
           feedbackEl.textContent = 'Richtig! Sehr gut.';
           feedbackEl.className = 'good';
+          updateStats();
+          window.setTimeout(createTask, 800);
         } else {
-          state.wrong++;
+          state.streak = 0;
           feedbackEl.textContent = `Noch nicht richtig. Die Lösung lautet ${state.answer}.`;
           feedbackEl.className = 'bad';
+          updateStats();
         }
-        updateStats();
-        window.setTimeout(createTask, 1250);
       }
 
       document.getElementById('levelButtons').addEventListener('click', event => {
@@ -993,8 +1211,8 @@
       answerEl.addEventListener('keydown', event => { if (event.key === 'Enter') checkAnswer(); });
       document.getElementById('resetButton').addEventListener('click', () => {
         state.correct = 0;
-        state.wrong = 0;
-        state.solved = 0;
+        state.attempts = 0;
+        state.streak = 0;
         updateStats();
         createTask();
       });
@@ -1043,6 +1261,7 @@
       let current = null;
       let score = Number(localStorage.getItem('bruchTrainerCorrect') || 0);
       let total = Number(localStorage.getItem('bruchTrainerTotal') || 0);
+      let streak = Number(localStorage.getItem('bruchTrainerStreak') || 0);
       let answered = false;
 
       const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -1154,7 +1373,7 @@
         }
 
         taskTitleEl.textContent = `${sourceLabels[source]} → ${targetLabels[target]}`;
-        promptEl.textContent = `Wandle die Anfangsdarstellung in ${targetLabels[target]} um.`;
+        promptEl.textContent = `Stelle als ${targetLabels[target]} dar.`;
         visualEl.innerHTML = html;
         helpEl.textContent = target === 'fraction'
           ? 'Gib den Anteil als Bruch an. Kürzen ist nicht erforderlich.'
@@ -1232,9 +1451,12 @@
 
         if (ok) {
           score++;
+          streak++;
           feedbackEl.textContent = 'Richtig! Sehr gut.';
           feedbackEl.className = 'feedback ok';
+          window.setTimeout(makeTask, 800);
         } else {
+          streak = 0;
           const solution = current.target === 'fraction'
             ? current.source === 'percentstrip'
               ? `${current.n}/${current.d} oder ${fmtPct(current.n, current.d)} %`
@@ -1248,10 +1470,12 @@
 
         localStorage.setItem('bruchTrainerCorrect', score);
         localStorage.setItem('bruchTrainerTotal', total);
+        localStorage.setItem('bruchTrainerStreak', streak);
         document.getElementById('frac-correct').textContent = score;
         document.getElementById('frac-total').textContent = total;
+        document.getElementById('frac-streak').textContent = streak;
         const rate = total ? Math.round((score / total) * 100) : 0;
-        document.getElementById('frac-rate').textContent = total ? rate + ' %' : '–';
+        document.getElementById('frac-rate').textContent = `${rate} %`;
         document.getElementById('frac-progressBar').style.width = rate + '%';
         document.getElementById('frac-progressText').textContent = total ? `${score} von ${total} Aufgaben richtig (${rate} %).` : 'Noch keine Aufgabe beantwortet.';
       }
@@ -1266,11 +1490,14 @@
         if (confirm('Möchtest du die Statistik wirklich zurücksetzen?')) {
           score = 0;
           total = 0;
+          streak = 0;
           localStorage.setItem('bruchTrainerCorrect', score);
           localStorage.setItem('bruchTrainerTotal', total);
+          localStorage.setItem('bruchTrainerStreak', streak);
           document.getElementById('frac-correct').textContent = score;
           document.getElementById('frac-total').textContent = total;
-          document.getElementById('frac-rate').textContent = '–';
+          document.getElementById('frac-streak').textContent = streak;
+          document.getElementById('frac-rate').textContent = '0 %';
           document.getElementById('frac-progressBar').style.width = '0%';
           document.getElementById('frac-progressText').textContent = 'Noch keine Aufgabe beantwortet.';
         }
@@ -1290,12 +1517,202 @@
 
       document.getElementById('frac-correct').textContent = score;
       document.getElementById('frac-total').textContent = total;
+      document.getElementById('frac-streak').textContent = streak;
       const initialRate = total ? Math.round((score / total) * 100) : 0;
-      document.getElementById('frac-rate').textContent = total ? initialRate + ' %' : '–';
+      document.getElementById('frac-rate').textContent = `${initialRate} %`;
       document.getElementById('frac-progressBar').style.width = total ? initialRate + '%' : '0%';
       document.getElementById('frac-progressText').textContent = total ? `${score} von ${total} Aufgaben richtig (${initialRate} %).` : 'Noch keine Aufgabe beantwortet.';
       updateRepresentationControls();
       makeTask();
+    })();
+
+    (() => {
+      const taskEl = document.getElementById('frac-calc-task');
+      const answerEl = document.getElementById('frac-calc-answer');
+      const feedbackEl = document.getElementById('frac-calc-feedback');
+      const scoreEl = document.getElementById('frac-calc-score');
+      const attemptsEl = document.getElementById('frac-calc-attempts');
+      const streakEl = document.getElementById('frac-calc-streak');
+      const modeInputs = document.querySelectorAll('input[name="frac-calc-mode"]');
+      let score = 0;
+      let attempts = 0;
+      let streak = 0;
+      let current = null;
+
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+      const reduceFraction = (n, d) => {
+        if (d === 0) return [0, 1];
+        const sign = d < 0 ? -1 : 1;
+        n *= sign;
+        d *= sign;
+        const g = gcd(n, d);
+        return [n / g, d / g];
+      };
+      const formatFraction = (n, d) => {
+        const [a, b] = reduceFraction(n, d);
+        if (b === 1) return String(a);
+        return `<span class="fraction" aria-label="${a} durch ${b}"><span>${a}</span><span class="bar"></span><span>${b}</span></span>`;
+      };
+      const fractionText = (n, d) => {
+        const [a, b] = reduceFraction(n, d);
+        return b === 1 ? String(a) : `${a}/${b}`;
+      };
+      const lcm = (a, b) => (a * b) / gcd(a, b);
+      const parseAnswer = raw => {
+        const s = raw.trim().replace(',', '.');
+        if (!s) return null;
+
+        const mixedMatch = s.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+        if (mixedMatch) {
+          const whole = Number(mixedMatch[1]);
+          const numerator = Number(mixedMatch[2]);
+          const denominator = Number(mixedMatch[3]);
+          if (!Number.isFinite(whole) || !Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator === 0) return null;
+          return whole + numerator / denominator;
+        }
+
+        const simple = s.replace(/\s+/g, '');
+        if (simple.includes('/')) {
+          const [num, den] = simple.split('/');
+          const numerator = Number(num);
+          const denominator = Number(den);
+          if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator === 0) return null;
+          return numerator / denominator;
+        }
+
+        const value = Number(simple);
+        if (!Number.isFinite(value)) return null;
+        return value;
+      };
+
+      function buildTask() {
+        const selectedMode = document.querySelector('input[name="frac-calc-mode"]:checked').value;
+        const mode = selectedMode === 'mixed'
+          ? ['same-add', 'same-sub', 'unlike-add', 'unlike-sub', 'multiply', 'divide'][randomInt(0, 5)]
+          : selectedMode;
+
+        let prompt = '';
+        let expectedValue = 0;
+
+        if (mode === 'same-add' || mode === 'same-sub') {
+          const denominator = randomInt(3, 12);
+          const first = randomInt(1, denominator - 1);
+          const second = randomInt(1, denominator - 1);
+          const operation = mode === 'same-add' ? '+' : '-';
+          const left = first;
+          const right = second;
+          const numerator = operation === '+' ? left + right : Math.max(left, right) - Math.min(left, right);
+          const leftText = formatFraction(left, denominator);
+          const rightText = formatFraction(right, denominator);
+          prompt = `${leftText} ${operation === '+' ? '+' : '-'} ${rightText} = ?`;
+          expectedValue = operation === '+' ? (left + right) / denominator : (Math.max(left, right) - Math.min(left, right)) / denominator;
+          current = { type: mode, expected: { n: numerator, d: denominator }, solutionText: formatFraction(numerator, denominator) };
+        }
+
+        if (mode === 'unlike-add' || mode === 'unlike-sub') {
+          const firstDenominator = randomInt(2, 9);
+          const secondDenominator = randomInt(2, 9);
+          const firstNumerator = randomInt(1, firstDenominator - 1);
+          const secondNumerator = randomInt(1, secondDenominator - 1);
+          const denominator = lcm(firstDenominator, secondDenominator);
+          const leftTotal = firstNumerator * (denominator / firstDenominator);
+          const rightTotal = secondNumerator * (denominator / secondDenominator);
+          const operation = mode === 'unlike-add' ? '+' : '-';
+          const totalNumerator = operation === '+' ? leftTotal + rightTotal : Math.max(leftTotal, rightTotal) - Math.min(leftTotal, rightTotal);
+          const leftText = formatFraction(firstNumerator, firstDenominator);
+          const rightText = formatFraction(secondNumerator, secondDenominator);
+          prompt = `${leftText} ${operation === '+' ? '+' : '-'} ${rightText} = ?`;
+          expectedValue = operation === '+' ? totalNumerator / denominator : (Math.max(leftTotal, rightTotal) - Math.min(leftTotal, rightTotal)) / denominator;
+          current = { type: mode, expected: { n: totalNumerator, d: denominator }, solutionText: formatFraction(totalNumerator, denominator) };
+        }
+
+        if (mode === 'multiply') {
+          const firstDenominator = randomInt(2, 9);
+          const secondDenominator = randomInt(2, 9);
+          const firstNumerator = randomInt(1, firstDenominator - 1);
+          const secondNumerator = randomInt(1, secondDenominator - 1);
+          const numerator = firstNumerator * secondNumerator;
+          const denominator = firstDenominator * secondDenominator;
+          prompt = `${formatFraction(firstNumerator, firstDenominator)} · ${formatFraction(secondNumerator, secondDenominator)} = ?`;
+          expectedValue = numerator / denominator;
+          current = { type: 'multiply', expected: { n: numerator, d: denominator }, solutionText: formatFraction(numerator, denominator) };
+        }
+
+        if (mode === 'divide') {
+          let secondNumerator = randomInt(1, 8);
+          let secondDenominator = randomInt(2, 9);
+          while (secondNumerator === 0) secondNumerator = randomInt(1, 8);
+          const firstDenominator = randomInt(2, 9);
+          const firstNumerator = randomInt(1, firstDenominator - 1);
+          const numerator = firstNumerator * secondDenominator;
+          const denominator = firstDenominator * secondNumerator;
+          prompt = `${formatFraction(firstNumerator, firstDenominator)} : ${formatFraction(secondNumerator, secondDenominator)} = ?`;
+          expectedValue = numerator / denominator;
+          current = { type: 'divide', expected: { n: numerator, d: denominator }, solutionText: formatFraction(numerator, denominator) };
+        }
+
+        taskEl.innerHTML = prompt;
+        answerEl.value = '';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'frac-feedback';
+        answerEl.focus();
+        current.expectedValue = expectedValue;
+      }
+
+      function updateStats() {
+        scoreEl.textContent = String(score);
+        attemptsEl.textContent = String(attempts);
+        streakEl.textContent = String(streak);
+        const rate = attempts ? Math.round((score / attempts) * 100) : 0;
+        const rateEl = document.getElementById('frac-calc-rate');
+        rateEl.textContent = `${rate} %`;
+      }
+
+      function checkAnswer() {
+        if (!current) return;
+        const raw = answerEl.value;
+        const parsed = parseAnswer(raw);
+
+        if (parsed === null) {
+          feedbackEl.textContent = 'Bitte gib eine gültige Zahl oder einen Bruch ein, z. B. 3/4 oder 0,75.';
+          feedbackEl.className = 'frac-feedback bad';
+          return;
+        }
+
+        attempts++;
+        const correct = Math.abs(parsed - current.expectedValue) < 1e-9;
+
+        if (correct) {
+          score++;
+          streak++;
+          feedbackEl.textContent = 'Richtig!';
+          feedbackEl.className = 'frac-feedback good';
+          updateStats();
+          window.setTimeout(buildTask, 800);
+        } else {
+          streak = 0;
+          feedbackEl.innerHTML = `Nicht ganz richtig. Die Lösung ist ${current.solutionText}.`;
+          feedbackEl.className = 'frac-feedback bad';
+          updateStats();
+        }
+      }
+
+      answerEl.addEventListener('keydown', event => { if (event.key === 'Enter') checkAnswer(); });
+      document.getElementById('frac-calc-check').addEventListener('click', checkAnswer);
+      document.getElementById('frac-calc-next').addEventListener('click', buildTask);
+      document.getElementById('frac-calc-reset').addEventListener('click', () => {
+        score = 0;
+        attempts = 0;
+        streak = 0;
+        updateStats();
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'frac-feedback';
+        buildTask();
+      });
+      modeInputs.forEach(input => input.addEventListener('change', buildTask));
+      updateStats();
+      buildTask();
     })();
 
     (() => {
@@ -1307,6 +1724,7 @@
       const scoreEl = document.getElementById('round-score');
       const triesEl = document.getElementById('round-tries');
       const streakEl = document.getElementById('round-streak');
+      const rateEl = document.getElementById('round-rate');
       const historyEl = document.getElementById('round-history');
       const commaToggle = document.getElementById('round-commaToggle');
 
@@ -1385,16 +1803,22 @@
           streak++;
           feedbackEl.textContent = 'Richtig!';
           feedbackEl.className = 'round-feedback good';
+          scoreEl.textContent = score;
+          triesEl.textContent = tries;
+          streakEl.textContent = streak;
+          rateEl.textContent = `${tries ? Math.round((score / tries) * 100) : 0} %`;
+          addHistory(ok, answerEl.value);
+          window.setTimeout(generateTask, 800);
         } else {
           streak = 0;
           feedbackEl.textContent = `Falsch. Richtig ist ${formatNumber(current.answer)}.`;
           feedbackEl.className = 'round-feedback bad';
+          scoreEl.textContent = score;
+          triesEl.textContent = tries;
+          streakEl.textContent = streak;
+          rateEl.textContent = `${tries ? Math.round((score / tries) * 100) : 0} %`;
+          addHistory(ok, answerEl.value);
         }
-
-        scoreEl.textContent = score;
-        triesEl.textContent = tries;
-        streakEl.textContent = streak;
-        addHistory(ok, answerEl.value);
       }
 
       document.getElementById('round-checkBtn').addEventListener('click', check);
@@ -1406,6 +1830,7 @@
         scoreEl.textContent = '0';
         triesEl.textContent = '0';
         streakEl.textContent = '0';
+        rateEl.textContent = '0 %';
         history.length = 0;
         historyEl.innerHTML = '';
         feedbackEl.textContent = '';
@@ -1429,9 +1854,12 @@
       const feedbackEl = document.getElementById('numberline-feedback');
       const scoreEl = document.getElementById('numberline-score');
       const attemptsEl = document.getElementById('numberline-attempts');
+      const streakEl = document.getElementById('numberline-streak');
+      const rateEl = document.getElementById('numberline-rate');
       let current = { mode: 'read', answer: 0 };
       let score = 0;
       let attempts = 0;
+      let streak = 0;
       let answered = false;
 
       const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1514,14 +1942,19 @@
         attempts++;
         if (correct) {
           score++;
+          streak++;
           feedbackEl.textContent = 'Richtig!';
           feedbackEl.className = 'numberline-feedback good';
         } else {
+          streak = 0;
           feedbackEl.textContent = `Noch nicht richtig. Gesucht war ${formatNumber(current.answer)}.`;
           feedbackEl.className = 'numberline-feedback bad';
         }
         scoreEl.textContent = score;
         attemptsEl.textContent = attempts;
+        streakEl.textContent = streak;
+        rateEl.textContent = `${attempts ? Math.round((score / attempts) * 100) : 0} %`;
+        if (correct) window.setTimeout(generateTask, 800);
       }
 
       modeInputs.forEach(input => input.addEventListener('change', generateTask));
@@ -1532,8 +1965,11 @@
       document.getElementById('numberline-reset').addEventListener('click', () => {
         score = 0;
         attempts = 0;
+        streak = 0;
         scoreEl.textContent = '0';
         attemptsEl.textContent = '0';
+        streakEl.textContent = '0';
+        rateEl.textContent = '0 %';
         feedbackEl.textContent = '';
         feedbackEl.className = 'numberline-feedback';
         generateTask();
@@ -1559,9 +1995,12 @@
       const feedbackEl = document.getElementById('calculation-feedback');
       const scoreEl = document.getElementById('calculation-score');
       const attemptsEl = document.getElementById('calculation-attempts');
+      const streakEl = document.getElementById('calculation-streak');
+      const rateEl = document.getElementById('calculation-rate');
       let current = null;
       let score = 0;
       let attempts = 0;
+      let streak = 0;
       let answered = false;
       let selectedDirection = null;
 
@@ -1749,22 +2188,29 @@
         const correct = mathCorrect && directionCorrect;
         if (correct) {
           score++;
+          streak++;
           feedbackEl.textContent = 'Richtig!';
           feedbackEl.className = 'calculation-feedback good';
         } else if (mathCorrect && !directionCorrect) {
+          streak = 0;
           feedbackEl.textContent = `Der Pfeil zeigt nach ${expectedDirection() === 'left' ? 'links' : 'rechts'}.`;
           feedbackEl.className = 'calculation-feedback bad';
-        } else if (current.mode === 'draw') {
-          feedbackEl.textContent = current.operator === '×'
-            ? `Die Sprünge sollen bei ${formatNumber(current.result)} enden.`
-            : `Der Pfeil soll von ${formatNumber(current.start)} nach ${formatNumber(current.result)} gehen.`;
-          feedbackEl.className = 'calculation-feedback bad';
         } else {
-          feedbackEl.textContent = `Eine passende Rechnung lautet ${formatExpression(true)}.`;
+          streak = 0;
+          if (current.mode === 'draw') {
+            feedbackEl.textContent = current.operator === '×'
+              ? `Die Sprünge sollen bei ${formatNumber(current.result)} enden.`
+              : `Der Pfeil soll von ${formatNumber(current.start)} nach ${formatNumber(current.result)} gehen.`;
+          } else {
+            feedbackEl.textContent = `Eine passende Rechnung lautet ${formatExpression(true)}.`;
+          }
           feedbackEl.className = 'calculation-feedback bad';
         }
         scoreEl.textContent = String(score);
         attemptsEl.textContent = String(attempts);
+        streakEl.textContent = String(streak);
+        rateEl.textContent = `${attempts ? Math.round((score / attempts) * 100) : 0} %`;
+        if (correct) window.setTimeout(generateTask, 800);
       }
 
       modeInputs.forEach(input => input.addEventListener('change', generateTask));
@@ -1783,8 +2229,11 @@
       document.getElementById('calculation-reset').addEventListener('click', () => {
         score = 0;
         attempts = 0;
+        streak = 0;
         scoreEl.textContent = '0';
         attemptsEl.textContent = '0';
+        streakEl.textContent = '0';
+        rateEl.textContent = '0 %';
         generateTask();
       });
       renderTicks();
@@ -1809,9 +2258,12 @@
       const feedbackEl = document.getElementById('conversion-feedback');
       const scoreEl = document.getElementById('conversion-score');
       const attemptsEl = document.getElementById('conversion-attempts');
+      const streakEl = document.getElementById('conversion-streak');
+      const rateEl = document.getElementById('conversion-rate');
       let level = 1;
       let correct = 0;
       let attempts = 0;
+      let streak = 0;
       let expected = 0;
       let answered = false;
 
@@ -1859,15 +2311,19 @@
         const exactAnswer = Number(format(expected).replace(',', '.'));
         if (Number(input) === exactAnswer) {
           correct++;
+          streak++;
           feedbackEl.textContent = 'Richtig!';
           feedbackEl.className = 'conversion-feedback good';
         } else {
+          streak = 0;
           feedbackEl.textContent = `Noch nicht richtig. Die Lösung lautet ${format(expected)}.`;
           feedbackEl.className = 'conversion-feedback bad';
         }
         scoreEl.textContent = String(correct);
         attemptsEl.textContent = String(attempts);
-        window.setTimeout(generateTask, 1400);
+        streakEl.textContent = String(streak);
+        rateEl.textContent = `${attempts ? Math.round((correct / attempts) * 100) : 0} %`;
+        if (Number(input) === exactAnswer) window.setTimeout(generateTask, 800);
       }
 
       document.querySelectorAll('input[name="conversion-level"]').forEach(input => input.addEventListener('change', event => {
@@ -1881,8 +2337,11 @@
       document.getElementById('conversion-reset').addEventListener('click', () => {
         correct = 0;
         attempts = 0;
+        streak = 0;
         scoreEl.textContent = '0';
         attemptsEl.textContent = '0';
+        streakEl.textContent = '0';
+        rateEl.textContent = '0 %';
         generateTask();
       });
       generateTask();
