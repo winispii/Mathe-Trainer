@@ -1554,6 +1554,8 @@
         if (b === 1) return String(a);
         return `<span class="fraction" aria-label="${a} durch ${b}"><span>${a}</span><span class="bar"></span><span>${b}</span></span>`;
       };
+      const formatFractionUnreduced = (n, d) =>
+        `<span class="fraction" aria-label="${n} durch ${d}"><span>${n}</span><span class="bar"></span><span>${d}</span></span>`;
       const fractionText = (n, d) => {
         const [a, b] = reduceFraction(n, d);
         return b === 1 ? String(a) : `${a}/${b}`;
@@ -1603,8 +1605,8 @@
           const left = first;
           const right = second;
           const numerator = operation === '+' ? left + right : Math.max(left, right) - Math.min(left, right);
-          const leftText = formatFraction(left, denominator);
-          const rightText = formatFraction(right, denominator);
+          const leftText = formatFractionUnreduced(left, denominator);
+          const rightText = formatFractionUnreduced(right, denominator);
           prompt = `${leftText} ${operation === '+' ? '+' : '-'} ${rightText} = ?`;
           expectedValue = operation === '+' ? (left + right) / denominator : (Math.max(left, right) - Math.min(left, right)) / denominator;
           current = { type: mode, expected: { n: numerator, d: denominator }, solutionText: formatFraction(numerator, denominator) };
