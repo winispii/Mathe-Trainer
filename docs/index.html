@@ -1604,11 +1604,11 @@
           const operation = mode === 'same-add' ? '+' : '-';
           const left = first;
           const right = second;
-          const numerator = operation === '+' ? left + right : Math.max(left, right) - Math.min(left, right);
+          const numerator = operation === '+' ? left + right : left - right;
           const leftText = formatFractionUnreduced(left, denominator);
           const rightText = formatFractionUnreduced(right, denominator);
           prompt = `${leftText} ${operation === '+' ? '+' : '-'} ${rightText} = ?`;
-          expectedValue = operation === '+' ? (left + right) / denominator : (Math.max(left, right) - Math.min(left, right)) / denominator;
+          expectedValue = operation === '+' ? (left + right) / denominator : (left - right) / denominator;
           current = { type: mode, expected: { n: numerator, d: denominator }, solutionText: formatFraction(numerator, denominator) };
         }
 
@@ -1621,11 +1621,11 @@
           const leftTotal = firstNumerator * (denominator / firstDenominator);
           const rightTotal = secondNumerator * (denominator / secondDenominator);
           const operation = mode === 'unlike-add' ? '+' : '-';
-          const totalNumerator = operation === '+' ? leftTotal + rightTotal : Math.max(leftTotal, rightTotal) - Math.min(leftTotal, rightTotal);
+          const totalNumerator = operation === '+' ? leftTotal + rightTotal : leftTotal - rightTotal;
           const leftText = formatFraction(firstNumerator, firstDenominator);
           const rightText = formatFraction(secondNumerator, secondDenominator);
           prompt = `${leftText} ${operation === '+' ? '+' : '-'} ${rightText} = ?`;
-          expectedValue = operation === '+' ? totalNumerator / denominator : (Math.max(leftTotal, rightTotal) - Math.min(leftTotal, rightTotal)) / denominator;
+          expectedValue = totalNumerator / denominator;
           current = { type: mode, expected: { n: totalNumerator, d: denominator }, solutionText: formatFraction(totalNumerator, denominator) };
         }
 
