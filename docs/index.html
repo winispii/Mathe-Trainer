@@ -730,6 +730,9 @@
     #linear-functions .linear-mode:has(input:checked) { border-color: var(--primary); background: #eff6ff; color: #173e91; }
     #linear-functions .linear-mode input, #linear-functions .linear-triangle-toggle input { margin: 0; accent-color: var(--primary); }
     #linear-functions .linear-triangle-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 9px; background: #fff; cursor: pointer; font-weight: 650; }
+    #linear-functions .linear-run-control { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: -6px auto 14px; padding: 0 10px; }
+    #linear-functions .linear-run-control input { flex: 1; min-width: 120px; accent-color: var(--primary); }
+    #linear-functions .linear-run-control output { display: inline-block; min-width: 1.5em; font-weight: 800; }
     #linear-functions .linear-prompt { min-height: 32px; margin: 0 0 8px; text-align: center; font-size: 1.1rem; font-weight: 750; }
     #linear-functions .linear-equation { min-height: 38px; margin: 0 0 10px; text-align: center; font-size: 1.55rem; font-weight: 800; color: #173e91; }
     #linear-functions .linear-board { max-width: 560px; margin: 0 auto; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f8fafc; }
@@ -833,6 +836,8 @@
       #linear-functions .linear-answer-row { flex-direction: column; align-items: stretch; }
       #linear-functions .linear-check, #linear-functions .linear-next { width: 100%; }
       #linear-functions .linear-stats { gap: 8px; }
+      #linear-functions .linear-run-control { flex-wrap: wrap; }
+      #linear-functions .linear-run-control input { flex-basis: 100%; }
       #quadratic-functions .quadratic-body { padding: 22px 18px; }
       #quadratic-functions .quadratic-answer-row { flex-direction: column; align-items: stretch; }
       #quadratic-functions .quadratic-check, #quadratic-functions .quadratic-next { width: 100%; }
@@ -1240,6 +1245,10 @@
                 </div>
               </fieldset>
               <label class="linear-triangle-toggle" id="linear-triangle-control"><input id="linear-triangle-toggle" type="checkbox"> Steigungsdreieck anzeigen</label>
+              <label class="linear-run-control" id="linear-run-control" hidden>
+                <span>Waagerechte Strecke Δx: <output id="linear-triangle-run-value">1</output></span>
+                <input id="linear-triangle-run" type="range" min="1" max="10" step="1" value="1" aria-label="Waagerechte Länge des Steigungsdreiecks">
+              </label>
               <p class="linear-prompt" id="linear-prompt" aria-live="polite"></p>
               <p class="linear-equation" id="linear-equation" hidden></p>
               <div class="linear-board">
@@ -2759,6 +2768,9 @@
       const hint = document.getElementById('linear-hint');
       const triangleToggle = document.getElementById('linear-triangle-toggle');
       const triangleControl = document.getElementById('linear-triangle-control');
+      const triangleRunControl = document.getElementById('linear-run-control');
+      const triangleRunInput = document.getElementById('linear-triangle-run');
+      const triangleRunValue = document.getElementById('linear-triangle-run-value');
       const coefficients = document.getElementById('linear-coefficients');
       const slopeInput = document.getElementById('linear-slope');
       const interceptInput = document.getElementById('linear-intercept');
@@ -2768,9 +2780,8 @@
       const streakEl = document.getElementById('linear-streak');
       const rateEl = document.getElementById('linear-rate');
       const randomInt = max => Math.floor(Math.random() * max);
-      const slopes = [-2, -1, -0.5, 0, 0.5, 1, 2];
+      const slopes = [-8, -6, -4, -3, -2, -1, -0.5, 0, 0.5, 1, 2, 3, 4, 6, 8];
       const center = 250;
-      const scale = 42;
       let current = null;
       let points = [];
       let answered = false;
@@ -2780,8 +2791,28 @@
       let streak = 0;
       let taskId = 0;
 
-      const graphX = x => center + x * scale;
-      const graphY = y => center - y * scale;
+      function axisConfig() {
+        let extent = 5;
+        if (current) {
+          const run = current.mode === 'read' && triangleToggle.checked ? Number(triangleRunInput.value) : 1;
+          const startX = -Math.floor(run / 2);
+          const endX = startX + run;
+          extent = Math.max(
+            extent,
+            Math.abs(startX),
+            Math.abs(endX),
+            Math.abs(current.m * startX + current.b),
+            Math.abs(current.m * endX + current.b)
+          );
+        }
+        const paddedExtent = extent <= 5 ? 5 : extent * 1.15;
+        const step = paddedExtent <= 5 ? 1 : Math.max(1, Math.ceil(paddedExtent / 5));
+        const limit = Math.ceil(paddedExtent / step) * step;
+        return { limit, step };
+      }
+
+      const graphX = x => center + x * (210 / axisConfig().limit);
+      const graphY = y => center - y * (210 / axisConfig().limit);
       const formatNumber = value => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2, useGrouping: false }).format(value);
 
       function formatSlope(value) {
@@ -2808,7 +2839,8 @@
 
       function baseGraph() {
         let markup = '';
-        for (let value = -5; value <= 5; value++) {
+        const { limit, step } = axisConfig();
+        for (let value = -limit; value <= limit; value += step) {
           const position = graphX(value);
           const vertical = graphY(value);
           markup += `<line class="linear-grid" x1="${position}" y1="40" x2="${position}" y2="460"></line>`;
@@ -2827,14 +2859,15 @@
 
       function lineMarkup(m, b, className, dashed = false) {
         const intersections = [];
-        for (const x of [-5, 5]) {
+        const { limit } = axisConfig();
+        for (const x of [-limit, limit]) {
           const y = m * x + b;
-          if (y >= -5 && y <= 5) intersections.push({ x, y });
+          if (y >= -limit && y <= limit) intersections.push({ x, y });
         }
         if (m !== 0) {
-          for (const y of [-5, 5]) {
+          for (const y of [-limit, limit]) {
             const x = (y - b) / m;
-            if (x >= -5 && x <= 5) intersections.push({ x, y });
+            if (x >= -limit && x <= limit) intersections.push({ x, y });
           }
         }
         const distinct = intersections.filter((point, index) =>
@@ -2848,27 +2881,23 @@
 
       function triangleMarkup() {
         if (!triangleToggle.checked || current.mode !== 'read') return '';
-        const run = Math.abs(current.m) === 0.5 ? 2 : 1;
-        let startX = null;
-        for (let x = -4; x <= 4 - run; x++) {
-          const y1 = current.m * x + current.b;
-          const y2 = current.m * (x + run) + current.b;
-          if (Math.abs(y1) <= 4.4 && Math.abs(y2) <= 4.4) {
-            startX = x;
-            break;
-          }
-        }
-        if (startX === null) return '';
+        const run = Number(triangleRunInput.value);
+        const startX = -Math.floor(run / 2);
+        const endX = startX + run;
+        const startY = current.m * startX + current.b;
+        const endY = current.m * endX + current.b;
+        const { limit } = axisConfig();
+        if (Math.abs(startY) > limit || Math.abs(endY) > limit) return '';
         const x1 = graphX(startX);
-        const x2 = graphX(startX + run);
-        const y1 = graphY(current.m * startX + current.b);
-        const y2 = graphY(current.m * (startX + run) + current.b);
+        const x2 = graphX(endX);
+        const y1 = graphY(startY);
+        const y2 = graphY(endY);
         const rise = current.m * run;
         const middleX = (x1 + x2) / 2;
         const middleY = (y1 + y2) / 2;
         return `<polygon class="linear-triangle" points="${x1},${y1} ${x2},${y1} ${x2},${y2}"></polygon>
-          <text class="linear-triangle-label" x="${middleX}" y="${y2 > y1 ? y1 - 10 : y1 + 20}">${run}</text>
-          <text class="linear-triangle-label" x="${x2 + 25}" y="${middleY + 5}">${formatNumber(rise)}</text>`;
+          <text class="linear-triangle-label" x="${middleX}" y="${y2 > y1 ? y1 - 10 : y1 + 20}">Δx = ${run}</text>
+          <text class="linear-triangle-label" x="${x2 + 28}" y="${middleY + 5}">Δy = ${formatNumber(rise)}</text>`;
       }
 
       function renderGraph() {
@@ -2909,6 +2938,7 @@
         slopeInput.value = '';
         interceptInput.value = '';
         triangleControl.hidden = mode !== 'read';
+        triangleRunControl.hidden = mode !== 'read' || !triangleToggle.checked;
         coefficients.hidden = mode !== 'read';
         equation.hidden = mode !== 'draw';
         hint.textContent = mode === 'read'
@@ -2979,9 +3009,11 @@
         const rect = plane.getBoundingClientRect();
         const pixelX = ((event.clientX - rect.left) / rect.width) * 500;
         const pixelY = ((event.clientY - rect.top) / rect.height) * 500;
+        const { limit } = axisConfig();
+        const scale = 210 / limit;
         const x = (pixelX - center) / scale;
         const y = (center - pixelY) / scale;
-        if (x < -5 || x > 5 || y < -5 || y > 5) return;
+        if (x < -limit || x > limit || y < -limit || y > limit) return;
         if (points.length === 2) points = [];
         points.push({ x, y });
         hint.textContent = points.length === 1 ? 'Erster Punkt gesetzt. Klicke jetzt einen zweiten Punkt.' : 'Zwei Punkte gesetzt. Prüfe deinen Graphen.';
@@ -2991,7 +3023,15 @@
       });
 
       document.querySelectorAll('input[name="linear-mode"]').forEach(input => input.addEventListener('change', generateTask));
-      triangleToggle.addEventListener('change', renderGraph);
+      triangleToggle.addEventListener('change', () => {
+        triangleRunControl.hidden = !triangleToggle.checked
+          || document.querySelector('input[name="linear-mode"]:checked').value !== 'read';
+        renderGraph();
+      });
+      triangleRunInput.addEventListener('input', () => {
+        triangleRunValue.textContent = triangleRunInput.value;
+        renderGraph();
+      });
       document.getElementById('linear-check').addEventListener('click', checkAnswer);
       document.getElementById('linear-next').addEventListener('click', generateTask);
       [slopeInput, interceptInput].forEach(input => input.addEventListener('keydown', event => {
@@ -3717,13 +3757,15 @@
           .concat(coordinateGroups);
         const columnCount = exercises.length >= 10 ? 2 : 1;
         const columns = Array.from({ length: columnCount }, () => []);
-        const columnTaskCounts = Array.from({ length: columnCount }, () => 0);
+        const columnGap = columnCount > 1 ? 18 : 0;
+        const columnWidth = (pageWidth - pageMargin * 2 - columnGap) / columnCount;
+        const columnHeights = Array.from({ length: columnCount }, () => 0);
         blocks.forEach(block => {
           const column = columnCount === 1
             ? 0
-            : columnTaskCounts[0] <= columnTaskCounts[1] ? 0 : 1;
+            : columnHeights[0] <= columnHeights[1] ? 0 : 1;
           columns[column].push(block);
-          columnTaskCounts[column] += block.exercises.length;
+          columnHeights[column] += minimumBlockHeight(block, columnWidth);
         });
 
         let taskNumber = 1;
@@ -3848,31 +3890,99 @@
         drawXMarker(commands, grid.xAt(visual.d), grid.yAt(visual.e), 3.5, 2, '0.82 0.12 0.12 RG');
       }
 
+      function getExerciseVisualDimensions(exercise, width, height) {
+        if (!exercise.visual) return null;
+        if (exercise.visual.type === 'fraction-bar') {
+          return { width: Math.min(150, width * 0.55), height: Math.min(32, height - 12) };
+        }
+        if (exercise.visual.type === 'numberline-point') {
+          return { width: Math.min(170, width * 0.66), height: Math.min(52, height - 12) };
+        }
+        const size = Math.min(148, width * 0.58, height - 8);
+        return { width: size, height: size };
+      }
+
+      function exerciseQuestionWidth(width, visualWidth) {
+        return visualWidth ? width - visualWidth - 31 : width - 26;
+      }
+
+      function compactTextHeight(question, width, maxLines = 4) {
+        const lineCount = Math.min(maxLines, wrapText(question, width, 12).length);
+        return 24 + lineCount * 13.5;
+      }
+
+      function isGraphicBlock(block) {
+        return block.type === 'coordinate-group' || Boolean(block.exercises[0].visual);
+      }
+
+      function minimumBlockHeight(block, width) {
+        if (block.type === 'coordinate-group') {
+          const graphSize = Math.min(148, width - 99);
+          const questionWidth = width - graphSize - 33;
+          const textHeight = block.exercises.reduce(
+            (total, exercise) => total + compactTextHeight(exercise.question, questionWidth, 3),
+            0
+          );
+          return Math.max(graphSize + 8, textHeight);
+        }
+
+        const exercise = block.exercises[0];
+        if (!exercise.visual) return compactTextHeight(exercise.question, width - 26);
+        const dimensions = getExerciseVisualDimensions(exercise, width, 1000);
+        const questionWidth = exerciseQuestionWidth(width, dimensions.width);
+        return Math.max(56, compactTextHeight(exercise.question, questionWidth));
+      }
+
+      function getColumnBlockHeights(column, width, availableHeight) {
+        const blockHeights = column.map(block => minimumBlockHeight(block, width));
+        const graphicFlags = column.map(isGraphicBlock);
+        const hasGraphics = graphicFlags.some(Boolean);
+        const hasTextOnly = graphicFlags.some(isGraphic => !isGraphic);
+        if (!hasGraphics) return blockHeights;
+        if (!hasTextOnly) {
+          const totalTasks = column.reduce((total, block) => total + block.exercises.length, 0);
+          const standardRowHeight = availableHeight / totalTasks;
+          return column.map(block => standardRowHeight * block.exercises.length);
+        }
+
+        const textMinimumTotal = blockHeights.reduce(
+          (total, height, index) => total + (graphicFlags[index] ? 0 : height),
+          0
+        );
+        if (textMinimumTotal >= availableHeight) {
+          const totalMinimum = blockHeights.reduce((total, height) => total + height, 0);
+          return blockHeights.map(height => height * availableHeight / totalMinimum);
+        }
+        const graphicTaskCount = column.reduce((total, block, index) =>
+          total + (graphicFlags[index] ? block.exercises.length : 0), 0);
+        const graphicAvailableHeight = availableHeight - textMinimumTotal;
+        const graphicMinimumTotal = blockHeights.reduce(
+          (total, height, index) => total + (graphicFlags[index] ? height : 0),
+          0
+        );
+        if (graphicAvailableHeight >= graphicMinimumTotal) {
+          const extraHeight = graphicAvailableHeight - graphicMinimumTotal;
+          return blockHeights.map((height, index) => graphicFlags[index]
+            ? height + extraHeight * column[index].exercises.length / graphicTaskCount
+            : height);
+        }
+        return blockHeights.map((height, index) => graphicFlags[index]
+          ? graphicAvailableHeight * column[index].exercises.length / graphicTaskCount
+          : height);
+      }
+
       function drawExerciseCell(commands, exercise, left, top, width, height, showSolution) {
         const numberX = left;
         const questionX = left + 22;
-        let questionWidth = width - 26;
-        let visualX = 0;
-        let visualWidth = 0;
-        let visualHeight = 0;
-        if (exercise.visual) {
-          const roomyCell = height > 100;
-          if (exercise.visual.type === 'fraction-bar') {
-            visualWidth = roomyCell ? Math.min(150, width * 0.55) : Math.min(112, width * 0.42);
-            visualHeight = 20;
-          } else if (exercise.visual.type === 'numberline-point') {
-            visualWidth = roomyCell ? Math.min(170, width * 0.66) : Math.min(144, width * 0.38);
-            visualHeight = Math.min(roomyCell ? 52 : 36, height - 8);
-          } else {
-            visualWidth = Math.min(roomyCell ? 104 : 72, width * (roomyCell ? 0.42 : 0.32), height - 8);
-            visualHeight = visualWidth;
-          }
-          visualX = left + width - visualWidth - 3;
-          questionWidth = visualX - questionX - 6;
-        }
+        const dimensions = getExerciseVisualDimensions(exercise, width, height);
+        const visualWidth = dimensions ? dimensions.width : 0;
+        const visualHeight = dimensions ? dimensions.height : 0;
+        const visualX = dimensions ? left + width - visualWidth - 3 : 0;
+        const questionWidth = exerciseQuestionWidth(width, visualWidth);
         drawText(commands, `${exercise.printNumber}.`, numberX, top + 13, 12, true);
         const lines = wrapText(exercise.question, questionWidth, 12);
-        lines.slice(0, 4).forEach((line, lineIndex) => {
+        const visibleLines = lines.slice(0, 4);
+        visibleLines.forEach((line, lineIndex) => {
           drawRichText(commands, line, questionX, top + 13 + lineIndex * 13.5, 12);
         });
         if (exercise.visual && exercise.visual.type === 'fraction-bar') {
@@ -3889,10 +3999,13 @@
             drawQuadraticGraph(commands, exercise.visual, visualX, graphTop, visualWidth);
           }
         }
+        const solutionBaseline = exercise.visual
+          ? top + height - 11
+          : Math.min(top + height - 11, top + 13 + visibleLines.length * 13.5);
         if (showSolution) {
-          drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, top + height - 11, 12, true);
+          drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, solutionBaseline, 12, true);
         } else {
-          drawRule(commands, questionX, top + height - 5, questionX + Math.min(120, width - 30), top + height - 5);
+          drawRule(commands, questionX, solutionBaseline + 6, questionX + Math.min(120, width - 30), solutionBaseline + 6);
         }
         drawRule(commands, left, top + height, left + width, top + height, 0.25, '0.72 G');
       }
@@ -3937,18 +4050,17 @@
           drawRule(commands, pageMargin + columnWidth + gap / 2, startY, pageMargin + columnWidth + gap / 2, bottomY, 0.5, '0.78 G');
         }
         layout.columns.forEach((column, columnIndex) => {
-          const taskCount = column.reduce((total, block) => total + block.exercises.length, 0);
-          const rowHeight = (bottomY - startY) / taskCount;
           const left = pageMargin + columnIndex * (columnWidth + gap);
-          let row = 0;
-          column.forEach(block => {
-            const top = startY + row * rowHeight;
+          const blockHeights = getColumnBlockHeights(column, columnWidth, bottomY - startY);
+          let top = startY;
+          column.forEach((block, blockIndex) => {
+            const blockHeight = blockHeights[blockIndex];
             if (block.type === 'coordinate-group') {
-              drawCoordinateGroup(commands, block, left, top, columnWidth, rowHeight, false);
+              drawCoordinateGroup(commands, block, left, top, columnWidth, blockHeight / block.exercises.length, false);
             } else {
-              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, rowHeight, false);
+              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, blockHeight, false);
             }
-            row += block.exercises.length;
+            top += blockHeight;
           });
         });
         drawText(commands, '1 / 2', pageWidth - pageMargin - 25, pageHeight - 22, 10);
@@ -3969,18 +4081,17 @@
           drawRule(commands, pageMargin + columnWidth + gap / 2, startY, pageMargin + columnWidth + gap / 2, bottomY, 0.5, '0.78 G');
         }
         layout.columns.forEach((column, columnIndex) => {
-          const taskCount = column.reduce((total, block) => total + block.exercises.length, 0);
-          const rowHeight = (bottomY - startY) / taskCount;
           const left = pageMargin + columnIndex * (columnWidth + gap);
-          let row = 0;
-          column.forEach(block => {
-            const top = startY + row * rowHeight;
+          const blockHeights = getColumnBlockHeights(column, columnWidth, bottomY - startY);
+          let top = startY;
+          column.forEach((block, blockIndex) => {
+            const blockHeight = blockHeights[blockIndex];
             if (block.type === 'coordinate-group') {
-              drawCoordinateGroup(commands, block, left, top, columnWidth, rowHeight, true);
+              drawCoordinateGroup(commands, block, left, top, columnWidth, blockHeight / block.exercises.length, true);
             } else {
-              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, rowHeight, true);
+              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, blockHeight, true);
             }
-            row += block.exercises.length;
+            top += blockHeight;
           });
         });
         drawText(commands, '2 / 2', pageWidth - pageMargin - 25, pageHeight - 22, 10);
