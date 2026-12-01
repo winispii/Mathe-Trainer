@@ -660,6 +660,7 @@
       #numberline .numberline-body { padding: 24px 22px; }
       #coordinates .coordinates-body { padding: 24px 22px; }
       #numberline-calc .calculation-body { padding: 24px 22px; }
+      #matheband .matheband-settings { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -805,6 +806,22 @@
     #quadratic-functions .quadratic-stat strong { display: block; font-size: 1.4rem; }
     #quadratic-functions .quadratic-stat span { color: var(--muted); font-size: .88rem; }
     #quadratic-functions [hidden] { display: none; }
+    #matheband .matheband-content { padding: 28px 32px 32px; }
+    #matheband .matheband-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    #matheband .matheband-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    #matheband .matheband-topic, #matheband .matheband-field { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc; }
+    #matheband .matheband-topic { cursor: pointer; }
+    #matheband .matheband-topic input { accent-color: var(--primary); }
+    #matheband .matheband-field { justify-content: space-between; font-weight: 700; }
+    #matheband .matheband-field input { width: min(62%, 230px); min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; }
+    #matheband .matheband-footer { display: flex; align-items: end; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+    #matheband .matheband-footer fieldset { display: grid; gap: 8px; }
+    #matheband .matheband-counts { display: flex; gap: 8px; }
+    #matheband .matheband-counts label { display: inline-flex; align-items: center; gap: 5px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc; cursor: pointer; font-weight: 700; }
+    #matheband .matheband-counts input { accent-color: var(--primary); }
+    #matheband .matheband-date { min-height: 40px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font: inherit; }
+    #matheband .matheband-submit { min-height: 42px; }
+    #matheband .matheband-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
     @media (max-width: 560px) {
       #conversion-app .conversion-content { padding: 18px; }
       #conversion-app .conversion-task { padding: 20px 14px; }
@@ -820,6 +837,10 @@
       #quadratic-functions .quadratic-answer-row { flex-direction: column; align-items: stretch; }
       #quadratic-functions .quadratic-check, #quadratic-functions .quadratic-next { width: 100%; }
       #quadratic-functions .quadratic-stats { gap: 8px; }
+      #matheband .matheband-content { padding: 22px 18px; }
+      #matheband .matheband-settings { grid-template-columns: 1fr; }
+      #matheband .matheband-field { align-items: flex-start; flex-direction: column; }
+      #matheband .matheband-field input { width: 100%; }
     }
   </style>
 </head>
@@ -838,6 +859,7 @@
         <button class="nav-btn" type="button" data-view="rounding">Runden</button>
         <button class="nav-btn" type="button" data-view="conversion">Umrechnungen</button>
         <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
+        <button class="nav-btn" type="button" data-view="matheband">Matheband</button>
       </nav>
     </aside>
 
@@ -1336,6 +1358,51 @@
             </div>
           </div>
         </div>
+      </section>
+      <section id="matheband" class="app-panel">
+        <section class="card" aria-labelledby="matheband-title">
+          <header>
+            <h1 id="matheband-title">Matheband</h1>
+            <p>Stelle ein individuelles Aufgabenband aus deinen Trainingsthemen zusammen.</p>
+          </header>
+          <div class="matheband-content">
+            <div class="matheband-settings">
+              <fieldset>
+                <legend>Themen auswählen</legend>
+                <div class="matheband-topics">
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction" checked> Bruch-Darstellungen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction-arithmetic" checked> Bruchrechnen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="arithmetic" checked> Grundrechenarten</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="coordinates" checked> Koordinatensystem</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="linear-functions" checked> Lineare Funktionen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="quadratic-functions" checked> Quadratische Funktionen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline-calc" checked> Rechnen am Zahlenstrahl</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="rounding" checked> Runden</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="conversion" checked> Umrechnungen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Angaben auf dem Aufgabenblatt</legend>
+                <label class="matheband-field">Name <input id="matheband-name" type="text" autocomplete="name"></label>
+                <label class="matheband-field">Klasse <input id="matheband-class" type="text" autocomplete="off"></label>
+              </fieldset>
+            </div>
+            <div class="matheband-footer">
+              <fieldset>
+                <legend>Anzahl der Aufgaben</legend>
+                <div class="matheband-counts">
+                  <label><input type="radio" name="matheband-count" value="10" checked> 10</label>
+                  <label><input type="radio" name="matheband-count" value="15"> 15</label>
+                  <label><input type="radio" name="matheband-count" value="20"> 20</label>
+                </div>
+              </fieldset>
+              <label for="matheband-date"><strong>Datum (TT.MM.JJJJ)</strong><br><input class="matheband-date" id="matheband-date" type="text" placeholder="TT.MM.JJJJ" maxlength="10" autocomplete="off" required></label>
+              <button class="primary matheband-submit" id="matheband-generate" type="button">PDF herunterladen</button>
+            </div>
+            <p class="matheband-note">Das zweiseitige PDF mit 12-Punkt-Aufgabenschrift wird direkt heruntergeladen. Bruch-, Zahlenstrahl-, Koordinaten- und Funktionsaufgaben können Grafiken enthalten.</p>
+          </div>
+        </section>
       </section>
     </main>
   </div>
@@ -3287,6 +3354,724 @@
         generateTask();
       });
       generateTask();
+    })();
+
+    (() => {
+      const topics = [
+        ['fraction', 'Bruch-Darstellungen'],
+        ['fraction-arithmetic', 'Bruchrechnen'],
+        ['arithmetic', 'Grundrechenarten'],
+        ['coordinates', 'Koordinatensystem'],
+        ['linear-functions', 'Lineare Funktionen'],
+        ['quadratic-functions', 'Quadratische Funktionen'],
+        ['numberline-calc', 'Rechnen am Zahlenstrahl'],
+        ['rounding', 'Runden'],
+        ['conversion', 'Umrechnungen'],
+        ['numberline', 'Zahlenstrahl']
+      ];
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = values => values[randomInt(0, values.length - 1)];
+      const formatDecimal = value => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4, useGrouping: false }).format(value);
+      const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+      const reduce = (numerator, denominator) => {
+        const divisor = gcd(Math.abs(numerator), denominator) || 1;
+        const n = numerator / divisor;
+        const d = denominator / divisor;
+        return d === 1 ? String(n) : `${n}/${d}`;
+      };
+      const formatSigned = value => value < 0 ? `(${value})` : String(value);
+
+      function createExercise(topic) {
+        if (topic === 'arithmetic') {
+          const operator = pick(['+', '−', '·', ':']);
+          let a, b, answer;
+          if (operator === '+') {
+            a = randomInt(-50, 100); b = randomInt(-50, 100); answer = a + b;
+          } else if (operator === '−') {
+            a = randomInt(-50, 100); b = randomInt(-50, 100); answer = a - b;
+          } else if (operator === '·') {
+            a = randomInt(-12, 12); b = randomInt(-12, 12); answer = a * b;
+          } else {
+            b = randomInt(-10, 10) || 1; answer = randomInt(-10, 10); a = b * answer;
+          }
+          return { question: `Berechne: ${formatSigned(a)} ${operator} ${formatSigned(b)} =`, answer: String(answer) };
+        }
+
+        if (topic === 'fraction') {
+          if (Math.random() < 0.35) {
+            const denominator = randomInt(2, 10);
+            const numerator = randomInt(1, denominator - 1);
+            return {
+              question: 'Welcher Bruchteil ist eingefärbt?',
+              answer: `${numerator}/${denominator}`,
+              visual: { type: 'fraction-bar', numerator, denominator }
+            };
+          }
+          const denominator = pick([2, 4, 5, 8, 10, 20, 25, 50, 100]);
+          const numerator = randomInt(1, denominator - 1);
+          const targetPercent = Math.random() < 0.5;
+          const value = numerator / denominator;
+          return targetPercent
+            ? { question: `Wandle ${numerator}/${denominator} in Prozent um.`, answer: `${formatDecimal(value * 100)} %` }
+            : { question: `Wandle ${numerator}/${denominator} in eine Dezimalzahl um.`, answer: formatDecimal(value) };
+        }
+
+        if (topic === 'fraction-arithmetic') {
+          const denominatorA = randomInt(2, 10);
+          const denominatorB = randomInt(2, 10);
+          const numeratorA = randomInt(1, denominatorA - 1);
+          const numeratorB = randomInt(1, denominatorB - 1);
+          const operation = pick(['+', '−', '·', ':']);
+          const denominator = denominatorA * denominatorB;
+          const left = numeratorA * (denominator / denominatorA);
+          const right = numeratorB * (denominator / denominatorB);
+          const numerator = operation === '+' ? left + right
+            : operation === '−' ? left - right
+              : operation === '·' ? numeratorA * numeratorB
+                : numeratorA * denominatorB;
+          const resultDenominator = operation === '·' ? denominator
+            : operation === ':' ? denominatorA * numeratorB
+              : denominator;
+          return {
+            question: `Berechne und kürze: ${numeratorA}/${denominatorA} ${operation} ${numeratorB}/${denominatorB} =`,
+            answer: reduce(numerator, resultDenominator)
+          };
+        }
+
+        if (topic === 'coordinates') {
+          if (Math.random() < 0.5) {
+            let x = randomInt(-4, 4);
+            let y = randomInt(-4, 4);
+            while (x === 0 && y === 0) {
+              x = randomInt(-4, 4);
+              y = randomInt(-4, 4);
+            }
+            return {
+              question: 'Lies die Koordinaten des markierten Punktes ab.',
+              answer: `P(${x} | ${y})`,
+              visual: { type: 'coordinate-point', x, y }
+            };
+          }
+          const x = randomInt(-9, 9) || 1;
+          const y = randomInt(-9, 9) || 1;
+          const quadrant = x > 0 ? (y > 0 ? 'I' : 'IV') : (y > 0 ? 'II' : 'III');
+          return { question: `In welchem Quadranten liegt der Punkt P(${x} | ${y})?`, answer: `Quadrant ${quadrant}` };
+        }
+
+        if (topic === 'linear-functions') {
+          if (Math.random() < 0.5) {
+            const slope = pick([-2, -1, 1, 2]);
+            const intercept = randomInt(-2, 2);
+            const possibleInputs = Array.from({ length: 9 }, (_, index) => index - 4)
+              .filter(input => Math.abs(slope * input + intercept) <= 4);
+            const x = pick(possibleInputs);
+            const y = slope * x + intercept;
+            return {
+              question: `Lies f(${x}) am Graphen ab.`,
+              answer: String(y),
+              visual: { type: 'linear-graph', slope, intercept, x, y }
+            };
+          }
+          const slope = pick([-3, -2, -1, 1, 2, 3]);
+          const intercept = randomInt(-8, 8);
+          const x = randomInt(-6, 6);
+          const equation = `f(x) = ${slope === 1 ? '' : slope === -1 ? '−' : `${slope} · `}x${intercept < 0 ? ` − ${Math.abs(intercept)}` : ` + ${intercept}`}`;
+          return { question: `Gegeben ist ${equation}. Berechne f(${x}).`, answer: String(slope * x + intercept) };
+        }
+
+        if (topic === 'quadratic-functions') {
+          if (Math.random() < 0.5) {
+            const a = pick([-1, -0.5, 0.5, 1]);
+            const d = randomInt(-2, 2);
+            const e = randomInt(-2, 2);
+            return {
+              question: 'Lies den Scheitelpunkt ab.',
+              answer: `S(${d} | ${e})`,
+              visual: { type: 'quadratic-graph', a, d, e }
+            };
+          }
+          const a = pick([-2, -1, 1, 2]);
+          const d = randomInt(-4, 4);
+          const e = randomInt(-5, 5);
+          const x = randomInt(-4, 4);
+          const shifted = x - d;
+          const aText = a === 1 ? '' : a === -1 ? '−' : String(a);
+          const dText = d === 0 ? 'x' : d < 0 ? `(x + ${Math.abs(d)})` : `(x − ${d})`;
+          const equation = `f(x) = ${aText}${dText}² ${e < 0 ? `− ${Math.abs(e)}` : `+ ${e}`}`;
+          return { question: `Gegeben ist ${equation}. Berechne f(${x}).`, answer: String(a * shifted * shifted + e) };
+        }
+
+        if (topic === 'numberline-calc') {
+          const start = randomInt(-15, 15);
+          const amount = randomInt(1, 12) * (Math.random() < 0.5 ? -1 : 1);
+          const addition = Math.random() < 0.5;
+          const result = addition ? start + amount : start - amount;
+          const operator = addition ? '+' : '−';
+          return { question: `Berechne den Sprung am Zahlenstrahl: ${formatSigned(start)} ${operator} ${formatSigned(amount)} =`, answer: String(result) };
+        }
+
+        if (topic === 'rounding') {
+          const digits = randomInt(0, 3);
+          const number = randomInt(100, 99999) / 1000;
+          const answer = Math.round((number + Number.EPSILON) * (10 ** digits)) / (10 ** digits);
+          return { question: `Runde ${formatDecimal(number)} auf ${digits === 0 ? 'ganze Zahlen' : `${digits} Nachkommastelle${digits === 1 ? '' : 'n'}`}.`, answer: formatDecimal(answer) };
+        }
+
+        if (topic === 'conversion') {
+          const dimensions = [
+            { name: 'Länge', units: [['mm', 1], ['cm', 10], ['m', 1000], ['km', 1000000]] },
+            { name: 'Zeit', units: [['s', 1], ['min', 60], ['h', 3600]] },
+            { name: 'Geld', units: [['ct', 1], ['€', 100]] },
+            { name: 'Fläche', units: [['cm²', 1], ['m²', 10000]] },
+            { name: 'Volumen', units: [['ml', 1], ['l', 1000]] },
+            { name: 'Masse', units: [['g', 1], ['kg', 1000], ['t', 1000000]] },
+            { name: 'Geschwindigkeit', units: [['m/s', 1], ['km/h', 1 / 3.6]] }
+          ];
+          const dimension = pick(dimensions);
+          let fromIndex = randomInt(0, dimension.units.length - 1);
+          let toIndex = randomInt(0, dimension.units.length - 1);
+          while (toIndex === fromIndex) toIndex = randomInt(0, dimension.units.length - 1);
+          const amount = randomInt(1, 500);
+          const [fromUnit, fromFactor] = dimension.units[fromIndex];
+          const [toUnit, toFactor] = dimension.units[toIndex];
+          return {
+            question: `${dimension.name}: Wandle ${amount} ${fromUnit} in ${toUnit} um.`,
+            answer: `${formatDecimal(amount * fromFactor / toFactor)} ${toUnit}`
+          };
+        }
+
+        if (topic === 'numberline' && Math.random() < 0.6) {
+          const value = randomInt(-4, 4);
+          return {
+            question: 'Welche Zahl ist markiert?',
+            answer: String(value),
+            visual: { type: 'numberline-point', value }
+          };
+        }
+
+        const step = randomInt(2, 9);
+        const start = randomInt(-20, 20);
+        const tick = randomInt(1, 8);
+        return {
+          question: `Auf dem Zahlenstrahl ist der Abstand zwischen zwei Strichen ${step}. Welche Zahl steht ${tick} Striche rechts von ${formatSigned(start)}?`,
+          answer: String(start + tick * step)
+        };
+      }
+
+      const pageWidth = 595;
+      const pageHeight = 842;
+      const pageMargin = 42;
+      const normalizePdfText = value => String(value)
+        .replace(/[−–—]/g, '-')
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'");
+      const plainTextWidth = (value, size) => Array.from(normalizePdfText(value)).reduce((width, character) => {
+        if (character === ' ') return width + size * 0.28;
+        if ('ilI.,:;!\'|'.includes(character)) return width + size * 0.28;
+        if ('MW@%&'.includes(character)) return width + size * 0.78;
+        if ('frt()[]{}'.includes(character)) return width + size * 0.36;
+        return width + size * (character.charCodeAt(0) > 127 ? 0.56 : 0.52);
+      }, 0);
+      const richTextWidth = (value, size) => {
+        const parts = String(value).split(/(-?\d+\/\d+)/g);
+        return parts.reduce((width, part) => {
+          const fraction = part.match(/^(-?\d+)\/(\d+)$/);
+          if (!fraction) return width + plainTextWidth(part, size);
+          const fractionSize = size * 0.72;
+          return width + Math.max(
+            plainTextWidth(fraction[1], fractionSize),
+            plainTextWidth(fraction[2], fractionSize)
+          ) + 3;
+        }, 0);
+      };
+      const pdfString = value => {
+        let output = '';
+        for (const character of normalizePdfText(value)) {
+          const code = character.charCodeAt(0);
+          const byte = code === 0x20AC ? 0x80 : code <= 255 ? code : 63;
+          if (byte === 40 || byte === 41 || byte === 92) {
+            output += `\\${String.fromCharCode(byte)}`;
+          } else if (byte < 32 || byte > 126) {
+            output += `\\${byte.toString(8).padStart(3, '0')}`;
+          } else {
+            output += String.fromCharCode(byte);
+          }
+        }
+        return output;
+      };
+      const wrapText = (value, maxWidth, size) => {
+        const words = String(value).trim().split(/\s+/);
+        const lines = [];
+        let line = '';
+        words.forEach(word => {
+          const candidate = line ? `${line} ${word}` : word;
+          if (line && richTextWidth(candidate, size) > maxWidth) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = candidate;
+          }
+        });
+        if (line) lines.push(line);
+        return lines;
+      };
+      const formatPdfNumber = value => Number(value).toFixed(2).replace(/\.?0+$/, '');
+
+      function drawText(commands, value, x, baseline, size, bold = false) {
+        commands.push(`BT /${bold ? 'F2' : 'F1'} ${formatPdfNumber(size)} Tf 1 0 0 1 ${formatPdfNumber(x)} ${formatPdfNumber(pageHeight - baseline)} Tm (${pdfString(value)}) Tj ET`);
+      }
+
+      function drawRule(commands, x1, y1, x2, y2, width = 0.5, color = '0 0 0 RG') {
+        commands.push(`${color} ${formatPdfNumber(width)} w ${formatPdfNumber(x1)} ${formatPdfNumber(pageHeight - y1)} m ${formatPdfNumber(x2)} ${formatPdfNumber(pageHeight - y2)} l S`);
+      }
+
+      function drawFilledRect(commands, x, top, width, height, color) {
+        commands.push(`${color} rg ${formatPdfNumber(x)} ${formatPdfNumber(pageHeight - top - height)} ${formatPdfNumber(width)} ${formatPdfNumber(height)} re f`);
+      }
+
+      function drawRichText(commands, value, x, baseline, size, bold = false) {
+        const parts = String(value).split(/(-?\d+)\/(\d+)/g);
+        let cursor = x;
+        for (let index = 0; index < parts.length; index++) {
+          if (index % 3 !== 1) {
+            const text = parts[index];
+            if (text) drawText(commands, text, cursor, baseline, size, bold);
+            cursor += plainTextWidth(text, size);
+            continue;
+          }
+          const numerator = parts[index];
+          const denominator = parts[index + 1];
+          const fractionSize = size * 0.72;
+          const fractionWidth = Math.max(
+            plainTextWidth(numerator, fractionSize),
+            plainTextWidth(denominator, fractionSize)
+          ) + 3;
+          drawText(commands, numerator, cursor + (fractionWidth - plainTextWidth(numerator, fractionSize)) / 2, baseline - 4.5, fractionSize);
+          drawRule(commands, cursor + 0.5, baseline - 2, cursor + fractionWidth - 0.5, baseline - 2, 0.55);
+          drawText(commands, denominator, cursor + (fractionWidth - plainTextWidth(denominator, fractionSize)) / 2, baseline + 5.2, fractionSize);
+          cursor += fractionWidth;
+          index++;
+        }
+      }
+
+      function drawIdentity(commands, identity) {
+        const entries = [
+          { label: 'Name', value: identity.name, x: pageMargin, width: 194 },
+          { label: 'Klasse', value: identity.className, x: 255, width: 112 },
+          { label: 'Datum', value: identity.date, x: 390, width: 163 }
+        ];
+        entries.forEach(entry => {
+          const label = `${entry.label}:`;
+          const labelWidth = plainTextWidth(label, 12);
+          const gap = entry.label === 'Datum' ? 10 : 7;
+          const available = entry.width - labelWidth - gap;
+          let value = entry.value;
+          while (value && plainTextWidth(value, 12) > available) value = value.slice(0, -1);
+          drawText(commands, label, entry.x, 107, 12, true);
+          drawText(commands, value, entry.x + labelWidth + gap, 107, 12);
+          drawRule(commands, entry.x, 112, entry.x + entry.width, 112);
+        });
+        drawRule(commands, pageMargin, 126, pageWidth - pageMargin, 126, 0.8);
+      }
+
+      function createExerciseLayout(exercises) {
+        const coordinateExercises = exercises.filter(exercise => exercise.topicId === 'coordinates');
+        const coordinateGroups = [];
+        const remaining = coordinateExercises.slice();
+        const candidates = [];
+        for (let x = -4; x <= 4; x++) {
+          for (let y = -4; y <= 4; y++) {
+            if (x !== 0 || y !== 0) candidates.push({ x, y });
+          }
+        }
+
+        while (remaining.length) {
+          let groupSize = Math.min(3, remaining.length);
+          if (remaining.length - groupSize === 1) groupSize--;
+          const group = remaining.splice(0, groupSize);
+          const usedPoints = new Set();
+          const points = group.map((exercise, index) => {
+            let point = exercise.visual && exercise.visual.type === 'coordinate-point'
+              ? { x: exercise.visual.x, y: exercise.visual.y }
+              : null;
+            if (!point || usedPoints.has(`${point.x},${point.y}`)) {
+              const available = candidates.filter(candidate => !usedPoints.has(`${candidate.x},${candidate.y}`));
+              point = available[randomInt(0, available.length - 1)];
+            }
+            usedPoints.add(`${point.x},${point.y}`);
+            return { ...point, label: String.fromCharCode(65 + index) };
+          });
+          const visual = { type: 'coordinate-point-group', points };
+          group.forEach((exercise, index) => {
+            const point = points[index];
+            exercise.question = `Lies die Koordinaten von ${point.label} ab.`;
+            exercise.answer = `${point.label}: (${point.x} | ${point.y})`;
+            exercise.visual = visual;
+          });
+          coordinateGroups.push({ type: 'coordinate-group', exercises: group });
+        }
+
+        const blocks = exercises
+          .filter(exercise => exercise.topicId !== 'coordinates')
+          .map(exercise => ({ type: 'exercise', exercises: [exercise] }))
+          .concat(coordinateGroups);
+        const columnCount = exercises.length >= 10 ? 2 : 1;
+        const columns = Array.from({ length: columnCount }, () => []);
+        const columnTaskCounts = Array.from({ length: columnCount }, () => 0);
+        blocks.forEach(block => {
+          const column = columnCount === 1
+            ? 0
+            : columnTaskCounts[0] <= columnTaskCounts[1] ? 0 : 1;
+          columns[column].push(block);
+          columnTaskCounts[column] += block.exercises.length;
+        });
+
+        let taskNumber = 1;
+        columns.forEach(column => column.forEach(block => {
+          block.exercises.forEach(exercise => { exercise.printNumber = taskNumber++; });
+        }));
+        return { columns };
+      }
+
+      function drawFractionBar(commands, visual, x, top, width, height) {
+        const cellWidth = width / visual.denominator;
+        for (let index = 0; index < visual.denominator; index++) {
+          if (index < visual.numerator) {
+            drawFilledRect(commands, x + index * cellWidth, top, cellWidth, height, '0.22 0.46 0.83');
+          }
+          drawRule(commands, x + index * cellWidth, top, x + index * cellWidth, top + height, 0.45, '0.16 0.25 0.42 RG');
+        }
+        drawRule(commands, x, top, x + width, top, 0.7, '0.16 0.25 0.42 RG');
+        drawRule(commands, x, top + height, x + width, top + height, 0.7, '0.16 0.25 0.42 RG');
+        drawRule(commands, x + width, top, x + width, top + height, 0.7, '0.16 0.25 0.42 RG');
+      }
+
+      function drawPlotGrid(commands, x, top, size) {
+        const inset = 7;
+        const left = x + inset;
+        const right = x + size - inset;
+        const plotTop = top + inset;
+        const bottom = top + size - inset;
+        const unitX = (right - left) / 10;
+        const unitY = (bottom - plotTop) / 10;
+        const axisX = left + 5 * unitX;
+        const axisY = plotTop + 5 * unitY;
+        for (let tick = 0; tick <= 10; tick++) {
+          const gridColor = tick === 5 ? '0.18 G' : '0.78 G';
+          const width = tick === 5 ? 0.9 : 0.35;
+          drawRule(commands, left + tick * unitX, plotTop, left + tick * unitX, bottom, width, gridColor);
+          drawRule(commands, left, plotTop + tick * unitY, right, plotTop + tick * unitY, width, gridColor);
+        }
+        drawText(commands, '-5', left - 4, axisY + 8, 6);
+        drawText(commands, '5', right - 4, axisY + 8, 6);
+        drawText(commands, '5', axisX + 2, plotTop + 6, 6);
+        drawText(commands, '-5', axisX + 2, bottom, 6);
+        drawText(commands, 'x', right - 1, axisY - 2, 6, true);
+        drawText(commands, 'y', axisX + 2, plotTop + 2, 6, true);
+        return {
+          left,
+          right,
+          top: plotTop,
+          bottom,
+          xAt: value => axisX + value * unitX,
+          yAt: value => axisY - value * unitY,
+          unitX,
+          unitY
+        };
+      }
+
+      function drawXMarker(commands, x, y, radius, width, color) {
+        drawRule(commands, x - radius, y - radius, x + radius, y + radius, width, color);
+        drawRule(commands, x - radius, y + radius, x + radius, y - radius, width, color);
+      }
+
+      function drawCoordinateGrid(commands, visual, x, top, size) {
+        const grid = drawPlotGrid(commands, x, top, size);
+        visual.points.forEach(point => {
+          const pointX = grid.xAt(point.x);
+          const pointY = grid.yAt(point.y);
+          const markerRadius = Math.max(4.5, Math.min(6.5, grid.unitX * 0.55));
+          drawXMarker(commands, pointX, pointY, markerRadius, 2.4, '0.82 0.12 0.12 RG');
+          drawText(commands, point.label, pointX + markerRadius + 2, pointY - markerRadius, 9, true);
+        });
+      }
+
+      function drawNumberLine(commands, visual, x, top, width, height) {
+        const startX = x + 8;
+        const endX = x + width - 8;
+        const lineY = top + height / 2;
+        const unit = (endX - startX) / 10;
+        drawRule(commands, startX, lineY, endX, lineY, 1, '0.16 0.25 0.42 RG');
+        for (let value = -5; value <= 5; value++) {
+          const tickX = startX + (value + 5) * unit;
+          drawRule(commands, tickX, lineY - 3, tickX, lineY + 3, 0.7, '0.16 0.25 0.42 RG');
+          if (value % 2 === 0) drawText(commands, String(value), tickX - 4, lineY + 13, 6);
+        }
+        const markerX = startX + (visual.value + 5) * unit;
+        drawXMarker(commands, markerX, lineY, 4, 2, '0.82 0.12 0.12 RG');
+      }
+
+      function drawLinearGraph(commands, visual, x, top, size) {
+        const grid = drawPlotGrid(commands, x, top, size);
+        const intersections = [];
+        [-5, 5].forEach(value => {
+          const y = visual.slope * value + visual.intercept;
+          if (y >= -5 && y <= 5) intersections.push({ x: value, y });
+          const xAtY = (value - visual.intercept) / visual.slope;
+          if (xAtY >= -5 && xAtY <= 5) intersections.push({ x: xAtY, y: value });
+        });
+        const unique = intersections.filter((point, index) =>
+          intersections.findIndex(candidate => Math.abs(candidate.x - point.x) < 0.001) === index
+        ).sort((first, second) => first.x - second.x);
+        if (unique.length >= 2) {
+          drawRule(commands, grid.xAt(unique[0].x), grid.yAt(unique[0].y), grid.xAt(unique[1].x), grid.yAt(unique[1].y), 1.5, '0.12 0.38 0.74 RG');
+        }
+        drawXMarker(commands, grid.xAt(visual.x), grid.yAt(visual.y), 3.5, 2, '0.82 0.12 0.12 RG');
+      }
+
+      function drawQuadraticGraph(commands, visual, x, top, size) {
+        const grid = drawPlotGrid(commands, x, top, size);
+        let previous = null;
+        for (let step = 0; step <= 100; step++) {
+          const pointX = -5 + step / 10;
+          const pointY = visual.a * (pointX - visual.d) ** 2 + visual.e;
+          if (pointY < -5 || pointY > 5) {
+            previous = null;
+            continue;
+          }
+          const current = { x: pointX, y: pointY };
+          if (previous) {
+            drawRule(commands, grid.xAt(previous.x), grid.yAt(previous.y), grid.xAt(current.x), grid.yAt(current.y), 1.5, '0.12 0.38 0.74 RG');
+          }
+          previous = current;
+        }
+        drawXMarker(commands, grid.xAt(visual.d), grid.yAt(visual.e), 3.5, 2, '0.82 0.12 0.12 RG');
+      }
+
+      function drawExerciseCell(commands, exercise, left, top, width, height, showSolution) {
+        const numberX = left;
+        const questionX = left + 22;
+        let questionWidth = width - 26;
+        let visualX = 0;
+        let visualWidth = 0;
+        let visualHeight = 0;
+        if (exercise.visual) {
+          const roomyCell = height > 100;
+          if (exercise.visual.type === 'fraction-bar') {
+            visualWidth = roomyCell ? Math.min(150, width * 0.55) : Math.min(112, width * 0.42);
+            visualHeight = 20;
+          } else if (exercise.visual.type === 'numberline-point') {
+            visualWidth = roomyCell ? Math.min(170, width * 0.66) : Math.min(144, width * 0.38);
+            visualHeight = Math.min(roomyCell ? 52 : 36, height - 8);
+          } else {
+            visualWidth = Math.min(roomyCell ? 104 : 72, width * (roomyCell ? 0.42 : 0.32), height - 8);
+            visualHeight = visualWidth;
+          }
+          visualX = left + width - visualWidth - 3;
+          questionWidth = visualX - questionX - 6;
+        }
+        drawText(commands, `${exercise.printNumber}.`, numberX, top + 13, 12, true);
+        const lines = wrapText(exercise.question, questionWidth, 12);
+        lines.slice(0, 4).forEach((line, lineIndex) => {
+          drawRichText(commands, line, questionX, top + 13 + lineIndex * 13.5, 12);
+        });
+        if (exercise.visual && exercise.visual.type === 'fraction-bar') {
+          drawFractionBar(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight);
+        }
+        if (exercise.visual && exercise.visual.type === 'numberline-point') {
+          drawNumberLine(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight);
+        }
+        if (exercise.visual && (exercise.visual.type === 'linear-graph' || exercise.visual.type === 'quadratic-graph')) {
+          const graphTop = top + (height - visualHeight) / 2;
+          if (exercise.visual.type === 'linear-graph') {
+            drawLinearGraph(commands, exercise.visual, visualX, graphTop, visualWidth);
+          } else {
+            drawQuadraticGraph(commands, exercise.visual, visualX, graphTop, visualWidth);
+          }
+        }
+        if (showSolution) {
+          drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, top + height - 11, 12, true);
+        } else {
+          drawRule(commands, questionX, top + height - 5, questionX + Math.min(120, width - 30), top + height - 5);
+        }
+        drawRule(commands, left, top + height, left + width, top + height, 0.25, '0.72 G');
+      }
+
+      function drawCoordinateGroup(commands, block, left, top, width, rowHeight, showSolution) {
+        const groupHeight = rowHeight * block.exercises.length;
+        const graphSize = Math.min(148, groupHeight - 8, width - 99);
+        const graphX = left + width - graphSize - 4;
+        const questionX = left + 22;
+        const questionWidth = graphX - questionX - 7;
+        drawCoordinateGrid(commands, block.exercises[0].visual, graphX, top + (groupHeight - graphSize) / 2, graphSize);
+        block.exercises.forEach((exercise, index) => {
+          const taskTop = top + index * rowHeight;
+          drawText(commands, `${exercise.printNumber}.`, left, taskTop + 13, 12, true);
+          const lines = wrapText(exercise.question, questionWidth, 12);
+          lines.slice(0, 3).forEach((line, lineIndex) => {
+            drawRichText(commands, line, questionX, taskTop + 13 + lineIndex * 13.5, 12);
+          });
+          if (showSolution) {
+            drawRichText(commands, exercise.answer, questionX, taskTop + rowHeight - 11, 12, true);
+          } else {
+            drawRule(commands, questionX, taskTop + rowHeight - 5, questionX + Math.max(35, Math.min(82, questionWidth - 4)), taskTop + rowHeight - 5);
+          }
+          if (index < block.exercises.length - 1) {
+            drawRule(commands, left, taskTop + rowHeight, graphX - 5, taskTop + rowHeight, 0.25, '0.72 G');
+          }
+        });
+        drawRule(commands, left, top + groupHeight, left + width, top + groupHeight, 0.25, '0.72 G');
+      }
+
+      function drawExercisePage(layout, exerciseCount, identity) {
+        const commands = [];
+        drawText(commands, 'Matheband', pageMargin, 54, 24, true);
+        drawText(commands, 'Aufgabenblatt', pageMargin, 76, 12);
+        drawIdentity(commands, identity);
+        const startY = 151;
+        const bottomY = pageHeight - 48;
+        const twoColumns = layout.columns.length > 1;
+        const gap = twoColumns ? 18 : 0;
+        const columnWidth = (pageWidth - pageMargin * 2 - gap) / layout.columns.length;
+        if (twoColumns) {
+          drawRule(commands, pageMargin + columnWidth + gap / 2, startY, pageMargin + columnWidth + gap / 2, bottomY, 0.5, '0.78 G');
+        }
+        layout.columns.forEach((column, columnIndex) => {
+          const taskCount = column.reduce((total, block) => total + block.exercises.length, 0);
+          const rowHeight = (bottomY - startY) / taskCount;
+          const left = pageMargin + columnIndex * (columnWidth + gap);
+          let row = 0;
+          column.forEach(block => {
+            const top = startY + row * rowHeight;
+            if (block.type === 'coordinate-group') {
+              drawCoordinateGroup(commands, block, left, top, columnWidth, rowHeight, false);
+            } else {
+              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, rowHeight, false);
+            }
+            row += block.exercises.length;
+          });
+        });
+        drawText(commands, '1 / 2', pageWidth - pageMargin - 25, pageHeight - 22, 10);
+        return commands.join('\n');
+      }
+
+      function drawSolutionsPage(layout, exerciseCount, identity) {
+        const commands = [];
+        drawText(commands, 'Matheband - Lösungen', pageMargin, 54, 24, true);
+        drawText(commands, `${exerciseCount} Lösungen passend zu den Aufgabennummern auf Seite 1`, pageMargin, 76, 12);
+        drawIdentity(commands, identity);
+        const startY = 151;
+        const bottomY = pageHeight - 48;
+        const twoColumns = layout.columns.length > 1;
+        const gap = twoColumns ? 18 : 0;
+        const columnWidth = (pageWidth - pageMargin * 2 - gap) / layout.columns.length;
+        if (twoColumns) {
+          drawRule(commands, pageMargin + columnWidth + gap / 2, startY, pageMargin + columnWidth + gap / 2, bottomY, 0.5, '0.78 G');
+        }
+        layout.columns.forEach((column, columnIndex) => {
+          const taskCount = column.reduce((total, block) => total + block.exercises.length, 0);
+          const rowHeight = (bottomY - startY) / taskCount;
+          const left = pageMargin + columnIndex * (columnWidth + gap);
+          let row = 0;
+          column.forEach(block => {
+            const top = startY + row * rowHeight;
+            if (block.type === 'coordinate-group') {
+              drawCoordinateGroup(commands, block, left, top, columnWidth, rowHeight, true);
+            } else {
+              drawExerciseCell(commands, block.exercises[0], left, top, columnWidth, rowHeight, true);
+            }
+            row += block.exercises.length;
+          });
+        });
+        drawText(commands, '2 / 2', pageWidth - pageMargin - 25, pageHeight - 22, 10);
+        return commands.join('\n');
+      }
+
+      function createPdf(exercises, identity) {
+        const layout = createExerciseLayout(exercises);
+        const streams = [
+          drawExercisePage(layout, exercises.length, identity),
+          drawSolutionsPage(layout, exercises.length, identity)
+        ];
+        const objects = [
+          '<< /Type /Catalog /Pages 2 0 R >>',
+          '<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>',
+          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>',
+          `<< /Length ${streams[0].length} >>\nstream\n${streams[0]}\nendstream`,
+          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>',
+          `<< /Length ${streams[1].length} >>\nstream\n${streams[1]}\nendstream`,
+          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+        ];
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        objects.forEach((object, index) => {
+          offsets.push(pdf.length);
+          pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+        });
+        const xrefOffset = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        offsets.slice(1).forEach(offset => { pdf += `${String(offset).padStart(10, '0')} 00000 n \n`; });
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+        return new Uint8Array(Array.from(pdf, character => character.charCodeAt(0)));
+      }
+
+      const dateInput = document.getElementById('matheband-date');
+      const now = new Date();
+      const formatGermanDate = (day, month, year) => `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
+      const parseGermanDate = value => {
+        const match = String(value).trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+        if (!match) return null;
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+        if (year < 1000) return null;
+        const parsed = new Date(year, month - 1, day);
+        if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) return null;
+        return {
+          display: formatGermanDate(day, month, year),
+          filename: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+        };
+      };
+      dateInput.value = formatGermanDate(now.getDate(), now.getMonth() + 1, now.getFullYear());
+
+      document.getElementById('matheband-generate').addEventListener('click', () => {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="matheband-topic"]:checked'))
+          .map(input => input.value)
+          .filter(value => topics.some(([id]) => id === value));
+        if (!selectedTopics.length) {
+          window.alert('Bitte wähle mindestens ein Thema aus.');
+          return;
+        }
+        const parsedDate = parseGermanDate(dateInput.value);
+        if (!parsedDate) {
+          window.alert('Bitte gib ein gültiges Datum im Format TT.MM.JJJJ ein (z. B. 01.12.2026).');
+          dateInput.focus();
+          return;
+        }
+        dateInput.value = parsedDate.display;
+
+        const count = Number(document.querySelector('input[name="matheband-count"]:checked').value);
+        const exercises = Array.from({ length: count }, () => {
+          const topicId = pick(selectedTopics);
+          const [unused, topicName] = topics.find(([id]) => id === topicId);
+          return { ...createExercise(topicId), topicId, topicName };
+        });
+        const identity = {
+          name: document.getElementById('matheband-name').value.trim(),
+          className: document.getElementById('matheband-class').value.trim(),
+          date: parsedDate.display
+        };
+        const pdf = createPdf(exercises, identity);
+        const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+        const download = document.createElement('a');
+        download.href = url;
+        download.download = `Matheband-${parsedDate.filename}.pdf`;
+        document.body.appendChild(download);
+        download.click();
+        download.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+      });
     })();
   </script>
 </body>
