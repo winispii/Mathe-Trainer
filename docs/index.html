@@ -661,6 +661,10 @@
       #coordinates .coordinates-body { padding: 24px 22px; }
       #numberline-calc .calculation-body { padding: 24px 22px; }
       #matheband .matheband-settings { grid-template-columns: 1fr; }
+      #terms-app .terms-layout { grid-template-columns: 1fr; }
+      #equations-app .equations-answer-row { flex-direction: column; align-items: stretch; }
+      #equations-app .equations-answer, #equations-app .equations-answer-row .primary { width: 100%; }
+      #equations-app .equations-layout { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -832,6 +836,46 @@
     #matheband .matheband-date { min-height: 40px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font: inherit; }
     #matheband .matheband-submit { min-height: 42px; }
     #matheband .matheband-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
+    #terms-app .terms-body { padding: 28px 32px 32px; }
+    #terms-app .terms-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #terms-app .terms-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
+    #terms-app .terms-controls { display: grid; gap: 16px; }
+    #terms-app .terms-options { display: grid; gap: 7px; }
+    #terms-app .terms-option { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: #fff; cursor: pointer; }
+    #terms-app .terms-option input { margin-top: 3px; accent-color: var(--primary); }
+    #terms-app .terms-levels { display: flex; gap: 8px; flex-wrap: wrap; }
+    #terms-app .terms-figure { min-height: 180px; display: flex; align-items: center; justify-content: center; margin: 10px 0 18px; border: 2px dashed #bfd0ef; border-radius: 14px; background: #fff; overflow: hidden; }
+    #terms-app .terms-figure svg { width: min(560px, 92%); max-height: 260px; }
+    #terms-app .terms-task { min-height: 58px; font-size: clamp(1.35rem, 4vw, 2.1rem); font-weight: 800; text-align: center; }
+    #terms-app .terms-answer-row { display: flex; justify-content: center; gap: 9px; margin-top: 16px; }
+    #terms-app .terms-answer { width: min(100%, 310px); padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-size: 1.12rem; }
+    #terms-app .terms-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; outline: none; }
+    #terms-app .terms-feedback { min-height: 28px; text-align: center; font-weight: 800; margin: 14px 0 4px; }
+    #terms-app .terms-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #terms-app .terms-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #fff; text-align: center; }
+    #terms-app .terms-stat strong { display: block; font-size: 1.45rem; }
+    #terms-app .terms-stat span { color: var(--muted); font-size: .82rem; }
+    #terms-app [hidden] { display: none !important; }
+    #equations-app .equations-body { padding: 28px 32px 32px; }
+    #equations-app .equations-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #equations-app .equations-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
+    #equations-app .equations-controls { display: grid; gap: 16px; }
+    #equations-app .equations-levels { display: flex; gap: 8px; flex-wrap: wrap; }
+    #equations-app .equations-task { min-height: 88px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(1.5rem, 5vw, 2.6rem); font-weight: 800; }
+    #equations-app .equations-inline-fraction { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; vertical-align: middle; margin: 0 .12em; line-height: 1; font-size: .78em; }
+    #equations-app .equations-inline-fraction .equations-fraction-numerator { padding: 0 .12em .08em; }
+    #equations-app .equations-inline-fraction .equations-fraction-bar { width: 100%; min-width: 1.35em; height: 2px; background: currentColor; }
+    #equations-app .equations-inline-fraction .equations-fraction-denominator { padding: .08em .12em 0; }
+    #equations-app .equations-answer-row { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
+    #equations-app .equations-answer { width: min(100%, 300px); padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-size: 1.12rem; }
+    #equations-app .equations-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; outline: none; }
+    #equations-app .equations-feedback { min-height: 29px; margin: 14px 0 4px; text-align: center; font-weight: 800; }
+    #equations-app .equations-feedback.good { color: var(--good); }
+    #equations-app .equations-feedback.bad { color: var(--bad); }
+    #equations-app .equations-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #equations-app .equations-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #fff; text-align: center; }
+    #equations-app .equations-stat strong { display: block; font-size: 1.45rem; }
+    #equations-app .equations-stat span { color: var(--muted); font-size: .82rem; }
     @media (max-width: 560px) {
       #conversion-app .conversion-content { padding: 18px; }
       #conversion-app .conversion-task { padding: 20px 14px; }
@@ -863,12 +907,14 @@
       <nav aria-label="Programmauswahl">
         <button class="nav-btn" type="button" data-view="fraction">Bruch-Darstellungen</button>
         <button class="nav-btn" type="button" data-view="fraction-arithmetic">Bruchrechnen</button>
+        <button class="nav-btn" type="button" data-view="equations">Gleichungen</button>
         <button class="nav-btn active" type="button" data-view="arithmetic">Grundrechenarten</button>
         <button class="nav-btn" type="button" data-view="coordinates">Koordinatensystem</button>
         <button class="nav-btn" type="button" data-view="linear-functions">Lineare Funktionen</button>
         <button class="nav-btn" type="button" data-view="quadratic-functions">Quadratische Funktionen</button>
         <button class="nav-btn" type="button" data-view="numberline-calc">Rechnen am Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="rounding">Runden</button>
+        <button class="nav-btn" type="button" data-view="terms">Terme</button>
         <button class="nav-btn" type="button" data-view="conversion">Umrechnungen</button>
         <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="matheband">Matheband</button>
@@ -922,6 +968,48 @@
             </div>
           </div>
         </section>
+      </section>
+
+      <section id="equations" class="app-panel">
+        <div class="card" id="equations-app">
+          <header>
+            <h1>Gleichungen</h1>
+            <p>Löse Gleichungen mit einer Variablen und wähle eine Schwierigkeitsstufe.</p>
+          </header>
+          <div class="equations-body">
+            <div class="equations-layout">
+              <div class="equations-card">
+                <div id="equations-task" class="equations-task" aria-live="polite">x + 5 = 12</div>
+                <div class="equations-answer-row">
+                  <input id="equations-answer" class="equations-answer" type="text" autocomplete="off" placeholder="x = ?" aria-label="Lösung der Gleichung">
+                  <button id="equations-check" class="primary" type="button">Prüfen</button>
+                </div>
+                <div id="equations-feedback" class="equations-feedback" aria-live="polite"></div>
+              </div>
+              <aside class="equations-card equations-controls">
+                <fieldset>
+                  <legend>Schwierigkeit</legend>
+                  <div class="equations-levels">
+                    <button class="choice active" type="button" data-equations-level="1">Stufe 1</button>
+                    <button class="choice" type="button" data-equations-level="2">Stufe 2</button>
+                    <button class="choice" type="button" data-equations-level="3">Stufe 3</button>
+                  </div>
+                </fieldset>
+                <div>
+                  <h3 style="margin:0 0 8px;">Statistik</h3>
+                  <div class="equations-stats">
+                    <div class="equations-stat"><strong id="equations-correct">0</strong><span>Richtig</span></div>
+                    <div class="equations-stat"><strong id="equations-attempts">0</strong><span>Versuche</span></div>
+                    <div class="equations-stat"><strong id="equations-streak">0</strong><span>Serie</span></div>
+                    <div class="equations-stat"><strong id="equations-rate">0 %</strong><span>Quote</span></div>
+                  </div>
+                </div>
+                <button id="equations-next" class="secondary" type="button">Neue Aufgabe</button>
+                <button id="equations-reset" class="secondary" type="button">Statistik zurücksetzen</button>
+              </aside>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="fraction" class="app-panel">
@@ -1018,6 +1106,57 @@
                 </p>
                 <button id="frac-calc-next" class="frac-btn frac-next" type="button">Nächste Aufgabe</button>
                 <button id="frac-calc-reset" class="secondary" type="button" style="width:100%; margin-top:12px;">Statistik zurücksetzen</button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="terms" class="app-panel">
+        <div class="card" id="terms-app">
+          <header>
+            <h1>Terme</h1>
+            <p>Stelle Terme auf, vereinfache sie und berechne ihren Wert.</p>
+          </header>
+          <div class="terms-body">
+            <div class="terms-layout">
+              <div class="terms-card">
+                <div id="terms-figure" class="terms-figure" hidden></div>
+                <div id="terms-task" class="terms-task" aria-live="polite">Vereinfache: x + 2x</div>
+                <div class="terms-answer-row">
+                  <input id="terms-answer" class="terms-answer" type="text" autocomplete="off" placeholder="Antwort eingeben" aria-label="Deine Antwort">
+                  <button id="terms-check" class="primary" type="button">Prüfen</button>
+                </div>
+                <div id="terms-feedback" class="terms-feedback" aria-live="polite"></div>
+              </div>
+              <aside class="terms-card terms-controls">
+                <fieldset>
+                  <legend>Unterthema</legend>
+                  <div class="terms-options" aria-label="Unterthemen">
+                    <label class="terms-option"><input type="radio" name="terms-mode" value="set-up" checked> <span><strong>Terme aufstellen</strong><br><span class="small">Umfang oder Flächeninhalt</span></span></label>
+                    <label class="terms-option"><input type="radio" name="terms-mode" value="simplify"> <span><strong>Terme vereinfachen</strong></span></label>
+                    <label class="terms-option"><input type="radio" name="terms-mode" value="evaluate"> <span><strong>Wert eines Terms</strong></span></label>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Schwierigkeit</legend>
+                  <div class="terms-levels">
+                    <button class="choice active" type="button" data-terms-level="1">Stufe 1</button>
+                    <button class="choice" type="button" data-terms-level="2">Stufe 2</button>
+                    <button class="choice" type="button" data-terms-level="3">Stufe 3</button>
+                  </div>
+                </fieldset>
+                <div>
+                  <h3 style="margin:0 0 8px;">Statistik</h3>
+                  <div class="terms-stats">
+                    <div class="terms-stat"><strong id="terms-correct">0</strong><span>Richtig</span></div>
+                    <div class="terms-stat"><strong id="terms-attempts">0</strong><span>Versuche</span></div>
+                    <div class="terms-stat"><strong id="terms-streak">0</strong><span>Serie</span></div>
+                    <div class="terms-stat"><strong id="terms-rate">0 %</strong><span>Quote</span></div>
+                  </div>
+                </div>
+                <button id="terms-next" class="secondary" type="button">Neue Aufgabe</button>
+                <button id="terms-reset" class="secondary" type="button">Statistik zurücksetzen</button>
               </aside>
             </div>
           </div>
@@ -1388,6 +1527,7 @@
                 <div class="matheband-topics">
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction" checked> Bruch-Darstellungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction-arithmetic" checked> Bruchrechnen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="equations" checked> Gleichungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="arithmetic" checked> Grundrechenarten</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="coordinates" checked> Koordinatensystem</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="linear-functions" checked> Lineare Funktionen</label>
@@ -1396,6 +1536,7 @@
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="rounding" checked> Runden</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="conversion" checked> Umrechnungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="terms" checked> Terme</label>
                 </div>
               </fieldset>
               <fieldset class="matheband-subtopic-settings">
@@ -3409,9 +3550,444 @@
     })();
 
     (() => {
+      const state = { level: 1, mode: 'set-up', answer: '', correct: 0, attempts: 0, streak: 0 };
+      const taskEl = document.getElementById('terms-task');
+      const answerEl = document.getElementById('terms-answer');
+      const figureEl = document.getElementById('terms-figure');
+      const feedbackEl = document.getElementById('terms-feedback');
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = values => values[randomInt(0, values.length - 1)];
+      const signedTerm = (coefficient, variable) => {
+        if (!coefficient) return '';
+        const coefficientText = Math.abs(coefficient) === 1 && variable ? '' : String(Math.abs(coefficient));
+        const sign = coefficient < 0 ? '-' : '+';
+        return `${sign}${coefficientText}${variable}`;
+      };
+
+      function polynomialKey(expression) {
+        const normalized = String(expression).replace(/,/g,'.').replace(/−/g,'-').replace(/\s/g,'').replace(/\*/g,'');
+        const map = new Map();
+        if (!normalized) return null;
+        const parts = normalized.match(/[+-]?[^+-]+/g);
+        if (!parts) return null;
+        for (const rawPart of parts) {
+          const part = rawPart.startsWith('+') || rawPart.startsWith('-') ? rawPart : `+${rawPart}`;
+          const sign = part.startsWith('-') ? -1 : 1;
+          const body = part.slice(1);
+          const match = body.match(/^(\d*\.?\d*)([a-zA-Z][a-zA-Z0-9]*)?$/);
+          if (!match) return null;
+          const coefficientText = match[1];
+          let coefficient = coefficientText === '' ? 1 : Number(coefficientText);
+          coefficient *= sign;
+          const variable = match[2] ? [...match[2]].sort().join('') : '';
+          map.set(variable, (map.get(variable) || 0) + coefficient);
+        }
+        return [...map.entries()].filter(([, coefficient]) => coefficient !== 0).sort(([a], [b]) => a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)).map(([variable, coefficient]) => `${variable ? `${coefficient}:${variable}` : `${coefficient}:`}`).join('|');
+      }
+
+      function checkAnswer() {
+        const userAnswer = answerEl.value.trim();
+        if (!userAnswer) {
+          feedbackEl.className = 'terms-feedback bad';
+          feedbackEl.textContent = 'Gib zuerst eine Antwort ein.';
+          return;
+        }
+        state.attempts++;
+        let correct = false;
+        if (state.mode === 'evaluate') {
+          correct = Number(userAnswer.replace(',', '.')) === Number(state.answer);
+        } else {
+          const userKey = polynomialKey(userAnswer);
+          const answerKey = polynomialKey(state.answer);
+          correct = userKey !== null && answerKey !== null && userKey === answerKey;
+        }
+        if (correct) {
+          state.correct++;
+          state.streak++;
+          feedbackEl.className = 'terms-feedback good';
+          feedbackEl.textContent = 'Richtig!';
+          window.setTimeout(generateTermsTask, 850);
+        } else {
+          state.streak = 0;
+          feedbackEl.className = 'terms-feedback bad';
+          feedbackEl.textContent = `Nicht ganz richtig. Lösung: ${state.answer}`;
+        }
+        updateTermsStats();
+      }
+
+      function updateTermsStats() {
+        document.getElementById('terms-correct').textContent = String(state.correct);
+        document.getElementById('terms-attempts').textContent = String(state.attempts);
+        document.getElementById('terms-streak').textContent = String(state.streak);
+        document.getElementById('terms-rate').textContent = `${state.attempts ? Math.round(state.correct / state.attempts * 100) : 0} %`;
+      }
+
+      function generateTermsTask() {
+        answerEl.value = '';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'terms-feedback';
+
+        if (state.mode === 'set-up') {
+          figureEl.hidden = false;
+          let answer, question, svg;
+          if (state.level === 1) {
+            const sideX = pick(['x', 'a']);
+            const height = randomInt(2, 9);
+            const area = pick([true, false]);
+            const figureType = randomInt(0, 2);
+            if (figureType === 0) {
+              answer = area ? `${height}${sideX}` : `2${sideX}+${2 * height}`;
+              question = area ? 'Stelle einen Term für den Flächeninhalt auf.' : 'Stelle einen Term für den Umfang auf.';
+              svg = `<svg viewBox="0 0 520 230" role="img" aria-label="Rechteck"><rect x="110" y="40" width="300" height="150" fill="#dbeafe" stroke="#213c75" stroke-width="4"/><text x="260" y="215" text-anchor="middle" font-size="24" font-weight="700">${sideX}</text><text x="430" y="125" text-anchor="start" font-size="24" font-weight="700">${height}</text></svg>`;
+            } else if (figureType === 1) {
+              const b = randomInt(2, 8);
+              const c = randomInt(2, 8);
+              answer = `${sideX}+${b}+${c}+${height}+${height + b + c}`;
+              question = 'Stelle einen Term für den Umfang des Fünfecks auf.';
+              svg = `<svg viewBox="0 0 520 280" role="img" aria-label="Fünfeck"><polygon points="260,30 470,120 430,250 90,250 50,120" fill="#dcfce7" stroke="#213c75" stroke-width="4"/><text x="150" y="68" text-anchor="middle" font-size="22" font-weight="700">${sideX}</text><text x="382" y="72" text-anchor="middle" font-size="22" font-weight="700">${b}</text><text x="462" y="190" text-anchor="middle" font-size="22" font-weight="700">${c}</text><text x="260" y="275" text-anchor="middle" font-size="22" font-weight="700">${height}</text><text x="52" y="190" text-anchor="middle" font-size="22" font-weight="700">${height + b + c}</text></svg>`;
+            } else {
+              const b = randomInt(2, 8);
+              const c = randomInt(2, 8);
+              const d = randomInt(2, 8);
+              answer = `${sideX}+${b}+${c}+${d}+${height}+${height}`;
+              question = 'Stelle einen Term für den Umfang des Sechsecks auf.';
+              svg = `<svg viewBox="0 0 520 280" role="img" aria-label="Sechseck"><polygon points="170,40 350,40 460,140 350,240 170,240 60,140" fill="#fef3c7" stroke="#213c75" stroke-width="4"/><text x="260" y="30" text-anchor="middle" font-size="22" font-weight="700">${sideX}</text><text x="420" y="85" text-anchor="middle" font-size="22" font-weight="700">${b}</text><text x="420" y="205" text-anchor="middle" font-size="22" font-weight="700">${c}</text><text x="260" y="265" text-anchor="middle" font-size="22" font-weight="700">${d}</text><text x="100" y="205" text-anchor="middle" font-size="22" font-weight="700">${height}</text><text x="100" y="85" text-anchor="middle" font-size="22" font-weight="700">${height}</text></svg>`;
+            }
+          } else if (state.level === 2) {
+            const sideA = randomInt(2, 7);
+            const sideB = randomInt(2, 7);
+            const area = pick([true, false]);
+            const figureType = randomInt(0, 1);
+            if (figureType === 0) {
+              answer = area ? `${sideA / 2}x` : `x+${sideA + sideB}`;
+              question = area ? `Das Dreieck hat die Grundseite x und die Höhe ${sideA}. Stelle einen Term für den Flächeninhalt auf.` : 'Alle Seitenlängen des Dreiecks sind angegeben. Stelle einen Term für den Umfang auf.';
+              svg = `<svg viewBox="0 0 520 260" role="img" aria-label="Dreieck"><polygon points="260,30 80,220 440,220" fill="#dcfce7" stroke="#213c75" stroke-width="4"/><text x="260" y="248" text-anchor="middle" font-size="24" font-weight="700">x</text><text x="155" y="130" text-anchor="middle" font-size="24" font-weight="700">${sideA}</text><text x="365" y="130" text-anchor="middle" font-size="24" font-weight="700">${sideB}</text></svg>`;
+            } else {
+              const height = randomInt(2, 7);
+              answer = area ? `(${sideA}+${sideB})x/2` : `x+${sideA}+${sideB}+${sideA + 1}`;
+              question = area ? `Das Trapez hat die parallelen Seiten ${sideA} und ${sideB} sowie die Höhe x. Stelle einen Term für den Flächeninhalt auf.` : 'Alle Seitenlängen des Trapezes sind angegeben. Stelle einen Term für den Umfang auf.';
+              svg = `<svg viewBox="0 0 520 260" role="img" aria-label="Trapez"><polygon points="150,40 370,40 440,220 80,220" fill="#dbeafe" stroke="#213c75" stroke-width="4"/><text x="260" y="30" text-anchor="middle" font-size="24" font-weight="700">${sideA}</text><text x="260" y="245" text-anchor="middle" font-size="24" font-weight="700">${sideB}</text><text x="470" y="130" text-anchor="middle" font-size="24" font-weight="700">${area ? 'x' : height}</text></svg>`;
+            }
+          } else {
+            const a = randomInt(2, 6);
+            const b = randomInt(2, 6);
+            const c = randomInt(1, 4);
+            const height = randomInt(2, 7);
+            const area = pick([true, false]);
+            if (area) {
+              answer = `${a * height}x+${b * height}y`;
+              question = 'Stelle einen Term für die Gesamtfläche aus den beiden Rechtecken auf.';
+              svg = `<svg viewBox="0 0 520 270" role="img" aria-label="Zusammengesetzte Rechteckfläche"><rect x="70" y="50" width="180" height="150" fill="#dbeafe" stroke="#213c75" stroke-width="4"/><rect x="250" y="50" width="200" height="150" fill="#93c5fd" stroke="#213c75" stroke-width="4"/><text x="160" y="225" text-anchor="middle" font-size="24" font-weight="700">${a}x</text><text x="350" y="225" text-anchor="middle" font-size="24" font-weight="700">${b}y</text><text x="58" y="125" text-anchor="middle" font-size="24" font-weight="700">${height}</text><text x="238" y="125" text-anchor="middle" font-size="24" font-weight="700">${height}</text></svg>`;
+            } else {
+              answer = `2x+2y+${2 * c}`;
+              question = 'Alle Seitenlängen sind vollständig beschriftet. Stelle einen Term für den Umfang der L-Figur auf.';
+              svg = `<svg viewBox="0 0 520 300" role="img" aria-label="L-Figur"><polygon points="80,50 260,50 260,150 440,150 440,250 80,250" fill="#dcfce7" stroke="#213c75" stroke-width="4"/><text x="170" y="38" text-anchor="middle" font-size="24" font-weight="700">x</text><text x="272" y="105" text-anchor="middle" font-size="24" font-weight="700">y</text><text x="350" y="138" text-anchor="middle" font-size="24" font-weight="700">z</text><text x="452" y="205" text-anchor="middle" font-size="24" font-weight="700">y</text><text x="260" y="278" text-anchor="middle" font-size="24" font-weight="700">x + z</text><text x="68" y="155" text-anchor="middle" font-size="24" font-weight="700">${c}</text></svg>`;
+              answer = `2x+2y+2z+${c}`;
+            }
+          }
+          state.answer = answer;
+          taskEl.textContent = question;
+          figureEl.innerHTML = svg;
+        } else if (state.mode === 'simplify') {
+          figureEl.hidden = true;
+          let task, answer;
+          if (state.level === 1) {
+            const variable = pick(['x', 'a', 'y']);
+            const a = randomInt(1, 5);
+            const b = randomInt(1, 5);
+            task = `${a}${variable} + ${b}${variable}`;
+            answer = `${a + b}${variable}`;
+          } else if (state.level === 2) {
+            const x = randomInt(2, 6);
+            const y = randomInt(1, 5);
+            task = `${x}x + ${y}y - ${randomInt(1, x)}x + ${randomInt(1, y)}y`;
+            const minusX = randomInt(1, x);
+            const plusY = randomInt(1, y);
+            task = `${x}x + ${y}y - ${minusX}x + ${plusY}y`;
+            answer = `${x - minusX}x+${y + plusY}y`;
+          } else {
+            const x = randomInt(2, 5);
+            const constant = randomInt(1, 8);
+            const choice = randomInt(0, 2);
+            if (choice === 0) {
+              const extra = randomInt(1, 4);
+              task = `${x}(a + ${constant}) + ${extra}a`;
+              answer = `${x + extra}a+${x * constant}`;
+            } else if (choice === 1) {
+              const extra = randomInt(1, 5);
+              task = `3(a - ${constant}) + ${extra}a`;
+              answer = `${3 + extra}a-${3 * constant}`;
+            } else {
+              task = `4b - 2(b - ${constant})`;
+              answer = `2b+${2 * constant}`;
+            }
+          }
+          state.answer = answer;
+          taskEl.textContent = `Vereinfache so weit wie möglich: ${task}`;
+        } else {
+          figureEl.hidden = true;
+          let answer;
+          if (state.level === 1) {
+            const x = randomInt(-5, 8);
+            const coefficient = randomInt(2, 6);
+            const constant = randomInt(-5, 8);
+            const expression = `${coefficient}x ${constant < 0 ? '−' : '+'} ${Math.abs(constant)}`;
+            answer = String(coefficient * x + constant);
+            taskEl.textContent = `Berechne ${expression} für x = ${x}.`;
+          } else if (state.level === 2) {
+            const x = randomInt(-4, 6);
+            const y = randomInt(-4, 6);
+            const a = randomInt(2, 5);
+            const b = randomInt(2, 5);
+            const c = randomInt(-8, 8);
+            answer = String(a * x + b * y + c);
+            taskEl.textContent = `Berechne ${a}x + ${b}y ${c < 0 ? '−' : '+'} ${Math.abs(c)} für x = ${x} und y = ${y}.`;
+          } else {
+            const a = randomInt(-5, 5);
+            const b = randomInt(-5, 5);
+            const c = randomInt(-5, 5);
+            const template = randomInt(0, 5);
+            if (template === 0) {
+              answer = String(2 * (a - b) + 3 * c);
+              taskEl.textContent = `Berechne 2(a − b) + 3c für a = ${a}, b = ${b} und c = ${c}.`;
+            } else if (template === 1) {
+              const k = randomInt(2, 5);
+              answer = String(k * a - 4 * b + c);
+              taskEl.textContent = `Berechne ${k}a − 4b + c für a = ${a}, b = ${b} und c = ${c}.`;
+            } else if (template === 2) {
+              const k = randomInt(2, 4);
+              answer = String(k * (a + b) - 2 * c);
+              taskEl.textContent = `Berechne ${k}(a + b) − 2c für a = ${a}, b = ${b} und c = ${c}.`;
+            } else if (template === 3) {
+              answer = String(a * b + c);
+              taskEl.textContent = `Berechne ab + c für a = ${a}, b = ${b} und c = ${c}.`;
+            } else if (template === 4) {
+              answer = String(a * a - b * b + c);
+              taskEl.textContent = `Berechne a² − b² + c für a = ${a}, b = ${b} und c = ${c}.`;
+            } else {
+              const k = randomInt(2, 6);
+              answer = String(k * c - (a + b));
+              taskEl.textContent = `Berechne ${k}c − (a + b) für a = ${a}, b = ${b} und c = ${c}.`;
+            }
+          }
+          state.answer = answer;
+        }
+        answerEl.focus();
+      }
+
+      document.querySelectorAll('input[name="terms-mode"]').forEach(input => input.addEventListener('change', () => {
+        state.mode = input.value;
+        generateTermsTask();
+      }));
+      document.querySelectorAll('[data-terms-level]').forEach(button => button.addEventListener('click', () => {
+        state.level = Number(button.dataset.termsLevel);
+        document.querySelectorAll('[data-terms-level]').forEach(item => item.classList.toggle('active', item === button));
+        generateTermsTask();
+      }));
+      document.getElementById('terms-check').addEventListener('click', checkAnswer);
+      document.getElementById('terms-next').addEventListener('click', generateTermsTask);
+      document.getElementById('terms-reset').addEventListener('click', () => {
+        state.correct = 0; state.attempts = 0; state.streak = 0;
+        updateTermsStats();
+        feedbackEl.textContent = '';
+      });
+      answerEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      generateTermsTask();
+    })();
+
+    (() => {
+      const state = { level: 1, answer: '0', correct: 0, attempts: 0, streak: 0 };
+      const taskEl = document.getElementById('equations-task');
+      const answerEl = document.getElementById('equations-answer');
+      const feedbackEl = document.getElementById('equations-feedback');
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+      const reduceFraction = (numerator, denominator) => {
+        if (denominator === 0) return String(numerator);
+        if (denominator < 0) { numerator *= -1; denominator *= -1; }
+        const divisor = gcd(numerator, denominator) || 1;
+        numerator /= divisor;
+        denominator /= divisor;
+        return denominator === 1 ? String(numerator) : `${numerator}/${denominator}`;
+      };
+      const fractionHTML = (numerator, denominator) => {
+        if (denominator < 0) {
+          numerator *= -1;
+          denominator *= -1;
+        }
+        const divisor = gcd(numerator, denominator) || 1;
+        numerator /= divisor;
+        denominator /= divisor;
+        if (denominator === 1) return String(numerator);
+        return `<span class="equations-inline-fraction"><span class="equations-fraction-numerator">${numerator}</span><span class="equations-fraction-bar"></span><span class="equations-fraction-denominator">${denominator}</span></span>`;
+      };
+      const formatAddend = value => value < 0 ? `− ${Math.abs(value)}` : `+ ${value}`;
+      const signNumber = value => value < 0 ? `−${Math.abs(value)}` : String(value);
+
+      function parseFraction(value) {
+        const normalized = String(value).trim().replace(',', '.').replace('−', '-');
+        if (!normalized) return null;
+        if (/^[+-]?\d+\/[+-]?\d+$/.test(normalized)) {
+          const [numeratorText, denominatorText] = normalized.split('/');
+          const numerator = Number(numeratorText);
+          const denominator = Number(denominatorText);
+          if (!denominator) return null;
+          return denominator < 0
+            ? { numerator: -numerator, denominator: -denominator }
+            : { numerator, denominator };
+        }
+        if (/^[+-]?\d+(?:\.\d+)?$/.test(normalized)) {
+          const number = Number(normalized);
+          if (!Number.isFinite(number)) return null;
+          if (Number.isInteger(number)) return { numerator: number, denominator: 1 };
+          const parts = normalized.split('.');
+          const decimals = parts[1].length;
+          const denominator = 10 ** decimals;
+          const numerator = Math.round(number * denominator);
+          return { numerator, denominator };
+        }
+        return null;
+      }
+
+      function fractionsEqual(left, right) {
+        const l = parseFraction(left);
+        const r = parseFraction(right);
+        if (!l || !r) return false;
+        return l.numerator * r.denominator === r.numerator * l.denominator;
+      }
+
+      function updateStats() {
+        document.getElementById('equations-correct').textContent = String(state.correct);
+        document.getElementById('equations-attempts').textContent = String(state.attempts);
+        document.getElementById('equations-streak').textContent = String(state.streak);
+        document.getElementById('equations-rate').textContent = `${state.attempts ? Math.round(state.correct / state.attempts * 100) : 0} %`;
+      }
+
+      function generateTask() {
+        answerEl.value = '';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'equations-feedback';
+        let equation;
+
+        if (state.level === 1) {
+          const x = randomInt(-9, 9);
+          const type = randomInt(0, 2);
+          if (type === 0) {
+            const b = randomInt(-9, 9);
+            equation = `x ${formatAddend(b)} = ${x + b}`;
+            state.answer = String(x);
+          } else if (type === 1) {
+            const a = randomInt(2, 9) * (randomInt(0, 1) ? 1 : -1);
+            equation = `${signNumber(a)}x = ${a * x}`;
+            state.answer = String(x);
+          } else {
+            const a = randomInt(2, 9) * (randomInt(0, 1) ? 1 : -1);
+            const b = randomInt(-9, 9);
+            equation = `${signNumber(a)}x ${formatAddend(b)} = ${a * x + b}`;
+            state.answer = String(x);
+          }
+        } else if (state.level === 2) {
+          const x = randomInt(-8, 8);
+          const type = randomInt(0, 1);
+          if (type === 0) {
+            const a = randomInt(2, 7);
+            const b = randomInt(-8, 8);
+            const c = randomInt(2, 7);
+            const d = a * x + b - c * x;
+            equation = `${a}x ${formatAddend(b)} = ${c}x ${formatAddend(d)}`;
+            state.answer = String(x);
+          } else {
+            const a = randomInt(2, 6);
+            const b = randomInt(-7, 7);
+            const c = randomInt(1, 6);
+            const d = a * (x + b) - c * x;
+            equation = `${a}(x ${formatAddend(b)}) = ${c}x ${formatAddend(d)}`;
+            state.answer = String(x);
+          }
+        } else {
+          const type = randomInt(0, 2);
+          if (type === 0) {
+            const b = randomInt(-8, 8);
+            const denominator = randomInt(2, 6);
+            const right = randomInt(-5, 5);
+            const x = denominator * right - b;
+            equation = `(x ${formatAddend(b)}) : ${denominator} = ${right}`;
+            state.answer = String(x);
+          } else if (type === 1) {
+            const numerator = randomInt(1, 5);
+            const denominator = randomInt(2, 7);
+            const p = randomInt(-12, 12);
+            const q = randomInt(1, 6);
+            const cNumerator = numerator * p;
+            const cDenominator = denominator * q;
+            equation = `${fractionHTML(numerator, denominator)} · x = ${fractionHTML(cNumerator, cDenominator)}`;
+            state.answer = reduceFraction(p, q);
+          } else {
+            const a = randomInt(2, 5);
+            const b = randomInt(-7, 7);
+            const c = randomInt(1, 5);
+            const x = randomInt(-6, 6);
+            const d = a * (x + b) - c * x;
+            equation = `${a}(x ${formatAddend(b)}) = ${c}x ${formatAddend(d)}`;
+            state.answer = String(x);
+          }
+        }
+        taskEl.innerHTML = equation;
+        answerEl.focus();
+      }
+
+      function checkAnswer() {
+        const input = answerEl.value.trim();
+        if (!input) {
+          feedbackEl.className = 'equations-feedback bad';
+          feedbackEl.textContent = 'Gib zuerst eine Lösung ein.';
+          answerEl.focus();
+          return;
+        }
+        state.attempts++;
+        const correct = fractionsEqual(input, state.answer);
+        if (correct) {
+          state.correct++;
+          state.streak++;
+          feedbackEl.className = 'equations-feedback good';
+          feedbackEl.textContent = 'Richtig!';
+          window.setTimeout(generateTask, 900);
+        } else {
+          state.streak = 0;
+          feedbackEl.className = 'equations-feedback bad';
+          feedbackEl.textContent = `Nicht ganz richtig. Lösung: x = ${state.answer}`;
+        }
+        updateStats();
+      }
+
+      document.querySelectorAll('[data-equations-level]').forEach(button => button.addEventListener('click', () => {
+        state.level = Number(button.dataset.equationsLevel);
+        document.querySelectorAll('[data-equations-level]').forEach(item => item.classList.toggle('active', item === button));
+        generateTask();
+      }));
+      document.getElementById('equations-check').addEventListener('click', checkAnswer);
+      document.getElementById('equations-next').addEventListener('click', generateTask);
+      document.getElementById('equations-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'equations-feedback';
+        updateStats();
+      });
+      answerEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      generateTask();
+    })();
+
+    (() => {
       const topics = [
         ['fraction', 'Bruch-Darstellungen'],
         ['fraction-arithmetic', 'Bruchrechnen'],
+        ['equations', 'Gleichungen'],
         ['arithmetic', 'Grundrechenarten'],
         ['coordinates', 'Koordinatensystem'],
         ['linear-functions', 'Lineare Funktionen'],
@@ -3419,7 +3995,8 @@
         ['numberline-calc', 'Rechnen am Zahlenstrahl'],
         ['rounding', 'Runden'],
         ['conversion', 'Umrechnungen'],
-        ['numberline', 'Zahlenstrahl']
+        ['numberline', 'Zahlenstrahl'],
+        ['terms', 'Terme']
       ];
       const subtopics = {
         fraction: [
@@ -3439,6 +4016,11 @@
           ['unlike-sub', 'Subtraktion ungleichnamiger Brüche'],
           ['multiply', 'Multiplikation von Brüchen'],
           ['divide', 'Division von Brüchen']
+        ],
+        equations: [
+          ['equations-1', 'Gleichungen · Stufe 1'],
+          ['equations-2', 'Gleichungen · Stufe 2'],
+          ['equations-3', 'Gleichungen · Stufe 3']
         ],
         arithmetic: [
           ['arithmetic-add-1', 'Addition · Stufe 1'],
@@ -3490,6 +4072,17 @@
         numberline: [
           ['numberline-read', 'Zahl ablesen'],
           ['numberline-place', 'Zahl eintragen']
+        ],
+        terms: [
+          ['terms-set-up-1', 'Terme aufstellen · Stufe 1'],
+          ['terms-set-up-2', 'Terme aufstellen · Stufe 2'],
+          ['terms-set-up-3', 'Terme aufstellen · Stufe 3'],
+          ['terms-simplify-1', 'Terme vereinfachen · Stufe 1'],
+          ['terms-simplify-2', 'Terme vereinfachen · Stufe 2'],
+          ['terms-simplify-3', 'Terme vereinfachen · Stufe 3'],
+          ['terms-evaluate-1', 'Wert eines Terms · Stufe 1'],
+          ['terms-evaluate-2', 'Wert eines Terms · Stufe 2'],
+          ['terms-evaluate-3', 'Wert eines Terms · Stufe 3']
         ]
       };
       const selectedSubtopicsByTopic = Object.fromEntries(
@@ -3538,6 +4131,57 @@
       const formatSigned = value => value < 0 ? `(${value})` : String(value);
 
       function createExercise(topic, subtopicId) {
+        if (topic === 'equations') {
+          const difficulty = Number(subtopicId.match(/^equations-([123])$/)?.[1] || 1);
+          const formatAddend = value => value < 0 ? `− ${Math.abs(value)}` : `+ ${value}`;
+          const signNumber = value => value < 0 ? `−${Math.abs(value)}` : String(value);
+          if (difficulty === 1) {
+            const x = randomInt(-9, 9);
+            const type = randomInt(0, 2);
+            if (type === 0) {
+              const b = randomInt(-9, 9);
+              return { question: `Löse die Gleichung: x ${formatAddend(b)} = ${x + b}`, answer: `x = ${x}` };
+            }
+            if (type === 1) {
+              const a = randomInt(2, 9) * (randomInt(0, 1) ? 1 : -1);
+              return { question: `Löse die Gleichung: ${signNumber(a)}x = ${a * x}`, answer: `x = ${x}` };
+            }
+            const a = randomInt(2, 9) * (randomInt(0, 1) ? 1 : -1);
+            const b = randomInt(-9, 9);
+            return { question: `Löse die Gleichung: ${signNumber(a)}x ${formatAddend(b)} = ${a * x + b}`, answer: `x = ${x}` };
+          }
+          if (difficulty === 2) {
+            const x = randomInt(-8, 8);
+            if (randomInt(0, 1) === 0) {
+              const a = randomInt(2, 7);
+              const b = randomInt(-8, 8);
+              const c = randomInt(2, 7);
+              const d = a * x + b - c * x;
+              return { question: `Löse die Gleichung: ${a}x ${formatAddend(b)} = ${c}x ${formatAddend(d)}`, answer: `x = ${x}` };
+            }
+            const a = randomInt(2, 6);
+            const b = randomInt(-7, 7);
+            const c = randomInt(1, 6);
+            const d = a * (x + b) - c * x;
+            return { question: `Löse die Gleichung: ${a}(x ${formatAddend(b)}) = ${c}x ${formatAddend(d)}`, answer: `x = ${x}` };
+          }
+          const type = randomInt(0, 1);
+          if (type === 0) {
+            const b = randomInt(-8, 8);
+            const denominator = randomInt(2, 6);
+            const right = randomInt(-5, 5);
+            const x = denominator * right - b;
+            return { question: `Löse die Gleichung: (x ${formatAddend(b)}) : ${denominator} = ${right}`, answer: `x = ${x}` };
+          }
+          const numerator = randomInt(1, 5);
+          const denominator = randomInt(2, 7);
+          const p = randomInt(-12, 12);
+          const q = randomInt(1, 6);
+          const cNumerator = numerator * p;
+          const cDenominator = denominator * q;
+          return { question: `Löse die Gleichung: ${numerator}/${denominator} · x = ${reduce(cNumerator, cDenominator)}`, answer: `x = ${reduce(p, q)}` };
+        }
+
         if (topic === 'arithmetic') {
           const [, operation, difficulty] = subtopicId.match(/^arithmetic-(add|subtract|multiply|divide)-([12])$/);
           const operator = { add: '+', subtract: '−', multiply: '·', divide: ':' }[operation];
@@ -3636,6 +4280,116 @@
             question: `Berechne und kürze: ${numeratorA}/${denominatorA} ${operation} ${numeratorB}/${denominatorB} =`,
             answer: reduce(numerator, resultDenominator)
           };
+        }
+
+        if (topic === 'terms') {
+          const [, kind, difficultyText] = subtopicId.match(/^terms-(set-up|simplify|evaluate)-([123])$/);
+          const difficulty = Number(difficultyText);
+          if (kind === 'set-up') {
+            if (difficulty === 1) {
+              const variable = pick(['x', 'a']);
+              const height = randomInt(2, 9);
+              const figureType = randomInt(0, 2);
+              if (figureType === 0 && randomInt(0, 1) === 0) {
+                return { question: `Ein Rechteck hat die Seitenlängen ${variable} und ${height}. Stelle einen Term für den Umfang auf.`, answer: `2${variable}+${2 * height}` };
+              }
+              if (figureType === 0) {
+                return { question: `Ein Rechteck hat die Seitenlängen ${variable} und ${height}. Stelle einen Term für den Flächeninhalt auf.`, answer: `${height}${variable}` };
+              }
+              if (figureType === 1) {
+                const b = randomInt(2, 8);
+                const c = randomInt(2, 8);
+                const d = randomInt(2, 8);
+                return { question: `Ein Fünfeck hat die Seitenlängen ${variable}, ${b}, ${c}, ${height} und ${d}. Stelle einen Term für den Umfang auf.`, answer: `${variable}+${b+c+height+d}` };
+              }
+              const b = randomInt(2, 8);
+              const c = randomInt(2, 8);
+              const d = randomInt(2, 8);
+              return { question: `Ein Sechseck hat die Seitenlängen ${variable}, ${b}, ${c}, ${d}, ${height} und ${height}. Stelle einen Term für den Umfang auf.`, answer: `${variable}+${b+c+d+2*height}` };
+            }
+            if (difficulty === 2) {
+              const a = randomInt(2, 7);
+              const b = randomInt(2, 7);
+              const figureType = randomInt(0, 1);
+              if (figureType === 0 && randomInt(0, 1) === 0) {
+                return { question: `Ein Dreieck hat die Seitenlängen x, ${a} und ${b}. Stelle einen Term für den Umfang auf.`, answer: `x+${a + b}` };
+              }
+              if (figureType === 0) {
+                return { question: `Ein Dreieck hat die Grundseite x und die Höhe ${a}. Stelle einen Term für den Flächeninhalt auf.`, answer: `${a / 2}x` };
+              }
+              if (randomInt(0, 1) === 0) {
+                return { question: `Ein Trapez hat die parallelen Seiten ${a} und ${b} sowie die Höhe x. Stelle einen Term für den Flächeninhalt auf.`, answer: `(${a+b})x/2` };
+              }
+              return { question: `Ein Trapez hat die Seitenlängen x, ${a}, ${b} und ${a + 1}. Stelle einen Term für den Umfang auf.`, answer: `x+${a+b+a+1}` };
+            }
+            const a = randomInt(2, 6);
+            const b = randomInt(2, 6);
+            const c = randomInt(1, 4);
+            if (randomInt(0, 1) === 0) {
+              return { question: `Die L-Figur hat oben die Länge x, am rechten Absatz die Länge z, senkrecht jeweils y und links ${c}. Die untere Seite hat die Länge x + z. Stelle einen Term für den Umfang auf.`, answer: `2x+2y+2z+${c}` };
+            }
+            const height = randomInt(2, 7);
+            return { question: `Die Gesamtfläche besteht aus zwei Rechtecken mit den Breiten ${a}x und ${b}y sowie der gemeinsamen Höhe ${height}. Stelle einen Term für die Gesamtfläche auf.`, answer: `${a * height}x+${b * height}y` };
+          }
+          if (kind === 'simplify') {
+            if (difficulty === 1) {
+              const variable = pick(['x', 'a', 'y']);
+              const a = randomInt(1, 5);
+              const b = randomInt(1, 5);
+              return { question: `Vereinfache: ${a}${variable} + ${b}${variable}`, answer: `${a + b}${variable}` };
+            }
+            if (difficulty === 2) {
+              const x = randomInt(2, 6);
+              const y = randomInt(1, 5);
+              const minusX = randomInt(1, x);
+              const plusY = randomInt(1, y);
+              return { question: `Vereinfache: ${x}x + ${y}y - ${minusX}x + ${plusY}y`, answer: `${x - minusX}x+${y + plusY}y` };
+            }
+            const c = randomInt(1, 8);
+            const extra = randomInt(1, 5);
+            if (randomInt(0, 1) === 0) {
+              const x = randomInt(2, 5);
+              return { question: `Vereinfache: ${x}(a + ${c}) + ${extra}a`, answer: `${x + extra}a+${x * c}` };
+            }
+            return { question: `Vereinfache: 3(a - ${c}) + ${extra}a`, answer: `${3 + extra}a-${3 * c}` };
+          }
+          if (difficulty === 1) {
+            const x = randomInt(-5, 8);
+            const coefficient = randomInt(2, 6);
+            const constant = randomInt(-5, 8);
+            return { question: `Berechne ${coefficient}x ${constant < 0 ? '−' : '+'} ${Math.abs(constant)} für x = ${x}.`, answer: String(coefficient * x + constant) };
+          }
+          if (difficulty === 2) {
+            const x = randomInt(-4, 6);
+            const y = randomInt(-4, 6);
+            const a = randomInt(2, 5);
+            const b = randomInt(2, 5);
+            const c = randomInt(-8, 8);
+            return { question: `Berechne ${a}x + ${b}y ${c < 0 ? '−' : '+'} ${Math.abs(c)} für x = ${x} und y = ${y}.`, answer: String(a * x + b * y + c) };
+          }
+          const a = randomInt(-5, 5);
+          const b = randomInt(-5, 5);
+          const c = randomInt(-5, 5);
+          const template = randomInt(0, 5);
+          if (template === 0) {
+            return { question: `Berechne 2(a − b) + 3c für a = ${a}, b = ${b} und c = ${c}.`, answer: String(2 * (a - b) + 3 * c) };
+          }
+          if (template === 1) {
+            const k = randomInt(2, 5);
+            return { question: `Berechne ${k}a − 4b + c für a = ${a}, b = ${b} und c = ${c}.`, answer: String(k * a - 4 * b + c) };
+          }
+          if (template === 2) {
+            const k = randomInt(2, 4);
+            return { question: `Berechne ${k}(a + b) − 2c für a = ${a}, b = ${b} und c = ${c}.`, answer: String(k * (a + b) - 2 * c) };
+          }
+          if (template === 3) {
+            return { question: `Berechne ab + c für a = ${a}, b = ${b} und c = ${c}.`, answer: String(a * b + c) };
+          }
+          if (template === 4) {
+            return { question: `Berechne a² − b² + c für a = ${a}, b = ${b} und c = ${c}.`, answer: String(a * a - b * b + c) };
+          }
+          const k = randomInt(2, 6);
+          return { question: `Berechne ${k}c − (a + b) für a = ${a}, b = ${b} und c = ${c}.`, answer: String(k * c - (a + b)) };
         }
 
         if (topic === 'coordinates') {
