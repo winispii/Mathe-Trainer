@@ -815,6 +815,13 @@
     #matheband .matheband-topic, #matheband .matheband-field { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc; }
     #matheband .matheband-topic { cursor: pointer; }
     #matheband .matheband-topic input { accent-color: var(--primary); }
+    #matheband .matheband-subtopics { display: grid; gap: 8px; }
+    #matheband .matheband-subtopic-group { border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+    #matheband .matheband-subtopic-group summary { padding: 10px 12px; cursor: pointer; font-weight: 750; }
+    #matheband .matheband-subtopic-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; padding: 0 10px 10px; }
+    #matheband .matheband-subtopic { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 7px; background: #f8fafc; cursor: pointer; }
+    #matheband .matheband-subtopic input { flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--primary); }
+    #matheband .matheband-identity { grid-column: 1 / -1; }
     #matheband .matheband-field { justify-content: space-between; font-weight: 700; }
     #matheband .matheband-field input { width: min(62%, 230px); min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; }
     #matheband .matheband-footer { display: flex; align-items: end; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
@@ -1376,7 +1383,7 @@
           </header>
           <div class="matheband-content">
             <div class="matheband-settings">
-              <fieldset>
+              <fieldset class="matheband-topic-settings">
                 <legend>Themen auswählen</legend>
                 <div class="matheband-topics">
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction" checked> Bruch-Darstellungen</label>
@@ -1391,7 +1398,11 @@
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
                 </div>
               </fieldset>
-              <fieldset>
+              <fieldset class="matheband-subtopic-settings">
+                <legend>Unterthemen auswählen</legend>
+                <div class="matheband-subtopics" id="matheband-subtopics" aria-live="polite"></div>
+              </fieldset>
+              <fieldset class="matheband-identity">
                 <legend>Angaben auf dem Aufgabenblatt</legend>
                 <label class="matheband-field">Name <input id="matheband-name" type="text" autocomplete="name"></label>
                 <label class="matheband-field">Klasse <input id="matheband-class" type="text" autocomplete="off"></label>
@@ -3409,9 +3420,113 @@
         ['conversion', 'Umrechnungen'],
         ['numberline', 'Zahlenstrahl']
       ];
+      const subtopics = {
+        fraction: [
+          ['color', 'Bruchmodell einfärben'],
+          ['identify', 'Eingefärbten Bruch bestimmen'],
+          ['fraction-to-percent', 'Bruch in Prozent umwandeln'],
+          ['fraction-to-decimal', 'Bruch in Dezimalzahl umwandeln'],
+          ['percent-to-fraction', 'Prozent in Bruch umwandeln'],
+          ['percent-to-decimal', 'Prozent in Dezimalzahl umwandeln'],
+          ['decimal-to-fraction', 'Dezimalzahl in Bruch umwandeln'],
+          ['decimal-to-percent', 'Dezimalzahl in Prozent umwandeln']
+        ],
+        'fraction-arithmetic': [
+          ['same-add', 'Addition gleichnamiger Brüche'],
+          ['same-sub', 'Subtraktion gleichnamiger Brüche'],
+          ['unlike-add', 'Addition ungleichnamiger Brüche'],
+          ['unlike-sub', 'Subtraktion ungleichnamiger Brüche'],
+          ['multiply', 'Multiplikation von Brüchen'],
+          ['divide', 'Division von Brüchen']
+        ],
+        arithmetic: [
+          ['arithmetic-add-1', 'Addition · Stufe 1'],
+          ['arithmetic-add-2', 'Addition · Stufe 2'],
+          ['arithmetic-subtract-1', 'Subtraktion · Stufe 1'],
+          ['arithmetic-subtract-2', 'Subtraktion · Stufe 2'],
+          ['arithmetic-multiply-1', 'Multiplikation · Stufe 1'],
+          ['arithmetic-multiply-2', 'Multiplikation · Stufe 2'],
+          ['arithmetic-divide-1', 'Division · Stufe 1'],
+          ['arithmetic-divide-2', 'Division · Stufe 2']
+        ],
+        coordinates: [
+          ['coordinates-read', 'Punkt ablesen'],
+          ['coordinates-place', 'Punkt eintragen']
+        ],
+        'linear-functions': [
+          ['linear-read', 'Funktionsgleichung bestimmen'],
+          ['linear-draw', 'Graph zeichnen']
+        ],
+        'quadratic-functions': [
+          ['quadratic-vertex', 'Scheitelpunkt ablesen'],
+          ['quadratic-equation', 'Scheitelpunktform bestimmen'],
+          ['quadratic-place', 'Scheitelpunkt eintragen']
+        ],
+        'numberline-calc': [
+          ['numberline-calc-add', 'Addition am Zahlenstrahl'],
+          ['numberline-calc-subtract', 'Subtraktion am Zahlenstrahl'],
+          ['numberline-calc-multiply', 'Multiplikation am Zahlenstrahl']
+        ],
+        rounding: [
+          ['rounding-0', 'Auf ganze Zahlen runden'],
+          ['rounding-1', 'Auf 1 Nachkommastelle runden'],
+          ['rounding-2', 'Auf 2 Nachkommastellen runden'],
+          ['rounding-3', 'Auf 3 Nachkommastellen runden'],
+          ['rounding-4', 'Auf 4 Nachkommastellen runden'],
+          ['rounding-random', 'Zufällige Nachkommastellen']
+        ],
+        conversion: [
+          ['conversion-bundle', 'Zeit, Geld und Länge'],
+          ['conversion-mixed', 'Gemischte Größen'],
+          ['conversion-length', 'Länge'],
+          ['conversion-time', 'Zeit'],
+          ['conversion-money', 'Geld (Euro)'],
+          ['conversion-area', 'Fläche'],
+          ['conversion-volume', 'Volumen'],
+          ['conversion-speed', 'Geschwindigkeit'],
+          ['conversion-mass', 'Masse']
+        ],
+        numberline: [
+          ['numberline-read', 'Zahl ablesen'],
+          ['numberline-place', 'Zahl eintragen']
+        ]
+      };
+      const selectedSubtopicsByTopic = Object.fromEntries(
+        Object.entries(subtopics).map(([topicId, options]) => [topicId, options.map(([id]) => id)])
+      );
+      const subtopicsEl = document.getElementById('matheband-subtopics');
+      const topicInputs = document.querySelectorAll('input[name="matheband-topic"]');
+      function renderSubtopics() {
+        subtopicsEl.innerHTML = Array.from(topicInputs)
+          .filter(input => input.checked)
+          .map(input => {
+            const topicId = input.value;
+            const topicName = topics.find(([id]) => id === topicId)[1];
+            const options = subtopics[topicId];
+            const selected = selectedSubtopicsByTopic[topicId];
+            const checkedCount = options.filter(([id]) => selected.includes(id)).length;
+            return `<details class="matheband-subtopic-group" data-topic="${topicId}"><summary>${topicName} – Unterthemen (${checkedCount}/${options.length})</summary><div class="matheband-subtopic-options">${options.map(([id, label]) => `<label class="matheband-subtopic"><input type="checkbox" name="matheband-subtopic" data-topic="${topicId}" value="${id}"${selected.includes(id) ? ' checked' : ''}><span>${label}</span></label>`).join('')}</div></details>`;
+          })
+          .join('');
+      }
+      topicInputs.forEach(input => input.addEventListener('change', renderSubtopics));
+      subtopicsEl.addEventListener('change', event => {
+        const input = event.target.closest('input[name="matheband-subtopic"]');
+        if (!input) return;
+        const topicId = input.dataset.topic;
+        selectedSubtopicsByTopic[topicId] = Array.from(
+          subtopicsEl.querySelectorAll(`input[name="matheband-subtopic"][data-topic="${topicId}"]:checked`)
+        ).map(checkbox => checkbox.value);
+        const topicName = topics.find(([id]) => id === topicId)[1];
+        const options = subtopics[topicId];
+        const checkedCount = selectedSubtopicsByTopic[topicId].length;
+        subtopicsEl.querySelector(`details[data-topic="${topicId}"] summary`).textContent =
+          `${topicName} – Unterthemen (${checkedCount}/${options.length})`;
+      });
+      renderSubtopics();
       const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
       const pick = values => values[randomInt(0, values.length - 1)];
-      const formatDecimal = value => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4, useGrouping: false }).format(value);
+      const formatDecimal = value => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 8, useGrouping: false }).format(value);
       const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
       const reduce = (numerator, denominator) => {
         const divisor = gcd(Math.abs(numerator), denominator) || 1;
@@ -3421,16 +3536,26 @@
       };
       const formatSigned = value => value < 0 ? `(${value})` : String(value);
 
-      function createExercise(topic) {
+      function createExercise(topic, subtopicId) {
         if (topic === 'arithmetic') {
-          const operator = pick(['+', '−', '·', ':']);
+          const [, operation, difficulty] = subtopicId.match(/^arithmetic-(add|subtract|multiply|divide)-([12])$/);
+          const operator = { add: '+', subtract: '−', multiply: '·', divide: ':' }[operation];
+          const level = Number(difficulty);
           let a, b, answer;
-          if (operator === '+') {
-            a = randomInt(-50, 100); b = randomInt(-50, 100); answer = a + b;
+          if (level === 1 && operator === '+') {
+            a = randomInt(0, 100); b = randomInt(0, 100 - a); answer = a + b;
+          } else if (level === 1 && operator === '−') {
+            a = randomInt(0, 100); b = randomInt(0, a); answer = a - b;
+          } else if (level === 1 && operator === '·') {
+            a = randomInt(1, 10); b = randomInt(1, 10); answer = a * b;
+          } else if (level === 1) {
+            b = randomInt(1, 10); answer = randomInt(1, 10); a = b * answer;
+          } else if (operator === '+') {
+            a = randomInt(-100, 100); b = randomInt(-100, 100); answer = a + b;
           } else if (operator === '−') {
-            a = randomInt(-50, 100); b = randomInt(-50, 100); answer = a - b;
+            a = randomInt(-100, 100); b = randomInt(-100, 100); answer = a - b;
           } else if (operator === '·') {
-            a = randomInt(-12, 12); b = randomInt(-12, 12); answer = a * b;
+            a = randomInt(-10, 10); b = randomInt(-10, 10); answer = a * b;
           } else {
             b = randomInt(-10, 10) || 1; answer = randomInt(-10, 10); a = b * answer;
           }
@@ -3438,7 +3563,16 @@
         }
 
         if (topic === 'fraction') {
-          if (Math.random() < 0.35) {
+          if (subtopicId === 'color') {
+            const denominator = randomInt(2, 10);
+            const numerator = randomInt(1, denominator - 1);
+            return {
+              question: `Färbe ${numerator}/${denominator} des Modells ein.`,
+              answer: `${numerator}/${denominator}`,
+              visual: { type: 'fraction-bar', numerator: 0, denominator }
+            };
+          }
+          if (subtopicId === 'identify') {
             const denominator = randomInt(2, 10);
             const numerator = randomInt(1, denominator - 1);
             return {
@@ -3447,21 +3581,46 @@
               visual: { type: 'fraction-bar', numerator, denominator }
             };
           }
-          const denominator = pick([2, 4, 5, 8, 10, 20, 25, 50, 100]);
+          if (subtopicId.startsWith('fraction-to-')) {
+            const denominator = pick([2, 4, 5, 8, 10, 20, 25, 50, 100]);
+            const numerator = randomInt(1, denominator - 1);
+            const value = numerator / denominator;
+            return subtopicId === 'fraction-to-percent'
+              ? { question: `Wandle ${numerator}/${denominator} in Prozent um.`, answer: `${formatDecimal(value * 100)} %` }
+              : { question: `Wandle ${numerator}/${denominator} in eine Dezimalzahl um.`, answer: formatDecimal(value) };
+          }
+          const denominator = pick([10, 100]);
           const numerator = randomInt(1, denominator - 1);
-          const targetPercent = Math.random() < 0.5;
           const value = numerator / denominator;
-          return targetPercent
-            ? { question: `Wandle ${numerator}/${denominator} in Prozent um.`, answer: `${formatDecimal(value * 100)} %` }
-            : { question: `Wandle ${numerator}/${denominator} in eine Dezimalzahl um.`, answer: formatDecimal(value) };
+          if (subtopicId === 'percent-to-fraction') {
+            return { question: `Wandle ${formatDecimal(value * 100)} % in einen Bruch um.`, answer: reduce(numerator, denominator) };
+          }
+          if (subtopicId === 'percent-to-decimal') {
+            return { question: `Wandle ${formatDecimal(value * 100)} % in eine Dezimalzahl um.`, answer: formatDecimal(value) };
+          }
+          if (subtopicId === 'decimal-to-fraction') {
+            return { question: `Wandle ${formatDecimal(value)} in einen Bruch um.`, answer: reduce(numerator, denominator) };
+          }
+          return { question: `Wandle ${formatDecimal(value)} in Prozent um.`, answer: `${formatDecimal(value * 100)} %` };
         }
 
         if (topic === 'fraction-arithmetic') {
           const denominatorA = randomInt(2, 10);
-          const denominatorB = randomInt(2, 10);
+          let denominatorB = randomInt(2, 10);
+          if (subtopicId.startsWith('same-')) denominatorB = denominatorA;
+          if (subtopicId.startsWith('unlike-')) {
+            while (denominatorB === denominatorA) denominatorB = randomInt(2, 10);
+          }
           const numeratorA = randomInt(1, denominatorA - 1);
           const numeratorB = randomInt(1, denominatorB - 1);
-          const operation = pick(['+', '−', '·', ':']);
+          const operation = {
+            'same-add': '+',
+            'same-sub': '−',
+            'unlike-add': '+',
+            'unlike-sub': '−',
+            multiply: '·',
+            divide: ':'
+          }[subtopicId];
           const denominator = denominatorA * denominatorB;
           const left = numeratorA * (denominator / denominatorA);
           const right = numeratorB * (denominator / denominatorB);
@@ -3479,49 +3638,45 @@
         }
 
         if (topic === 'coordinates') {
-          if (Math.random() < 0.5) {
-            let x = randomInt(-4, 4);
-            let y = randomInt(-4, 4);
-            while (x === 0 && y === 0) {
-              x = randomInt(-4, 4);
-              y = randomInt(-4, 4);
-            }
+          const x = randomInt(-4, 4) || 1;
+          const y = randomInt(-4, 4) || -1;
+          if (subtopicId === 'coordinates-read') {
             return {
               question: 'Lies die Koordinaten des markierten Punktes ab.',
               answer: `P(${x} | ${y})`,
               visual: { type: 'coordinate-point', x, y }
             };
           }
-          const x = randomInt(-9, 9) || 1;
-          const y = randomInt(-9, 9) || 1;
-          const quadrant = x > 0 ? (y > 0 ? 'I' : 'IV') : (y > 0 ? 'II' : 'III');
-          return { question: `In welchem Quadranten liegt der Punkt P(${x} | ${y})?`, answer: `Quadrant ${quadrant}` };
+          return {
+            question: `Trage den Punkt P(${x} | ${y}) in das Koordinatensystem ein.`,
+            answer: `P(${x} | ${y})`,
+            visual: { type: 'coordinate-grid' }
+          };
         }
 
         if (topic === 'linear-functions') {
-          if (Math.random() < 0.5) {
+          if (subtopicId === 'linear-read') {
             const slope = pick([-2, -1, 1, 2]);
             const intercept = randomInt(-2, 2);
-            const possibleInputs = Array.from({ length: 9 }, (_, index) => index - 4)
-              .filter(input => Math.abs(slope * input + intercept) <= 4);
-            const x = pick(possibleInputs);
-            const y = slope * x + intercept;
             return {
-              question: `Lies f(${x}) am Graphen ab.`,
-              answer: String(y),
-              visual: { type: 'linear-graph', slope, intercept, x, y }
+              question: 'Lies die Funktionsgleichung f(x) = mx + b am Graphen ab.',
+              answer: `f(x) = ${slope}x ${intercept < 0 ? '−' : '+'} ${Math.abs(intercept)}`,
+              visual: { type: 'linear-graph', slope, intercept, x: 0, y: intercept }
             };
           }
           const slope = pick([-3, -2, -1, 1, 2, 3]);
           const intercept = randomInt(-8, 8);
-          const x = randomInt(-6, 6);
           const equation = `f(x) = ${slope === 1 ? '' : slope === -1 ? '−' : `${slope} · `}x${intercept < 0 ? ` − ${Math.abs(intercept)}` : ` + ${intercept}`}`;
-          return { question: `Gegeben ist ${equation}. Berechne f(${x}).`, answer: String(slope * x + intercept) };
+          return {
+            question: `Zeichne den Graphen von ${equation}.`,
+            answer: equation,
+            visual: { type: 'blank-grid' }
+          };
         }
 
         if (topic === 'quadratic-functions') {
-          if (Math.random() < 0.5) {
-            const a = pick([-1, -0.5, 0.5, 1]);
+          if (subtopicId === 'quadratic-vertex') {
+            const a = pick([-1, 1]);
             const d = randomInt(-2, 2);
             const e = randomInt(-2, 2);
             return {
@@ -3530,44 +3685,65 @@
               visual: { type: 'quadratic-graph', a, d, e }
             };
           }
-          const a = pick([-2, -1, 1, 2]);
-          const d = randomInt(-4, 4);
-          const e = randomInt(-5, 5);
-          const x = randomInt(-4, 4);
-          const shifted = x - d;
+          const a = subtopicId === 'quadratic-equation' ? pick([-2, -1, 1, 2]) : pick([-1, 1]);
+          const d = randomInt(-2, 2);
+          const e = randomInt(-2, 2);
           const aText = a === 1 ? '' : a === -1 ? '−' : String(a);
           const dText = d === 0 ? 'x' : d < 0 ? `(x + ${Math.abs(d)})` : `(x − ${d})`;
           const equation = `f(x) = ${aText}${dText}² ${e < 0 ? `− ${Math.abs(e)}` : `+ ${e}`}`;
-          return { question: `Gegeben ist ${equation}. Berechne f(${x}).`, answer: String(a * shifted * shifted + e) };
+          return subtopicId === 'quadratic-place'
+            ? {
+              question: `Trage den Scheitelpunkt der Funktion ${equation} ein.`,
+              answer: `S(${d} | ${e})`,
+              visual: { type: 'blank-grid' }
+            }
+            : {
+              question: 'Lies die Scheitelpunktform f(x) = a(x − d)² + e am Graphen ab.',
+              answer: equation,
+              visual: { type: 'quadratic-graph', a, d, e }
+            };
         }
 
         if (topic === 'numberline-calc') {
           const start = randomInt(-15, 15);
           const amount = randomInt(1, 12) * (Math.random() < 0.5 ? -1 : 1);
-          const addition = Math.random() < 0.5;
-          const result = addition ? start + amount : start - amount;
-          const operator = addition ? '+' : '−';
-          return { question: `Berechne den Sprung am Zahlenstrahl: ${formatSigned(start)} ${operator} ${formatSigned(amount)} =`, answer: String(result) };
+          const operation = subtopicId.replace('numberline-calc-', '');
+          const operator = { add: '+', subtract: '−', multiply: '·' }[operation];
+          const first = operation === 'multiply' ? randomInt(1, 4) : start;
+          const second = operation === 'multiply' ? randomInt(1, 4) : amount;
+          const result = operation === 'add' ? first + second
+            : operation === 'subtract' ? first - second
+              : first * second;
+          return { question: `Berechne am Zahlenstrahl: ${formatSigned(first)} ${operator} ${formatSigned(second)} =`, answer: String(result) };
         }
 
         if (topic === 'rounding') {
-          const digits = randomInt(0, 3);
-          const number = randomInt(100, 99999) / 1000;
+          const selectedDigits = subtopicId.replace('rounding-', '');
+          const digits = selectedDigits === 'random' ? randomInt(0, 4) : Number(selectedDigits);
+          const decimalPlaces = randomInt(1, 7);
+          const intPart = randomInt(10, 999);
+          const decimalPart = String(randomInt(0, (10 ** decimalPlaces) - 1)).padStart(decimalPlaces, '0');
+          const number = Number(`${intPart}.${decimalPart}`);
           const answer = Math.round((number + Number.EPSILON) * (10 ** digits)) / (10 ** digits);
           return { question: `Runde ${formatDecimal(number)} auf ${digits === 0 ? 'ganze Zahlen' : `${digits} Nachkommastelle${digits === 1 ? '' : 'n'}`}.`, answer: formatDecimal(answer) };
         }
 
         if (topic === 'conversion') {
-          const dimensions = [
-            { name: 'Länge', units: [['mm', 1], ['cm', 10], ['m', 1000], ['km', 1000000]] },
-            { name: 'Zeit', units: [['s', 1], ['min', 60], ['h', 3600]] },
-            { name: 'Geld', units: [['ct', 1], ['€', 100]] },
-            { name: 'Fläche', units: [['cm²', 1], ['m²', 10000]] },
-            { name: 'Volumen', units: [['ml', 1], ['l', 1000]] },
-            { name: 'Masse', units: [['g', 1], ['kg', 1000], ['t', 1000000]] },
-            { name: 'Geschwindigkeit', units: [['m/s', 1], ['km/h', 1 / 3.6]] }
-          ];
-          const dimension = pick(dimensions);
+          const dimensions = {
+            length: { name: 'Länge', units: [['mm', 1], ['cm', 10], ['m', 1000], ['km', 1000000]] },
+            time: { name: 'Zeit', units: [['s', 1], ['min', 60], ['h', 3600]] },
+            money: { name: 'Geld', units: [['ct', 1], ['€', 100]] },
+            area: { name: 'Fläche', units: [['cm²', 1], ['m²', 10000]] },
+            volume: { name: 'Volumen', units: [['ml', 1], ['l', 1000]] },
+            mass: { name: 'Masse', units: [['g', 1], ['kg', 1000], ['t', 1000000]] },
+            speed: { name: 'Geschwindigkeit', units: [['m/s', 1], ['km/h', 1 / 3.6]] }
+          };
+          const bundle = ['time', 'money', 'length'];
+          const requestedDimension = subtopicId.replace('conversion-', '');
+          const available = requestedDimension === 'mixed' ? Object.keys(dimensions)
+            : requestedDimension === 'bundle' ? bundle
+              : [requestedDimension];
+          const dimension = dimensions[pick(available)];
           let fromIndex = randomInt(0, dimension.units.length - 1);
           let toIndex = randomInt(0, dimension.units.length - 1);
           while (toIndex === fromIndex) toIndex = randomInt(0, dimension.units.length - 1);
@@ -3580,7 +3756,7 @@
           };
         }
 
-        if (topic === 'numberline' && Math.random() < 0.6) {
+        if (topic === 'numberline' && subtopicId === 'numberline-read') {
           const value = randomInt(-4, 4);
           return {
             question: 'Welche Zahl ist markiert?',
@@ -3588,13 +3764,11 @@
             visual: { type: 'numberline-point', value }
           };
         }
-
-        const step = randomInt(2, 9);
-        const start = randomInt(-20, 20);
-        const tick = randomInt(1, 8);
+        const value = randomInt(-4, 4);
         return {
-          question: `Auf dem Zahlenstrahl ist der Abstand zwischen zwei Strichen ${step}. Welche Zahl steht ${tick} Striche rechts von ${formatSigned(start)}?`,
-          answer: String(start + tick * step)
+          question: `Trage die Zahl ${value} auf dem Zahlenstrahl ein.`,
+          answer: String(value),
+          visual: { type: 'numberline-blank' }
         };
       }
 
@@ -3715,7 +3889,10 @@
       }
 
       function createExerciseLayout(exercises) {
-        const coordinateExercises = exercises.filter(exercise => exercise.topicId === 'coordinates');
+        const coordinateExercises = exercises.filter(exercise =>
+          exercise.topicId === 'coordinates' && exercise.visual && exercise.visual.type === 'coordinate-point'
+        );
+        const groupedCoordinateExercises = new Set(coordinateExercises);
         const coordinateGroups = [];
         const remaining = coordinateExercises.slice();
         const candidates = [];
@@ -3752,7 +3929,7 @@
         }
 
         const blocks = exercises
-          .filter(exercise => exercise.topicId !== 'coordinates')
+          .filter(exercise => !groupedCoordinateExercises.has(exercise))
           .map(exercise => ({ type: 'exercise', exercises: [exercise] }))
           .concat(coordinateGroups);
         const columnCount = exercises.length >= 10 ? 2 : 1;
@@ -3829,7 +4006,7 @@
 
       function drawCoordinateGrid(commands, visual, x, top, size) {
         const grid = drawPlotGrid(commands, x, top, size);
-        visual.points.forEach(point => {
+        (visual.points || []).forEach(point => {
           const pointX = grid.xAt(point.x);
           const pointY = grid.yAt(point.y);
           const markerRadius = Math.max(4.5, Math.min(6.5, grid.unitX * 0.55));
@@ -3849,8 +4026,10 @@
           drawRule(commands, tickX, lineY - 3, tickX, lineY + 3, 0.7, '0.16 0.25 0.42 RG');
           if (value % 2 === 0) drawText(commands, String(value), tickX - 4, lineY + 13, 6);
         }
-        const markerX = startX + (visual.value + 5) * unit;
-        drawXMarker(commands, markerX, lineY, 4, 2, '0.82 0.12 0.12 RG');
+        if (Number.isFinite(visual.value)) {
+          const markerX = startX + (visual.value + 5) * unit;
+          drawXMarker(commands, markerX, lineY, 4, 2, '0.82 0.12 0.12 RG');
+        }
       }
 
       function drawLinearGraph(commands, visual, x, top, size) {
@@ -3895,7 +4074,7 @@
         if (exercise.visual.type === 'fraction-bar') {
           return { width: Math.min(150, width * 0.55), height: Math.min(32, height - 12) };
         }
-        if (exercise.visual.type === 'numberline-point') {
+        if (exercise.visual.type === 'numberline-point' || exercise.visual.type === 'numberline-blank') {
           return { width: Math.min(170, width * 0.66), height: Math.min(52, height - 12) };
         }
         const size = Math.min(148, width * 0.58, height - 8);
@@ -3990,6 +4169,12 @@
         }
         if (exercise.visual && exercise.visual.type === 'numberline-point') {
           drawNumberLine(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight);
+        }
+        if (exercise.visual && exercise.visual.type === 'numberline-blank') {
+          drawNumberLine(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight);
+        }
+        if (exercise.visual && (exercise.visual.type === 'coordinate-grid' || exercise.visual.type === 'blank-grid')) {
+          drawCoordinateGrid(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth);
         }
         if (exercise.visual && (exercise.visual.type === 'linear-graph' || exercise.visual.type === 'quadratic-graph')) {
           const graphTop = top + (height - visualHeight) / 2;
@@ -4154,6 +4339,16 @@
           window.alert('Bitte wähle mindestens ein Thema aus.');
           return;
         }
+        const selectedSubtopics = Object.fromEntries(selectedTopics.map(topicId => [
+          topicId,
+          Array.from(subtopicsEl.querySelectorAll(`input[name="matheband-subtopic"][data-topic="${topicId}"]:checked`))
+            .map(input => input.value)
+            .filter(value => subtopics[topicId].some(([id]) => id === value))
+        ]));
+        if (selectedTopics.some(topicId => !selectedSubtopics[topicId].length)) {
+          window.alert('Bitte wähle für jedes ausgewählte Thema mindestens ein Unterthema aus.');
+          return;
+        }
         const parsedDate = parseGermanDate(dateInput.value);
         if (!parsedDate) {
           window.alert('Bitte gib ein gültiges Datum im Format TT.MM.JJJJ ein (z. B. 01.12.2026).');
@@ -4165,8 +4360,9 @@
         const count = Number(document.querySelector('input[name="matheband-count"]:checked').value);
         const exercises = Array.from({ length: count }, () => {
           const topicId = pick(selectedTopics);
+          const subtopicId = pick(selectedSubtopics[topicId]);
           const [unused, topicName] = topics.find(([id]) => id === topicId);
-          return { ...createExercise(topicId), topicId, topicName };
+          return { ...createExercise(topicId, subtopicId), topicId, topicName };
         });
         const identity = {
           name: document.getElementById('matheband-name').value.trim(),
