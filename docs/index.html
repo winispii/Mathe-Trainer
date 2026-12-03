@@ -662,6 +662,7 @@
       #numberline-calc .calculation-body { padding: 24px 22px; }
       #matheband .matheband-settings { grid-template-columns: 1fr; }
       #terms-app .terms-layout { grid-template-columns: 1fr; }
+      #powers-app .powers-layout { grid-template-columns: 1fr; }
       #equations-app .equations-answer-row { flex-direction: column; align-items: stretch; }
       #equations-app .equations-answer, #equations-app .equations-answer-row .primary { width: 100%; }
       #equations-app .equations-layout { grid-template-columns: 1fr; }
@@ -697,6 +698,9 @@
       #numberline-calc .calculation-direction { flex-direction: column; align-items: stretch; }
       #numberline-calc .calculation-direction-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #numberline-calc .calculation-direction-choice { min-width: 0; }
+      #powers-app .powers-body { padding: 22px 18px; }
+      #powers-app .powers-answer-row { flex-direction: column; align-items: stretch; }
+      #powers-app .powers-answer, #powers-app .powers-answer-row .primary { width: 100%; }
     }
       body { padding: 0; }
       header, .content { padding: 22px 18px; }
@@ -833,6 +837,8 @@
     #matheband .matheband-counts { display: flex; gap: 8px; }
     #matheband .matheband-counts label { display: inline-flex; align-items: center; gap: 5px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc; cursor: pointer; font-weight: 700; }
     #matheband .matheband-counts input { accent-color: var(--primary); }
+    #matheband .matheband-compact { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc; cursor: pointer; font-weight: 750; }
+    #matheband .matheband-compact input { accent-color: var(--primary); }
     #matheband .matheband-date { min-height: 40px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font: inherit; }
     #matheband .matheband-submit { min-height: 42px; }
     #matheband .matheband-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
@@ -856,6 +862,30 @@
     #terms-app .terms-stat strong { display: block; font-size: 1.45rem; }
     #terms-app .terms-stat span { color: var(--muted); font-size: .82rem; }
     #terms-app [hidden] { display: none !important; }
+    #powers-app .powers-body { padding: 28px 32px 32px; }
+    #powers-app .powers-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #powers-app .powers-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
+    #powers-app .powers-controls { display: grid; gap: 16px; }
+    #powers-app .powers-options { display: grid; gap: 7px; }
+    #powers-app .powers-option { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: #fff; cursor: pointer; }
+    #powers-app .powers-option input { margin-top: 3px; accent-color: var(--primary); }
+    #powers-app .powers-task { min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; font-size: clamp(1.35rem, 4vw, 2.1rem); font-weight: 800; }
+    #powers-app .powers-task-instruction { color: var(--muted); font-size: .58em; line-height: 1.2; }
+    #powers-app .powers-task-expression { line-height: 1.4; }
+    #powers-app .powers-fraction { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; vertical-align: middle; margin: 0 .06em; font-size: .72em; line-height: 1; }
+    #powers-app .powers-fraction-numerator { padding: 0 .12em .08em; }
+    #powers-app .powers-fraction-denominator { min-width: 100%; padding: .08em .12em 0; border-top: 1.5px solid currentColor; text-align: center; }
+    #powers-app .powers-answer-row { display: flex; justify-content: center; gap: 9px; margin-top: 16px; }
+    #powers-app .powers-answer { width: min(100%, 340px); padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-size: 1.12rem; }
+    #powers-app .powers-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; outline: none; }
+    #powers-app .powers-feedback { min-height: 29px; margin: 14px 0 4px; text-align: center; font-weight: 800; }
+    #powers-app .powers-feedback.good { color: var(--good); }
+    #powers-app .powers-feedback.bad { color: var(--bad); }
+    #powers-app .powers-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #powers-app .powers-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #fff; text-align: center; }
+    #powers-app .powers-stat strong { display: block; font-size: 1.45rem; }
+    #powers-app .powers-stat span { color: var(--muted); font-size: .82rem; }
+    #powers-app .powers-hint { color: var(--muted); font-size: .9rem; }
     #equations-app .equations-body { padding: 28px 32px 32px; }
     #equations-app .equations-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
     #equations-app .equations-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
@@ -911,6 +941,7 @@
         <button class="nav-btn active" type="button" data-view="arithmetic">Grundrechenarten</button>
         <button class="nav-btn" type="button" data-view="coordinates">Koordinatensystem</button>
         <button class="nav-btn" type="button" data-view="linear-functions">Lineare Funktionen</button>
+        <button class="nav-btn" type="button" data-view="powers">Potenzen</button>
         <button class="nav-btn" type="button" data-view="quadratic-functions">Quadratische Funktionen</button>
         <button class="nav-btn" type="button" data-view="numberline-calc">Rechnen am Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="rounding">Runden</button>
@@ -1157,6 +1188,49 @@
                 </div>
                 <button id="terms-next" class="secondary" type="button">Neue Aufgabe</button>
                 <button id="terms-reset" class="secondary" type="button">Statistik zurücksetzen</button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="powers" class="app-panel">
+        <div class="card" id="powers-app">
+          <header>
+            <h1>Potenzen</h1>
+            <p>Schreibe Produkte als Potenzen, Potenzen als Produkte und vereinfache mit Potenzgesetzen.</p>
+          </header>
+          <div class="powers-body">
+            <div class="powers-layout">
+              <article class="powers-card">
+                <div id="powers-task" class="powers-task" aria-live="polite"><span class="powers-task-instruction">Schreibe als Potenz:</span><span class="powers-task-expression">3 · 3 · 3</span></div>
+                <div class="powers-answer-row">
+                  <input id="powers-answer" class="powers-answer" type="text" autocomplete="off" placeholder="Antwort eingeben" aria-label="Deine Antwort">
+                  <button id="powers-check" class="primary" type="button">Prüfen</button>
+                </div>
+                <div id="powers-feedback" class="powers-feedback" aria-live="polite"></div>
+                <p class="powers-hint">Schreibe Potenzen mit hochgestelltem Exponenten, zum Beispiel (−3)⁴ oder (1,5)². Dezimalzahlen kannst du mit Komma oder Punkt eingeben; bei Produkten kannst du ·, × oder * verwenden.</p>
+              </article>
+              <aside class="powers-card powers-controls">
+                <fieldset>
+                  <legend>Aufgabentyp</legend>
+                  <div class="powers-options" aria-label="Aufgabentypen">
+                    <label class="powers-option"><input type="radio" name="powers-mode" value="product-to-power" checked> <span><strong>Produkt als Potenz</strong><br><span class="small">Auch mit negativen Faktoren</span></span></label>
+                    <label class="powers-option"><input type="radio" name="powers-mode" value="power-to-product"> <span><strong>Potenz als Produkt</strong></span></label>
+                    <label class="powers-option"><input type="radio" name="powers-mode" value="laws"> <span><strong>Mit Potenzgesetzen vereinfachen</strong></span></label>
+                  </div>
+                </fieldset>
+                <div>
+                  <h3 style="margin:0 0 8px;">Statistik</h3>
+                  <div class="powers-stats">
+                    <div class="powers-stat"><strong id="powers-correct">0</strong><span>Richtig</span></div>
+                    <div class="powers-stat"><strong id="powers-attempts">0</strong><span>Versuche</span></div>
+                    <div class="powers-stat"><strong id="powers-streak">0</strong><span>Serie</span></div>
+                    <div class="powers-stat"><strong id="powers-rate">0 %</strong><span>Quote</span></div>
+                  </div>
+                </div>
+                <button id="powers-next" class="secondary" type="button">Neue Aufgabe</button>
+                <button id="powers-reset" class="secondary" type="button">Statistik zurücksetzen</button>
               </aside>
             </div>
           </div>
@@ -1531,12 +1605,13 @@
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="arithmetic" checked> Grundrechenarten</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="coordinates" checked> Koordinatensystem</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="linear-functions" checked> Lineare Funktionen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="powers" checked> Potenzen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="quadratic-functions" checked> Quadratische Funktionen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline-calc" checked> Rechnen am Zahlenstrahl</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="rounding" checked> Runden</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="terms" checked> Terme</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="conversion" checked> Umrechnungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="terms" checked> Terme</label>
                 </div>
               </fieldset>
               <fieldset class="matheband-subtopic-settings">
@@ -1559,6 +1634,7 @@
                 </div>
               </fieldset>
               <label for="matheband-date"><strong>Datum (TT.MM.JJJJ)</strong><br><input class="matheband-date" id="matheband-date" type="text" placeholder="TT.MM.JJJJ" maxlength="10" autocomplete="off" required></label>
+              <label class="matheband-compact"><input id="matheband-compact" type="checkbox"> kompakt</label>
               <button class="primary matheband-submit" id="matheband-generate" type="button">PDF herunterladen</button>
               <button class="secondary matheband-submit" id="matheband-generate-word" type="button">Word herunterladen</button>
             </div>
@@ -3798,6 +3874,218 @@
     })();
 
     (() => {
+      const state = { mode: 'product-to-power', base: { numerator: 3, denominator: 1, display: '3' }, exponent: 3, answer: '', correct: 0, attempts: 0, streak: 0, locked: false, taskId: 0 };
+      const taskEl = document.getElementById('powers-task');
+      const answerEl = document.getElementById('powers-answer');
+      const feedbackEl = document.getElementById('powers-feedback');
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = values => values[randomInt(0, values.length - 1)];
+      const superscriptDigits = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      const superscriptToDigit = Object.fromEntries(Object.entries(superscriptDigits).map(([digit, superscript]) => [superscript, digit]));
+      const formatBase = base => {
+        if (base.fractionDenominator) {
+          const numerator = Math.abs(base.fractionNumerator);
+          const sign = base.fractionNumerator < 0 ? '−' : '';
+          return `(${sign}<span class="powers-fraction" role="math" aria-label="${base.fractionNumerator} geteilt durch ${base.fractionDenominator}"><span class="powers-fraction-numerator">${numerator}</span><span class="powers-fraction-denominator">${base.fractionDenominator}</span></span>)`;
+        }
+        return base.display;
+      };
+      const formatExponent = exponent => `<sup>${exponent}</sup>`;
+      const formatPower = (base, exponent) => `${formatBase(base)}${formatExponent(exponent)}`;
+      const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+      const renderTask = (instruction, expression) => {
+        taskEl.innerHTML = `<span class="powers-task-instruction">${instruction}</span><span class="powers-task-expression">${expression}</span>`;
+      };
+
+      function normalizedBase(numerator, denominator) {
+        if (!Number.isInteger(numerator) || !Number.isInteger(denominator) || denominator === 0) return null;
+        if (denominator < 0) {
+          numerator *= -1;
+          denominator *= -1;
+        }
+        const divisor = gcd(numerator, denominator) || 1;
+        return { numerator: numerator / divisor, denominator: denominator / divisor };
+      }
+
+      function createBase() {
+        const sign = randomInt(0, 1) ? 1 : -1;
+        const type = pick(['integer', 'fraction', 'decimal']);
+        if (type === 'integer') {
+          const value = sign * randomInt(2, 5);
+          return { numerator: value, denominator: 1, display: value < 0 ? `(−${Math.abs(value)})` : String(value) };
+        }
+        if (type === 'fraction') {
+          const denominator = randomInt(2, 9);
+          const numerator = sign * randomInt(1, denominator - 1);
+          return {
+            ...normalizedBase(numerator, denominator),
+            fractionNumerator: numerator,
+            fractionDenominator: denominator
+          };
+        }
+
+        const numerator = sign * randomInt(2, 49);
+        const whole = Math.floor(Math.abs(numerator) / 10);
+        const decimal = Math.abs(numerator) % 10;
+        return {
+          ...normalizedBase(numerator, 10),
+          display: `(${numerator < 0 ? '−' : ''}${whole},${decimal})`
+        };
+      };
+
+      function parsePower(input) {
+        const normalized = input.replace(/−/g, '-').replace(/\s/g, '');
+        const superscriptMatch = normalized.match(/^(.+?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
+        if (superscriptMatch) {
+          const base = parseBase(superscriptMatch[1]);
+          const exponent = Number(superscriptMatch[2].replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, digit => superscriptToDigit[digit]));
+          return base ? { base, exponent } : null;
+        }
+
+        const match = normalized.match(/^(.+)\^(\d+)$/);
+        if (!match) return null;
+        const base = parseBase(match[1]);
+        return base ? { base, exponent: Number(match[2]) } : null;
+      }
+
+      function parseBase(input) {
+        const value = input.startsWith('(') && input.endsWith(')') ? input.slice(1, -1) : input;
+        const fraction = value.match(/^(-?\d+)\/(\d+)$/);
+        if (fraction) return normalizedBase(Number(fraction[1]), Number(fraction[2]));
+
+        const decimal = value.match(/^(-?\d+)(?:[.,](\d+))?$/);
+        if (!decimal) return null;
+        const decimalPlaces = decimal[2] ? decimal[2].length : 0;
+        const denominator = 10 ** decimalPlaces;
+        const fractionalDigits = decimal[2] || '';
+        const numerator = Number(decimal[1]) * denominator + (decimal[1].startsWith('-') ? -1 : 1) * Number(fractionalDigits || 0);
+        return normalizedBase(numerator, denominator);
+      }
+
+      function parseProduct(input) {
+        const factors = input.replace(/−/g, '-').replace(/[·⋅×]/g, '*').replace(/\s/g, '').split('*');
+        const bases = factors.map(parseBase);
+        return bases.every(Boolean) ? bases : null;
+      }
+
+      function generateTask() {
+        state.taskId++;
+        state.locked = false;
+        answerEl.value = '';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'powers-feedback';
+
+        if (state.mode === 'product-to-power') {
+          state.base = createBase();
+          state.exponent = randomInt(2, 5);
+          const product = Array(state.exponent).fill(formatBase(state.base)).join(' · ');
+          state.answer = formatPower(state.base, state.exponent);
+          renderTask('Schreibe als Potenz:', product);
+          answerEl.placeholder = 'Potenz eingeben';
+        } else if (state.mode === 'power-to-product') {
+          state.base = createBase();
+          state.exponent = randomInt(2, 5);
+          state.answer = Array(state.exponent).fill(formatBase(state.base)).join(' · ');
+          renderTask('Schreibe als Produkt:', formatPower(state.base, state.exponent));
+          answerEl.placeholder = 'Produkt eingeben';
+        } else {
+          state.base = createBase();
+          const law = pick(['product', 'power', 'quotient']);
+          let expression;
+          let resultExponent;
+
+          if (law === 'product') {
+            const firstExponent = randomInt(2, 5);
+            const secondExponent = randomInt(2, 5);
+            expression = `${formatPower(state.base, firstExponent)} · ${formatPower(state.base, secondExponent)}`;
+            resultExponent = firstExponent + secondExponent;
+          } else if (law === 'power') {
+            const firstExponent = randomInt(2, 5);
+            const secondExponent = randomInt(2, 5);
+            expression = `(${formatPower(state.base, firstExponent)})${formatExponent(secondExponent)}`;
+            resultExponent = firstExponent * secondExponent;
+          } else {
+            const largerExponent = randomInt(4, 6);
+            const smallerExponent = randomInt(2, largerExponent - 2);
+            expression = `${formatPower(state.base, largerExponent)} : ${formatPower(state.base, smallerExponent)}`;
+            resultExponent = largerExponent - smallerExponent;
+          }
+
+          state.exponent = resultExponent;
+          state.answer = formatPower(state.base, resultExponent);
+          renderTask('Vereinfache mit Potenzgesetzen:', expression);
+          answerEl.placeholder = 'Vereinfachte Potenz eingeben';
+        }
+
+        answerEl.focus();
+      }
+
+      function updateStats() {
+        document.getElementById('powers-correct').textContent = String(state.correct);
+        document.getElementById('powers-attempts').textContent = String(state.attempts);
+        document.getElementById('powers-streak').textContent = String(state.streak);
+        document.getElementById('powers-rate').textContent = `${state.attempts ? Math.round(state.correct / state.attempts * 100) : 0} %`;
+      }
+
+      function checkAnswer() {
+        if (state.locked) return;
+        const input = answerEl.value.trim();
+        if (!input) {
+          feedbackEl.className = 'powers-feedback bad';
+          feedbackEl.textContent = 'Gib zuerst eine Antwort ein.';
+          answerEl.focus();
+          return;
+        }
+
+        let correct = false;
+        if (state.mode === 'power-to-product') {
+          const factors = parseProduct(input);
+          correct = factors !== null && factors.length === state.exponent && factors.every(factor => factor.numerator === state.base.numerator && factor.denominator === state.base.denominator);
+        } else {
+          const power = parsePower(input);
+          correct = power !== null && power.base.numerator === state.base.numerator && power.base.denominator === state.base.denominator && power.exponent === state.exponent;
+        }
+
+        state.attempts++;
+        if (correct) {
+          state.correct++;
+          state.streak++;
+          state.locked = true;
+          feedbackEl.className = 'powers-feedback good';
+          feedbackEl.textContent = 'Richtig!';
+          const taskId = state.taskId;
+          window.setTimeout(() => {
+            if (state.taskId === taskId) generateTask();
+          }, 850);
+        } else {
+          state.streak = 0;
+          feedbackEl.className = 'powers-feedback bad';
+          feedbackEl.innerHTML = `Nicht ganz richtig. Lösung: ${state.answer}`;
+        }
+        updateStats();
+      }
+
+      document.querySelectorAll('input[name="powers-mode"]').forEach(input => input.addEventListener('change', () => {
+        state.mode = input.value;
+        generateTask();
+      }));
+      document.getElementById('powers-check').addEventListener('click', checkAnswer);
+      document.getElementById('powers-next').addEventListener('click', generateTask);
+      document.getElementById('powers-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        updateStats();
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'powers-feedback';
+      });
+      answerEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      generateTask();
+    })();
+
+    (() => {
       const state = { level: 1, answer: '0', correct: 0, attempts: 0, streak: 0 };
       const taskEl = document.getElementById('equations-task');
       const answerEl = document.getElementById('equations-answer');
@@ -3991,12 +4279,13 @@
         ['arithmetic', 'Grundrechenarten'],
         ['coordinates', 'Koordinatensystem'],
         ['linear-functions', 'Lineare Funktionen'],
+        ['powers', 'Potenzen'],
         ['quadratic-functions', 'Quadratische Funktionen'],
         ['numberline-calc', 'Rechnen am Zahlenstrahl'],
         ['rounding', 'Runden'],
+        ['terms', 'Terme'],
         ['conversion', 'Umrechnungen'],
-        ['numberline', 'Zahlenstrahl'],
-        ['terms', 'Terme']
+        ['numberline', 'Zahlenstrahl']
       ];
       const subtopics = {
         fraction: [
@@ -4039,6 +4328,11 @@
         'linear-functions': [
           ['linear-read', 'Funktionsgleichung bestimmen'],
           ['linear-draw', 'Graph zeichnen']
+        ],
+        powers: [
+          ['powers-product-to-power', 'Produkt als Potenz schreiben'],
+          ['powers-power-to-product', 'Potenz als Produkt schreiben'],
+          ['powers-laws', 'Mit Potenzgesetzen vereinfachen']
         ],
         'quadratic-functions': [
           ['quadratic-vertex', 'Scheitelpunkt ablesen'],
@@ -4129,8 +4423,71 @@
         return d === 1 ? String(n) : `${n}/${d}`;
       };
       const formatSigned = value => value < 0 ? `(${value})` : String(value);
+      const superscriptDigits = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+
+      function createPowersExercise(subtopicId) {
+        const type = pick(['integer', 'fraction', 'decimal']);
+        const sign = randomInt(0, 1) ? 1 : -1;
+        let base;
+        if (type === 'integer') {
+          const value = sign * randomInt(2, 5);
+          base = value < 0 ? `(−${Math.abs(value)})` : String(value);
+        } else if (type === 'fraction') {
+          const denominator = randomInt(2, 9);
+          const numerator = sign * randomInt(1, denominator - 1);
+          base = `(${numerator < 0 ? '−' : ''}${Math.abs(numerator)}/${denominator})`;
+        } else {
+          const numerator = sign * randomInt(2, 49);
+          const whole = Math.floor(Math.abs(numerator) / 10);
+          const decimal = Math.abs(numerator) % 10;
+          base = `(${numerator < 0 ? '−' : ''}${whole},${decimal})`;
+        }
+
+        const exponentText = exponent => String(exponent).replace(/\d/g, digit => superscriptDigits[digit]);
+        const power = exponent => `${base}${exponentText(exponent)}`;
+        if (subtopicId === 'powers-product-to-power') {
+          const exponent = randomInt(2, 5);
+          return {
+            question: `Schreibe als Potenz: ${Array(exponent).fill(base).join(' · ')}`,
+            answer: power(exponent)
+          };
+        }
+        if (subtopicId === 'powers-power-to-product') {
+          const exponent = randomInt(2, 5);
+          return {
+            question: `Schreibe als Produkt: ${power(exponent)}`,
+            answer: Array(exponent).fill(base).join(' · ')
+          };
+        }
+
+        const law = pick(['product', 'power', 'quotient']);
+        let expression;
+        let resultExponent;
+        if (law === 'product') {
+          const firstExponent = randomInt(2, 5);
+          const secondExponent = randomInt(2, 5);
+          expression = `${power(firstExponent)} · ${power(secondExponent)}`;
+          resultExponent = firstExponent + secondExponent;
+        } else if (law === 'power') {
+          const firstExponent = randomInt(2, 5);
+          const secondExponent = randomInt(2, 5);
+          expression = `(${power(firstExponent)})${exponentText(secondExponent)}`;
+          resultExponent = firstExponent * secondExponent;
+        } else {
+          const largerExponent = randomInt(4, 6);
+          const smallerExponent = randomInt(2, largerExponent - 2);
+          expression = `${power(largerExponent)} : ${power(smallerExponent)}`;
+          resultExponent = largerExponent - smallerExponent;
+        }
+        return {
+          question: `Vereinfache mit Potenzgesetzen: ${expression}`,
+          answer: power(resultExponent)
+        };
+      }
 
       function createExercise(topic, subtopicId) {
+        if (topic === 'powers') return createPowersExercise(subtopicId);
+
         if (topic === 'equations') {
           const difficulty = Number(subtopicId.match(/^equations-([123])$/)?.[1] || 1);
           const formatAddend = value => value < 0 ? `− ${Math.abs(value)}` : `+ ${value}`;
@@ -4542,17 +4899,24 @@
         return width + size * (character.charCodeAt(0) > 127 ? 0.56 : 0.52);
       }, 0);
       const richTextWidth = (value, size) => {
-        const parts = String(value).split(/(-?\d+\/\d+)/g);
+        const parts = String(value).split(/(-?\d+\/\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g);
         return parts.reduce((width, part) => {
           const fraction = part.match(/^(-?\d+)\/(\d+)$/);
-          if (!fraction) return width + plainTextWidth(part, size);
-          const fractionSize = size * 0.72;
-          return width + Math.max(
-            plainTextWidth(fraction[1], fractionSize),
-            plainTextWidth(fraction[2], fractionSize)
-          ) + 3;
+          if (fraction) {
+            const fractionSize = size * 0.72;
+            return width + Math.max(
+              plainTextWidth(fraction[1], fractionSize),
+              plainTextWidth(fraction[2], fractionSize)
+            ) + 3;
+          }
+          if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(part)) {
+            const exponent = part.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, digit => superscriptDigitValues[digit]);
+            return width + plainTextWidth(exponent, size * 0.68);
+          }
+          return width + plainTextWidth(part, size);
         }, 0);
       };
+      const superscriptDigitValues = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
       const pdfString = value => {
         let output = '';
         for (const character of normalizePdfText(value)) {
@@ -4599,27 +4963,31 @@
       }
 
       function drawRichText(commands, value, x, baseline, size, bold = false) {
-        const parts = String(value).split(/(-?\d+)\/(\d+)/g);
+        const parts = String(value).split(/(-?\d+\/\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g);
         let cursor = x;
-        for (let index = 0; index < parts.length; index++) {
-          if (index % 3 !== 1) {
-            const text = parts[index];
-            if (text) drawText(commands, text, cursor, baseline, size, bold);
-            cursor += plainTextWidth(text, size);
-            continue;
+        for (const part of parts) {
+          const fraction = part.match(/^(-?\d+)\/(\d+)$/);
+          if (fraction) {
+            const numerator = fraction[1];
+            const denominator = fraction[2];
+            const fractionSize = size * 0.72;
+            const fractionWidth = Math.max(
+              plainTextWidth(numerator, fractionSize),
+              plainTextWidth(denominator, fractionSize)
+            ) + 3;
+            drawText(commands, numerator, cursor + (fractionWidth - plainTextWidth(numerator, fractionSize)) / 2, baseline - 4.5, fractionSize);
+            drawRule(commands, cursor + 0.5, baseline - 2, cursor + fractionWidth - 0.5, baseline - 2, 0.55);
+            drawText(commands, denominator, cursor + (fractionWidth - plainTextWidth(denominator, fractionSize)) / 2, baseline + 5.2, fractionSize);
+            cursor += fractionWidth;
+          } else if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(part)) {
+            const exponent = part.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, digit => superscriptDigitValues[digit]);
+            const exponentSize = size * 0.68;
+            drawText(commands, exponent, cursor, baseline - size * 0.38, exponentSize, bold);
+            cursor += plainTextWidth(exponent, exponentSize);
+          } else {
+            if (part) drawText(commands, part, cursor, baseline, size, bold);
+            cursor += plainTextWidth(part, size);
           }
-          const numerator = parts[index];
-          const denominator = parts[index + 1];
-          const fractionSize = size * 0.72;
-          const fractionWidth = Math.max(
-            plainTextWidth(numerator, fractionSize),
-            plainTextWidth(denominator, fractionSize)
-          ) + 3;
-          drawText(commands, numerator, cursor + (fractionWidth - plainTextWidth(numerator, fractionSize)) / 2, baseline - 4.5, fractionSize);
-          drawRule(commands, cursor + 0.5, baseline - 2, cursor + fractionWidth - 0.5, baseline - 2, 0.55);
-          drawText(commands, denominator, cursor + (fractionWidth - plainTextWidth(denominator, fractionSize)) / 2, baseline + 5.2, fractionSize);
-          cursor += fractionWidth;
-          index++;
         }
       }
 
@@ -4643,7 +5011,7 @@
         drawRule(commands, pageMargin, 126, pageWidth - pageMargin, 126, 0.8);
       }
 
-      function createExerciseLayout(exercises) {
+      function createExerciseLayout(exercises, compact = false) {
         const coordinateExercises = exercises.filter(exercise =>
           exercise.topicId === 'coordinates' && exercise.visual && exercise.visual.type === 'coordinate-point'
         );
@@ -4687,6 +5055,13 @@
           .filter(exercise => !groupedCoordinateExercises.has(exercise))
           .map(exercise => ({ type: 'exercise', exercises: [exercise] }))
           .concat(coordinateGroups);
+        if (compact) {
+          let taskNumber = 1;
+          blocks.forEach(block => block.exercises.forEach(exercise => {
+            exercise.printNumber = taskNumber++;
+          }));
+          return { columns: [blocks], blocks };
+        }
         const columnCount = exercises.length >= 10 ? 2 : 1;
         const columns = Array.from({ length: columnCount }, () => []);
         const columnGap = columnCount > 1 ? 18 : 0;
@@ -4905,7 +5280,7 @@
           : height);
       }
 
-      function drawExerciseCell(commands, exercise, left, top, width, height, showSolution) {
+      function drawExerciseCell(commands, exercise, left, top, width, height, showSolution, compact = false) {
         const numberX = left;
         const questionX = left + 22;
         const dimensions = getExerciseVisualDimensions(exercise, width, height);
@@ -4944,13 +5319,13 @@
           : Math.min(top + height - 11, top + 13 + visibleLines.length * 13.5);
         if (showSolution) {
           drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, solutionBaseline, 12, true);
-        } else {
+        } else if (!compact) {
           drawRule(commands, questionX, solutionBaseline + 6, questionX + Math.min(120, width - 30), solutionBaseline + 6);
         }
         drawRule(commands, left, top + height, left + width, top + height, 0.25, '0.72 G');
       }
 
-      function drawCoordinateGroup(commands, block, left, top, width, rowHeight, showSolution) {
+      function drawCoordinateGroup(commands, block, left, top, width, rowHeight, showSolution, compact = false) {
         const groupHeight = rowHeight * block.exercises.length;
         const graphSize = Math.min(148, groupHeight - 8, width - 99);
         const graphX = left + width - graphSize - 4;
@@ -4966,7 +5341,7 @@
           });
           if (showSolution) {
             drawRichText(commands, exercise.answer, questionX, taskTop + rowHeight - 11, 12, true);
-          } else {
+          } else if (!compact) {
             drawRule(commands, questionX, taskTop + rowHeight - 5, questionX + Math.max(35, Math.min(82, questionWidth - 4)), taskTop + rowHeight - 5);
           }
           if (index < block.exercises.length - 1) {
@@ -5038,22 +5413,100 @@
         return commands.join('\n');
       }
 
-      function createPdf(exercises, identity) {
-        const layout = createExerciseLayout(exercises);
-        const streams = [
-          drawExercisePage(layout, exercises.length, identity),
-          drawSolutionsPage(layout, exercises.length, identity)
-        ];
-        const objects = [
-          '<< /Type /Catalog /Pages 2 0 R >>',
-          '<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>',
-          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>',
-          `<< /Length ${streams[0].length} >>\nstream\n${streams[0]}\nendstream`,
-          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>',
-          `<< /Length ${streams[1].length} >>\nstream\n${streams[1]}\nendstream`,
-          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
-          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
-        ];
+      function getCompactColumnBlockHeights(column, width, availableHeight) {
+        const heights = column.map(block => minimumBlockHeight(block, width));
+        const total = heights.reduce((sum, height) => sum + height, 0);
+        if (total <= availableHeight) return heights;
+        return heights.map(height => height * availableHeight / total);
+      }
+
+      function drawCompactExerciseRow(commands, block, left, top, width) {
+        return 0;
+      }
+
+      function drawCompactExercisePage(layout, exerciseCount, identity) {
+        const commands = [];
+        drawText(commands, 'Matheband', pageMargin, 54, 24, true);
+        drawText(commands, 'Aufgabenblatt', pageMargin, 76, 12);
+        drawIdentity(commands, identity);
+        const startY = 139;
+        const bottomY = 421;
+        const width = pageWidth - pageMargin * 2;
+        const graphicWidth = 148;
+        const textWidth = width - graphicWidth - 18;
+        const textLeft = pageMargin;
+        const graphicLeft = pageWidth - pageMargin - graphicWidth;
+        const blocks = layout.blocks || layout.columns[0];
+
+        drawRule(commands, textLeft + textWidth + 9, startY, textLeft + textWidth + 9, bottomY, 0.5, '0.78 G');
+
+        let taskTop = startY;
+        blocks.forEach(block => {
+          block.exercises.forEach(exercise => {
+            drawText(commands, `${exercise.printNumber}.`, textLeft, taskTop + 11, 11, true);
+            const questionLines = wrapText(exercise.question, textWidth - 22, 11).slice(0, 3);
+            questionLines.forEach((line, lineIndex) => {
+              drawRichText(commands, line, textLeft + 22, taskTop + 11 + lineIndex * 12.5, 11);
+            });
+            taskTop += Math.max(24, 13 + questionLines.length * 12.5);
+          });
+        });
+
+        let graphicTop = startY;
+        blocks.forEach(block => {
+          const exercise = block.exercises[0];
+          if (!exercise.visual) return;
+          if (block.type === 'coordinate-group') {
+            drawCoordinateGrid(commands, exercise.visual, graphicLeft, graphicTop + 4, graphicWidth);
+            graphicTop += graphicWidth + 8;
+          } else if (exercise.visual.type === 'fraction-bar') {
+            drawFractionBar(commands, exercise.visual, graphicLeft, graphicTop + 8, 148, 32);
+            graphicTop += 44;
+          } else if (exercise.visual.type === 'numberline-point' || exercise.visual.type === 'numberline-blank') {
+            drawNumberLine(commands, exercise.visual, graphicLeft, graphicTop + 4, 148, 52);
+            graphicTop += 60;
+          } else if (exercise.visual.type === 'coordinate-grid' || exercise.visual.type === 'blank-grid') {
+            drawCoordinateGrid(commands, exercise.visual, graphicLeft, graphicTop + 4, graphicWidth);
+            graphicTop += graphicWidth + 8;
+          } else if (exercise.visual.type === 'linear-graph') {
+            drawLinearGraph(commands, exercise.visual, graphicLeft, graphicTop + 4, graphicWidth);
+            graphicTop += graphicWidth + 8;
+          } else if (exercise.visual.type === 'quadratic-graph') {
+            drawQuadraticGraph(commands, exercise.visual, graphicLeft, graphicTop + 4, graphicWidth);
+            graphicTop += graphicWidth + 8;
+          }
+        });
+        drawText(commands, '1 / 1', pageWidth - pageMargin - 25, pageHeight - 22, 10);
+        return commands.join('\n');
+      }
+
+      function createPdf(exercises, identity, compact = false) {
+        const layout = createExerciseLayout(exercises, compact);
+        const streams = compact
+          ? [drawCompactExercisePage(layout, exercises.length, identity)]
+          : [
+              drawExercisePage(layout, exercises.length, identity),
+              drawSolutionsPage(layout, exercises.length, identity)
+            ];
+        const objects = compact
+          ? [
+              '<< /Type /Catalog /Pages 2 0 R >>',
+              '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+              '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>',
+              `<< /Length ${streams[0].length} >>\nstream\n${streams[0]}\nendstream`,
+              '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+              '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+            ]
+          : [
+              '<< /Type /Catalog /Pages 2 0 R >>',
+              '<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>',
+              '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>',
+              `<< /Length ${streams[0].length} >>\nstream\n${streams[0]}\nendstream`,
+              '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>',
+              `<< /Length ${streams[1].length} >>\nstream\n${streams[1]}\nendstream`,
+              '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+              '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+            ];
         let pdf = '%PDF-1.4\n';
         const offsets = [0];
         objects.forEach((object, index) => {
@@ -5090,9 +5543,20 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&apos;');
-      const wordParagraph = (value, { bold = false, size = 22, after = 100, align = 'left' } = {}) => (
-        `<w:p><w:pPr><w:spacing w:after="${after}"/><w:jc w:val="${align}"/></w:pPr><w:r><w:rPr>${bold ? '<w:b/>' : ''}<w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEscape(value)}</w:t></w:r></w:p>`
-      );
+      const wordParagraph = (value, { bold = false, size = 22, after = 100, align = 'left' } = {}) => {
+        const runProperties = `<w:rPr>${bold ? '<w:b/>' : ''}<w:sz w:val="${size}"/></w:rPr>`;
+        const parts = String(value).split(/(-?\d+)\/(\d+)/g);
+        const content = parts.map((part, index) => {
+          if (index % 3 === 1) {
+            const numerator = xmlEscape(part);
+            const denominator = xmlEscape(parts[index + 1]);
+            return `<m:oMath><m:f><m:fPr><m:type m:val="bar"/></m:fPr><m:num><m:r><m:t>${numerator}</m:t></m:r></m:num><m:den><m:r><m:t>${denominator}</m:t></m:r></m:den></m:f></m:oMath>`;
+          }
+          if (index % 3 === 2 || !part) return '';
+          return `<w:r>${runProperties}<w:t xml:space="preserve">${xmlEscape(part)}</w:t></w:r>`;
+        }).join('');
+        return `<w:p><w:pPr><w:spacing w:after="${after}"/><w:jc w:val="${align}"/></w:pPr>${content}</w:p>`;
+      };
 
       function createWordDiagram(visual) {
         const isFraction = visual.type === 'fraction-bar';
@@ -5279,9 +5743,11 @@
         };
       }
 
-      function wordImageParagraph(relationshipId, imageIndex, image) {
-        const drawing = `<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${image.width}" cy="${image.height}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${imageIndex}" name="Aufgabendiagramm ${imageIndex}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${imageIndex}" name="Diagramm ${imageIndex}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${relationshipId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${image.width}" cy="${image.height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>`;
-        return `<w:p><w:pPr><w:spacing w:after="80"/><w:jc w:val="center"/></w:pPr><w:r>${drawing}</w:r></w:p>`;
+      function wordImageParagraph(relationshipId, imageIndex, image, compact = false) {
+        const width = image.width;
+        const height = image.height;
+        const drawing = `<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${width}" cy="${height}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${imageIndex}" name="Aufgabendiagramm ${imageIndex}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${imageIndex}" name="Diagramm ${imageIndex}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${relationshipId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${width}" cy="${height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>`;
+        return `<w:p><w:pPr><w:spacing w:after="${compact ? 0 : 80}" w:line="240" w:lineRule="exact"/><w:jc w:val="center"/></w:pPr><w:r>${drawing}</w:r></w:p>`;
       }
 
       function createWordExerciseGroups(exercises) {
@@ -5377,11 +5843,30 @@
         return { groups, answers };
       }
 
-      function createWordDocument(exercises, identity) {
+      function createWordDocument(exercises, identity, compact = false) {
         const imageFiles = [];
         const imageRelationships = [];
         const groupedExercises = createWordExerciseGroups(exercises);
-        const exerciseContent = groupedExercises.groups.map((group, index) => {
+        let exerciseContent;
+        if (compact) {
+          exerciseContent = [];
+          const leftContent = exercises.map(exercise =>
+            wordParagraph(`${exercise.printNumber}. ${exercise.question}`, { bold: true, size: 20, after: 40 })
+          ).join('');
+          const rightContent = groupedExercises.groups.map((group, index) => {
+            if (!group.visual) return '';
+            const imageIndex = index + 1;
+            const relationshipId = `rIdImage${imageIndex}`;
+            const image = createWordDiagram(group.visual);
+            imageFiles.push({ name: `word/media/image${imageIndex}.png`, content: image.bytes });
+            imageRelationships.push(`<Relationship Id="${relationshipId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${imageIndex}.png"/>`);
+            return wordImageParagraph(relationshipId, imageIndex, image, false);
+          }).join('');
+          exerciseContent.push(
+            `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="4" w:color="B8C2D1"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="6200"/><w:gridCol w:w="4706"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="6200" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${leftContent}</w:tc><w:tc><w:tcPr><w:tcW w:w="4706" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${rightContent}</w:tc></w:tr></w:tbl>`
+          );
+        } else {
+          exerciseContent = groupedExercises.groups.map((group, index) => {
           let visual = '';
           if (group.visual) {
             const imageIndex = index + 1;
@@ -5389,30 +5874,48 @@
             const image = createWordDiagram(group.visual);
             imageFiles.push({ name: `word/media/image${imageIndex}.png`, content: image.bytes });
             imageRelationships.push(`<Relationship Id="${relationshipId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${imageIndex}.png"/>`);
-            visual = wordImageParagraph(relationshipId, imageIndex, image);
+            visual = wordImageParagraph(relationshipId, imageIndex, image, compact);
+          }
+          if (compact) {
+            let leftContent;
+            if (group.shared) {
+              leftContent = group.exercises.map(exercise =>
+                wordParagraph(`${exercise.printNumber}. ${group.prompts.get(exercise)}`, { bold: true, size: 20, after: 20 })
+              ).join('');
+            } else {
+              const exercise = group.exercises[0];
+              leftContent = wordParagraph(`${exercise.printNumber}. ${exercise.question}`, { bold: true, size: 20, after: 20 });
+            }
+            const rightContent = visual || '';
+            return `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="4" w:color="B8C2D1"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="6200"/><w:gridCol w:w="4706"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="6200" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${leftContent}</w:tc><w:tc><w:tcPr><w:tcW w:w="4706" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${rightContent}</w:tc></w:tr></w:tbl>`;
           }
           if (group.shared) {
-            const heading = wordParagraph(`Gemeinsames Diagramm für Aufgaben ${group.exercises.map(exercise => exercise.printNumber).join(', ')}`, { bold: true, size: 20, after: 60 });
+            const heading = wordParagraph(`Gemeinsames Diagramm für Aufgaben ${group.exercises.map(exercise => exercise.printNumber).join(', ')}`, { bold: true, size: compact ? 18 : 20, after: compact ? 20 : 60 });
             const tasks = group.exercises.map(exercise =>
-              wordParagraph(`${exercise.printNumber}. ${group.prompts.get(exercise)}`, { bold: true, after: 70 })
-              + wordParagraph('Antwort: ______________________________________________', { size: 20, after: 150 })
+              compact
+                ? wordParagraph(`${exercise.printNumber}. ${group.prompts.get(exercise)}`, { bold: true, size: 20, after: 20 })
+                : wordParagraph(`${exercise.printNumber}. ${group.prompts.get(exercise)}`, { bold: true, after: 70 })
+                  + wordParagraph('Antwort: ______________________________________________', { size: 20, after: 150 })
             ).join('');
             return heading + visual + tasks;
           }
           const exercise = group.exercises[0];
-          return wordParagraph(`${exercise.printNumber}. ${exercise.question}`, { bold: true, after: 70 })
+          return wordParagraph(`${exercise.printNumber}. ${exercise.question}`, { bold: true, size: compact ? 20 : 22, after: compact ? 20 : 70 })
             + visual
-            + wordParagraph('Antwort: __________________________________________________', { size: 20, after: 170 });
+            + (compact ? '' : wordParagraph('Antwort: __________________________________________________', { size: 20, after: 170 }));
         });
+        }
         const content = [
-          wordParagraph('Matheband – Aufgabenblatt', { bold: true, size: 32, after: 180 }),
-          wordParagraph(`Name: ${identity.name || '____________________________'}    Klasse: ${identity.className || '____________'}    Datum: ${identity.date}`, { after: 220 }),
+          wordParagraph('Matheband – Aufgabenblatt', { bold: true, size: compact ? 28 : 32, after: compact ? 60 : 180 }),
+          wordParagraph(`Name: ${identity.name || '____________________________'}    Klasse: ${identity.className || '____________'}    Datum: ${identity.date}`, { after: compact ? 80 : 220 }),
           ...exerciseContent,
-          '<w:p><w:r><w:br w:type="page"/></w:r></w:p>',
-          wordParagraph('Lösungen', { bold: true, size: 30, after: 180 }),
-          ...exercises.map(exercise => wordParagraph(`${exercise.printNumber}. ${groupedExercises.answers.get(exercise) || exercise.answer}`, { after: 120 }))
+          ...(compact ? [] : [
+            '<w:p><w:r><w:br w:type="page"/></w:r></w:p>',
+            wordParagraph('Lösungen', { bold: true, size: 30, after: 180 }),
+            ...exercises.map(exercise => wordParagraph(`${exercise.printNumber}. ${groupedExercises.answers.get(exercise) || exercise.answer}`, { after: 120 }))
+          ])
         ].join('');
-        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${content}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${content}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
         const files = [
           {
             name: '[Content_Types].xml',
@@ -5519,6 +6022,7 @@
         dateInput.value = parsedDate.display;
 
         const count = Number(document.querySelector('input[name="matheband-count"]:checked').value);
+        const compact = document.getElementById('matheband-compact').checked;
         const exercises = Array.from({ length: count }, (_, index) => {
           const topicId = pick(selectedTopics);
           const subtopicId = pick(selectedSubtopics[topicId]);
@@ -5530,7 +6034,7 @@
           className: document.getElementById('matheband-class').value.trim(),
           date: parsedDate.display
         };
-        return { exercises, identity, filename: parsedDate.filename };
+        return { exercises, identity, filename: parsedDate.filename, compact };
       }
 
       function downloadFile(blob, filename) {
@@ -5547,16 +6051,16 @@
       document.getElementById('matheband-generate').addEventListener('click', () => {
         const worksheet = collectWorksheetData();
         if (!worksheet) return;
-        const { exercises, identity, filename } = worksheet;
-        const pdf = createPdf(exercises, identity);
+        const { exercises, identity, filename, compact } = worksheet;
+        const pdf = createPdf(exercises, identity, compact);
         downloadFile(new Blob([pdf], { type: 'application/pdf' }), `Matheband-${filename}.pdf`);
       });
 
       document.getElementById('matheband-generate-word').addEventListener('click', () => {
         const worksheet = collectWorksheetData();
         if (!worksheet) return;
-        const { exercises, identity, filename } = worksheet;
-        const docx = createWordDocument(exercises, identity);
+        const { exercises, identity, filename, compact } = worksheet;
+        const docx = createWordDocument(exercises, identity, compact);
         downloadFile(new Blob([docx], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), `Matheband-${filename}.docx`);
       });
     })();
