@@ -701,6 +701,15 @@
       #powers-app .powers-body { padding: 22px 18px; }
       #powers-app .powers-answer-row { flex-direction: column; align-items: stretch; }
       #powers-app .powers-answer, #powers-app .powers-answer-row .primary { width: 100%; }
+      #number-order .number-order-body { padding: 22px 18px; }
+      #number-order .number-order-settings { grid-template-columns: 1fr; }
+      #number-order .compare-task { grid-template-columns: minmax(70px, 1fr) 66px minmax(70px, 1fr); gap: 7px; }
+      #number-order .number-card { min-height: 92px; }
+      #number-order .compare-symbol { min-height: 58px; }
+      #number-order .number-order-actions { flex-direction: column; align-items: stretch; }
+      #number-order .number-order-check, #number-order .number-order-next { width: 100%; }
+      #number-order .order-item { width: min(82px, 27vw); }
+      #number-order .number-order-stats { gap: 7px; }
     }
       body { padding: 0; }
       header, .content { padding: 22px 18px; }
@@ -906,6 +915,55 @@
     #equations-app .equations-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #fff; text-align: center; }
     #equations-app .equations-stat strong { display: block; font-size: 1.45rem; }
     #equations-app .equations-stat span { color: var(--muted); font-size: .82rem; }
+    #number-order .number-order-body { padding: 28px 32px 32px; }
+    #number-order .number-order-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+    #number-order .number-order-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    #number-order .number-order-choice { cursor: pointer; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; color: var(--ink); background: #f8fafc; font-weight: 750; }
+    #number-order .number-order-choice.active { color: #fff; border-color: var(--primary); background: var(--primary); }
+    #number-order .number-order-task { padding-top: 26px; text-align: center; }
+    #number-order .number-order-level-info { min-height: 24px; color: var(--muted); font-weight: 700; }
+    #number-order .compare-task { display: grid; grid-template-columns: minmax(90px, 1fr) 94px minmax(90px, 1fr); align-items: center; gap: 12px; max-width: 620px; margin: 22px auto 0; }
+    #number-order .number-card, #number-order .compare-symbol { min-height: 112px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 16px; background: #f8fafc; color: #102a63; font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 850; box-shadow: 0 8px 20px rgba(30,64,175,.06); }
+    #number-order .compare-symbol { min-height: 72px; border-style: dashed; background: #fff; color: var(--primary); }
+    #number-order .compare-symbol.chosen { border-style: solid; border-color: var(--primary); background: #eff6ff; }
+    #number-order .compare-buttons { display: flex; justify-content: center; gap: 10px; margin: 18px 0 8px; }
+    #number-order .symbol-button { width: 72px; height: 54px; cursor: pointer; border: 2px solid var(--border); border-radius: 12px; background: #fff; color: var(--ink); font-size: 1.7rem; font-weight: 850; }
+    #number-order .symbol-button:hover, #number-order .symbol-button.active { border-color: var(--primary); background: #eff6ff; color: #173e91; }
+    #number-order .fraction { display: inline-flex; flex-direction: column; align-items: center; line-height: .82; font-size: .72em; }
+    #number-order .fraction-bar { width: 1.45em; height: 3px; margin: .12em 0; border-radius: 2px; background: currentColor; }
+    #number-order .order-list { display: flex; justify-content: center; align-items: stretch; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: 22px auto 0; min-height: 130px; }
+    #number-order .order-item { position: relative; width: min(92px, 18vw); min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: grab; user-select: none; touch-action: none; border: 2px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #102a63; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 850; box-shadow: 0 8px 18px rgba(30,64,175,.08); }
+    #number-order .order-item.dragging { opacity: .72; transform: scale(1.04); cursor: grabbing; z-index: 20; }
+    #number-order .move-buttons { display: flex; gap: 4px; }
+    #number-order .move-button { width: 31px; height: 28px; padding: 0; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #334155; font-weight: 900; }
+    #number-order .move-button:disabled { opacity: .35; cursor: default; }
+    #number-order .number-order-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    #number-order .number-order-check, #number-order .number-order-next, #number-order .number-order-reset { cursor: pointer; padding: 11px 15px; border-radius: 10px; font-weight: 800; }
+    #number-order .number-order-check { border: 0; color: #fff; background: var(--primary); }
+    #number-order .number-order-next { border: 1px solid var(--border); color: var(--ink); background: #fff; }
+    #number-order .number-order-reset { display: block; margin: 16px auto 0; border: 1px solid var(--border); color: #334155; background: #fff; }
+    #number-order .number-order-feedback { min-height: 30px; margin: 12px 0 6px; font-weight: 800; }
+    #number-order .number-order-feedback.good { color: var(--good); }
+    #number-order .number-order-feedback.bad { color: var(--bad); }
+    #number-order .number-order-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 560px; margin: 12px auto 0; }
+    #number-order .number-order-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #f8fafc; }
+    #number-order .number-order-stat strong { display: block; font-size: 1.45rem; }
+    #number-order .number-order-stat span { color: var(--muted); font-size: .82rem; }
+    #number-order [hidden] { display: none !important; }
+    .trainer-history { width: calc(100% - 64px); max-width: 916px; margin: 18px auto 24px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 24px rgba(30,64,175,.06); }
+    .trainer-history summary { cursor: pointer; padding: 14px 16px; font-weight: 800; color: #334155; }
+    .trainer-history .trainer-history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 10px; }
+    .trainer-history .trainer-history-clear { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; background: #fff; color: #334155; font-weight: 700; }
+    .trainer-history-list { max-height: 260px; overflow: auto; padding: 0 16px 14px; }
+    .trainer-history-empty { margin: 0; color: var(--muted); }
+    .trainer-history-entry { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+    .trainer-history-entry:first-child { border-top: 0; }
+    .trainer-history-entry strong { grid-column: 1; }
+    .trainer-history-answer { grid-column: 1; color: #334155; }
+    .trainer-history-result { grid-column: 2; grid-row: 1 / span 2; align-self: center; border-radius: 999px; padding: 5px 9px; font-size: .82rem; font-weight: 850; }
+    .trainer-history-result.good { background: #dcfce7; color: var(--good); }
+    .trainer-history-result.bad { background: #fee2e2; color: var(--bad); }
+    @media (max-width: 820px) { .trainer-history { width: calc(100% - 44px); } }
     @media (max-width: 560px) {
       #conversion-app .conversion-content { padding: 18px; }
       #conversion-app .conversion-task { padding: 20px 14px; }
@@ -948,6 +1006,7 @@
         <button class="nav-btn" type="button" data-view="terms">Terme</button>
         <button class="nav-btn" type="button" data-view="conversion">Umrechnungen</button>
         <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
+        <button class="nav-btn" type="button" data-view="number-order">Zahlen ordnen</button>
         <button class="nav-btn" type="button" data-view="matheband">Matheband</button>
       </nav>
     </aside>
@@ -1339,6 +1398,60 @@
                 <div class="numberline-stat"><strong id="numberline-rate">0 %</strong><span>Quote</span></div>
               </div>
               <button class="numberline-next" id="numberline-reset" type="button" style="display:block;margin:16px auto 0;">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="number-order" class="app-panel">
+        <div class="card">
+          <header>
+            <h1>Zahlen ordnen</h1>
+            <p>Vergleiche Zahlen oder bringe mehrere Zahlen durch Verschieben in die richtige Reihenfolge.</p>
+          </header>
+          <div class="number-order-body">
+            <div class="number-order-settings">
+              <fieldset>
+                <legend>Aufgabenart</legend>
+                <div class="number-order-options" id="number-order-mode-buttons">
+                  <button class="number-order-choice active" type="button" data-order-mode="compare">Zahlen vergleichen</button>
+                  <button class="number-order-choice" type="button" data-order-mode="order">Zahlen ordnen</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="number-order-options" id="number-order-level-buttons">
+                  <button class="number-order-choice active" type="button" data-order-level="1">Stufe 1</button>
+                  <button class="number-order-choice" type="button" data-order-level="2">Stufe 2</button>
+                  <button class="number-order-choice" type="button" data-order-level="3">Stufe 3</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="number-order-task">
+              <div class="number-order-level-info" id="number-order-level-info" aria-live="polite"></div>
+              <div id="number-order-compare" class="compare-task" hidden>
+                <div class="number-card" id="number-order-left"></div>
+                <div class="compare-symbol" id="number-order-symbol" aria-label="Vergleichszeichen">?</div>
+                <div class="number-card" id="number-order-right"></div>
+              </div>
+              <div class="compare-buttons" id="number-order-symbol-buttons" hidden>
+                <button class="symbol-button" type="button" data-symbol="&lt;" aria-label="kleiner als">&lt;</button>
+                <button class="symbol-button" type="button" data-symbol="=" aria-label="gleich">=</button>
+                <button class="symbol-button" type="button" data-symbol="&gt;" aria-label="größer als">&gt;</button>
+              </div>
+              <div id="number-order-list" class="order-list" hidden aria-label="Zu sortierende Zahlen"></div>
+              <div class="number-order-actions">
+                <button class="number-order-check" id="number-order-check" type="button">Prüfen</button>
+                <button class="number-order-next" id="number-order-next" type="button">Neue Aufgabe</button>
+              </div>
+              <div class="number-order-feedback" id="number-order-feedback" aria-live="polite"></div>
+              <div class="number-order-stats" aria-label="Ergebnis">
+                <div class="number-order-stat"><strong id="number-order-correct">0</strong><span>Richtig</span></div>
+                <div class="number-order-stat"><strong id="number-order-attempts">0</strong><span>Versuche</span></div>
+                <div class="number-order-stat"><strong id="number-order-streak">0</strong><span>Serie</span></div>
+                <div class="number-order-stat"><strong id="number-order-rate">0 %</strong><span>Quote</span></div>
+              </div>
+              <button class="number-order-reset" id="number-order-reset" type="button">Statistik zurücksetzen</button>
             </div>
           </div>
         </div>
@@ -3225,6 +3338,20 @@
         }
         updateStats();
         renderGraph();
+        if (typeof window.addTrainerHistory === 'function') {
+          let answer;
+          if (current.mode === 'read') {
+            answer = `m = ${slopeInput.value.trim()}, b = ${interceptInput.value.trim()}`;
+          } else {
+            answer = points.map(point => `(${formatNumber(point.x)} | ${formatNumber(point.y)})`).join(', ');
+          }
+          window.addTrainerHistory('linear-functions', {
+            task: prompt.textContent,
+            answer,
+            solution: formatEquation(current.m, current.b),
+            correct
+          });
+        }
         if (correct) {
           const thisTask = taskId;
           window.setTimeout(() => {
@@ -3473,6 +3600,25 @@
         }
         updateStats();
         renderGraph();
+        if (typeof window.addTrainerHistory === 'function') {
+          const solution = includeA
+            ? `${formatEquation(current.a, current.d, current.e)} mit S(${current.d} | ${current.e})`
+            : `S(${current.d} | ${current.e})`;
+          let answer;
+          if (current.mode === 'read') {
+            answer = includeA
+              ? `a = ${aInput.value.trim()}, d = ${dInput.value.trim()}, e = ${eInput.value.trim()}`
+              : `d = ${dInput.value.trim()}, e = ${eInput.value.trim()}`;
+          } else {
+            answer = point ? `S(${point.x} | ${point.y})` : '';
+          }
+          window.addTrainerHistory('quadratic-functions', {
+            task: prompt.textContent,
+            answer,
+            solution,
+            correct
+          });
+        }
         if (correct) {
           const thisTask = taskId;
           window.setTimeout(() => {
@@ -3601,6 +3747,14 @@
         attemptsEl.textContent = String(attempts);
         streakEl.textContent = String(streak);
         rateEl.textContent = `${attempts ? Math.round((correct / attempts) * 100) : 0} %`;
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('conversion', {
+            task: `Umrechnung: ${expressionEl.textContent.trim()}`,
+            answer: answerEl.value.trim(),
+            solution: expressionEl.textContent.replace('?', format(expected)),
+            correct: Number(input) === exactAnswer
+          });
+        }
         if (Number(input) === exactAnswer) window.setTimeout(generateTask, 800);
       }
 
@@ -6062,6 +6216,497 @@
         const { exercises, identity, filename, compact } = worksheet;
         const docx = createWordDocument(exercises, identity, compact);
         downloadFile(new Blob([docx], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), `Matheband-${filename}.docx`);
+      });
+    })();
+
+    (() => {
+      const state = {
+        mode: 'compare',
+        level: 1,
+        left: null,
+        right: null,
+        chosenSymbol: null,
+        orderItems: [],
+        correct: 0,
+        attempts: 0,
+        streak: 0,
+        dragging: null
+      };
+
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const r = a % b; a = b; b = r; } return a || 1; };
+      const reduceFraction = (numerator, denominator) => {
+        if (denominator === 0) denominator = 1;
+        if (denominator < 0) { numerator *= -1; denominator *= -1; }
+        const divisor = gcd(numerator, denominator);
+        return { numerator: numerator / divisor, denominator: denominator / divisor, value: numerator / denominator };
+      };
+      const fractionHtml = (fraction) => {
+        if (fraction.denominator === 1) return String(fraction.numerator);
+        return `<span class="fraction"><span>${fraction.numerator}</span><span class="fraction-bar"></span><span>${fraction.denominator}</span></span>`;
+      };
+      const numberText = (number) => number.denominator === 1
+        ? String(number.numerator)
+        : `${number.numerator}/${number.denominator}`;
+
+      function generateNumber() {
+        if (state.level === 1) {
+          const value = randomInt(0, 100);
+          return { numerator: value, denominator: 1, value };
+        }
+        if (state.level === 2) {
+          const value = randomInt(-100, 100);
+          return { numerator: value, denominator: 1, value };
+        }
+        if (Math.random() < 0.35) {
+          const value = randomInt(-12, 12);
+          return { numerator: value, denominator: 1, value };
+        }
+        let denominator = randomInt(2, 12);
+        let numerator = randomInt(-24, 24);
+        if (numerator === 0) numerator = randomInt(1, 12);
+        return reduceFraction(numerator, denominator);
+      }
+
+      function createCompareTask() {
+        state.left = generateNumber();
+        state.right = generateNumber();
+        if (Math.random() < 0.24) state.right = reduceFraction(state.left.numerator, state.left.denominator);
+        while (state.right.value === state.left.value && Math.random() > 0.4) state.right = generateNumber();
+        state.chosenSymbol = null;
+
+        document.getElementById('number-order-left').innerHTML = fractionHtml(state.left);
+        document.getElementById('number-order-right').innerHTML = fractionHtml(state.right);
+        const symbolEl = document.getElementById('number-order-symbol');
+        symbolEl.textContent = '?';
+        symbolEl.classList.remove('chosen');
+        document.querySelectorAll('#number-order-symbol-buttons .symbol-button').forEach(button => button.classList.remove('active'));
+        document.getElementById('number-order-feedback').textContent = '';
+        document.getElementById('number-order-feedback').className = 'number-order-feedback';
+      }
+
+      function createOrderTask() {
+        const count = state.level === 1 ? randomInt(3, 5) : state.level === 2 ? randomInt(4, 6) : randomInt(5, 8);
+        const unique = new Map();
+        while (unique.size < count) {
+          const number = generateNumber();
+          const key = `${number.numerator}/${number.denominator}`;
+          if (!unique.has(key)) unique.set(key, number);
+        }
+        const items = [...unique.values()];
+        state.orderItems = items.sort(() => Math.random() - 0.5);
+        renderOrderItems();
+        document.getElementById('number-order-feedback').textContent = '';
+        document.getElementById('number-order-feedback').className = 'number-order-feedback';
+      }
+
+      function renderOrderItems() {
+        const list = document.getElementById('number-order-list');
+        list.innerHTML = '';
+        state.orderItems.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'order-item';
+          card.dataset.index = String(index);
+          card.innerHTML = `${fractionHtml(item)}<div class="move-buttons" aria-label="Verschiebe die Zahl"><button class="move-button" type="button" data-move="-1" aria-label="Nach links" ${index === 0 ? 'disabled' : ''}>←</button><button class="move-button" type="button" data-move="1" aria-label="Nach rechts" ${index === state.orderItems.length - 1 ? 'disabled' : ''}>→</button></div>`;
+          list.appendChild(card);
+        });
+      }
+
+      function createTask() {
+        const compareVisible = state.mode === 'compare';
+        document.getElementById('number-order-compare').hidden = !compareVisible;
+        document.getElementById('number-order-symbol-buttons').hidden = !compareVisible;
+        document.getElementById('number-order-list').hidden = compareVisible;
+        document.getElementById('number-order-level-info').textContent =
+          state.level === 1 ? 'Stufe 1: natürliche Zahlen' :
+          state.level === 2 ? 'Stufe 2: ganze Zahlen' :
+          'Stufe 3: Zahlen mit Brüchen';
+        if (compareVisible) createCompareTask(); else createOrderTask();
+      }
+
+      function updateStats() {
+        document.getElementById('number-order-correct').textContent = state.correct;
+        document.getElementById('number-order-attempts').textContent = state.attempts;
+        document.getElementById('number-order-streak').textContent = state.streak;
+        const rate = state.attempts ? Math.round(state.correct / state.attempts * 100) : 0;
+        document.getElementById('number-order-rate').textContent = `${rate} %`;
+      }
+
+      function recordResult(correct) {
+        state.attempts++;
+        if (correct) { state.correct++; state.streak++; }
+        else { state.streak = 0; }
+        updateStats();
+      }
+
+      document.querySelectorAll('[data-order-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          window.clearTimeout(state.autoTaskTimer);
+          state.mode = button.dataset.orderMode;
+          document.querySelectorAll('[data-order-mode]').forEach(other => other.classList.toggle('active', other === button));
+          createTask();
+        });
+      });
+      document.querySelectorAll('[data-order-level]').forEach(button => {
+        button.addEventListener('click', () => {
+          window.clearTimeout(state.autoTaskTimer);
+          state.level = Number(button.dataset.orderLevel);
+          document.querySelectorAll('[data-order-level]').forEach(other => other.classList.toggle('active', other === button));
+          createTask();
+        });
+      });
+      document.querySelectorAll('[data-symbol]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.chosenSymbol = button.dataset.symbol;
+          document.querySelectorAll('[data-symbol]').forEach(other => other.classList.toggle('active', other === button));
+          const symbolEl = document.getElementById('number-order-symbol');
+          symbolEl.textContent = state.chosenSymbol;
+          symbolEl.classList.add('chosen');
+        });
+      });
+
+      document.getElementById('number-order-list').addEventListener('click', event => {
+        const moveButton = event.target.closest('[data-move]');
+        if (!moveButton) return;
+        const card = moveButton.closest('.order-item');
+        const index = Number(card.dataset.index);
+        const offset = Number(moveButton.dataset.move);
+        const target = index + offset;
+        if (target < 0 || target >= state.orderItems.length) return;
+        [state.orderItems[index], state.orderItems[target]] = [state.orderItems[target], state.orderItems[index]];
+        renderOrderItems();
+      });
+
+      const listEl = document.getElementById('number-order-list');
+      listEl.addEventListener('pointerdown', event => {
+        const card = event.target.closest('.order-item');
+        if (!card || event.target.closest('.move-button')) return;
+        state.dragging = card;
+        card.classList.add('dragging');
+        card.setPointerCapture?.(event.pointerId);
+      });
+      listEl.addEventListener('pointermove', event => {
+        if (!state.dragging) return;
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.order-item');
+        if (!target || target === state.dragging || !listEl.contains(target)) return;
+        const from = Number(state.dragging.dataset.index);
+        const to = Number(target.dataset.index);
+        const [item] = state.orderItems.splice(from, 1);
+        state.orderItems.splice(to, 0, item);
+        renderOrderItems();
+        state.dragging = listEl.querySelector(`[data-index="${to}"]`);
+        state.dragging?.classList.add('dragging');
+        state.dragging?.setPointerCapture?.(event.pointerId);
+      });
+      listEl.addEventListener('pointerup', () => {
+        if (state.dragging) state.dragging.classList.remove('dragging');
+        state.dragging = null;
+      });
+      listEl.addEventListener('pointercancel', () => {
+        if (state.dragging) state.dragging.classList.remove('dragging');
+        state.dragging = null;
+      });
+
+      document.getElementById('number-order-check').addEventListener('click', () => {
+        const feedback = document.getElementById('number-order-feedback');
+        let correct = false;
+        let solution = '';
+        if (state.mode === 'compare') {
+          if (!state.chosenSymbol) {
+            feedback.textContent = 'Wähle zuerst ein Vergleichszeichen.';
+            feedback.className = 'number-order-feedback bad';
+            return;
+          }
+          const expected = state.left.value < state.right.value ? '<' : state.left.value > state.right.value ? '>' : '=';
+          correct = state.chosenSymbol === expected;
+          solution = `${numberText(state.left)} ${expected} ${numberText(state.right)}`;
+          feedback.textContent = correct ? 'Richtig!' : `Das richtige Zeichen ist ${expected}.`;
+        } else {
+          correct = state.orderItems.every((item, index, items) => index === 0 || items[index - 1].value <= item.value);
+          solution = [...state.orderItems].sort((a, b) => a.value - b.value).map(numberText).join(' < ');
+          feedback.textContent = correct ? 'Richtig – die Zahlen sind von klein nach groß!' : 'Noch nicht richtig. Prüfe die Reihenfolge von klein nach groß.';
+        }
+        recordResult(correct);
+        feedback.className = `number-order-feedback ${correct ? 'good' : 'bad'}`;
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('number-order', {
+            task: state.mode === 'compare'
+              ? `${numberText(state.left)} ? ${numberText(state.right)}`
+              : `Ordne: ${[...state.orderItems].map(numberText).join(', ')}`,
+            solution,
+            answer: state.mode === 'compare' ? state.chosenSymbol : state.orderItems.map(numberText).join(', '),
+            correct
+          });
+        }
+        window.clearTimeout(state.autoTaskTimer);
+        state.autoTaskTimer = window.setTimeout(createTask, 1000);
+      });
+
+      document.getElementById('number-order-next').addEventListener('click', () => {
+        window.clearTimeout(state.autoTaskTimer);
+        createTask();
+      });
+      document.getElementById('number-order-reset').addEventListener('click', () => {
+        state.correct = 0; state.attempts = 0; state.streak = 0;
+        updateStats();
+        document.getElementById('number-order-feedback').textContent = '';
+      });
+
+      createTask();
+    })();
+
+    (() => {
+      const storagePrefix = 'mathTrainerHistory:';
+
+      function readHistory(panelId) {
+        try { return JSON.parse(localStorage.getItem(storagePrefix + panelId) || '[]'); }
+        catch (_) { return []; }
+      }
+
+      function writeHistory(panelId, entries) {
+        localStorage.setItem(storagePrefix + panelId, JSON.stringify(entries.slice(-100)));
+      }
+
+      function escapeNotNeeded() {}
+
+      function renderHistory(panel, panelId) {
+        const details = panel.querySelector(':scope > .trainer-history');
+        if (!details) return;
+        const list = details.querySelector('.trainer-history-list');
+        const summary = details.querySelector('summary');
+        const entries = readHistory(panelId);
+        summary.textContent = `Historie (${entries.length})`;
+        list.replaceChildren();
+        if (!entries.length) {
+          const empty = document.createElement('p');
+          empty.className = 'trainer-history-empty';
+          empty.textContent = 'Noch keine Aufgaben geprüft.';
+          list.appendChild(empty);
+          return;
+        }
+        [...entries].reverse().forEach(entry => {
+          const row = document.createElement('div');
+          row.className = 'trainer-history-entry';
+          const task = document.createElement('strong');
+          task.textContent = entry.task || 'Aufgabe';
+          const answer = document.createElement('span');
+          answer.className = 'trainer-history-answer';
+          answer.textContent = `Lösung: ${entry.solution || entry.answer || 'nicht erfasst'}`;
+          if (entry.answer && entry.answer !== (entry.solution || entry.answer)) {
+            answer.textContent += ` · Antwort: ${entry.answer}`;
+          }
+          const result = document.createElement('span');
+          result.className = `trainer-history-result ${entry.correct ? 'good' : 'bad'}`;
+          result.textContent = entry.correct ? 'Richtig' : 'Falsch';
+          row.append(task, answer, result);
+          list.appendChild(row);
+        });
+      }
+
+      window.addTrainerHistory = function(panelId, entry) {
+        const entries = readHistory(panelId);
+        entries.push({ ...entry, time: new Date().toISOString() });
+        writeHistory(panelId, entries);
+        const panel = document.getElementById(panelId);
+        if (panel) renderHistory(panel, panelId);
+      };
+
+      document.querySelectorAll('.app-panel').forEach(panel => {
+        if (panel.querySelector(':scope > .trainer-history')) return;
+        const details = document.createElement('details');
+        details.className = 'trainer-history';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Historie (0)';
+        const head = document.createElement('div');
+        head.className = 'trainer-history-head';
+        const title = document.createElement('strong');
+        title.textContent = 'Gespeicherte Aufgaben';
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.className = 'trainer-history-clear';
+        clear.textContent = 'Historie löschen';
+        head.append(title, clear);
+        const list = document.createElement('div');
+        list.className = 'trainer-history-list';
+        details.append(summary, head, list);
+        panel.appendChild(details);
+        clear.addEventListener('click', () => {
+          writeHistory(panel.id, []);
+          renderHistory(panel, panel.id);
+        });
+        renderHistory(panel, panel.id);
+      });
+
+      function findTaskText(panel) {
+        switch (panel.id) {
+          case 'arithmetic':
+            return panel.querySelector('#task')?.textContent.trim() || 'Grundrechenart';
+          case 'equations':
+            return panel.querySelector('#equations-task')?.textContent.trim() || 'Gleichung';
+          case 'fraction':
+            return [
+              panel.querySelector('#frac-taskTitle')?.textContent.trim(),
+              panel.querySelector('#frac-prompt')?.textContent.trim()
+            ].filter(Boolean).join(': ');
+          case 'fraction-arithmetic':
+            return panel.querySelector('#frac-calc-task')?.textContent.trim() || 'Bruchrechnen';
+          case 'terms':
+            return panel.querySelector('#terms-task')?.textContent.trim() || 'Terme';
+          case 'powers':
+            return panel.querySelector('#powers-task')?.textContent.trim().replace(/\s+/g, ' ') || 'Potenzaufgabe';
+          case 'rounding':
+            return `Runde ${panel.querySelector('#round-task')?.textContent.trim() || ''} auf ${panel.querySelector('#round-roundInfo')?.textContent.trim() || 'die vorgegebene Stelle'}.`;
+          case 'numberline':
+            return panel.querySelector('#numberline-prompt')?.textContent.trim() || 'Zahlenstrahlaufgabe';
+          case 'coordinates':
+            return panel.querySelector('#coordinates-prompt')?.textContent.trim() || 'Koordinatenaufgabe';
+          case 'numberline-calc':
+            return panel.querySelector('#calculation-prompt')?.textContent.trim() || 'Rechnen am Zahlenstrahl';
+          case 'conversion': {
+            const amount = panel.querySelector('#conversion-expression')?.textContent.trim();
+            return amount ? `Umrechnung: ${amount}` : 'Umrechnungsaufgabe';
+          }
+        }
+        const selectors = ['[id="task"]', '[id$="-task"]', '[id$="-prompt"]', '[id$="-question"]'];
+        for (const selector of selectors) {
+          const elements = [...panel.querySelectorAll(selector)];
+          const element = elements.find(el => el.offsetParent !== null && el.textContent.trim() &&
+            !el.textContent.includes('Richtig') && !el.textContent.includes('Falsch'));
+          if (element) return element.textContent.trim().replace(/\s+/g, ' ');
+        }
+        const heading = panel.querySelector('h1');
+        return heading ? heading.textContent.trim() : 'Aufgabe';
+      }
+
+      function findAnswerText(panel) {
+        const inputs = [...panel.querySelectorAll('input')].filter(input => input.offsetParent !== null);
+        const textInput = inputs.find(input => ['text', 'number'].includes(input.type) && input.value.trim());
+        if (textInput) return textInput.value.trim();
+        const checked = inputs.find(input => input.checked);
+        if (checked) {
+          const label = checked.closest('label');
+          if (label) return label.textContent.trim();
+          return checked.value;
+        }
+        const active = panel.querySelector('.choice.active, .op-choice.active, [aria-pressed="true"]');
+        if (active) return active.textContent.trim();
+        return '';
+      }
+
+      function findFeedback(panel) {
+        const feedbacks = [...panel.querySelectorAll('[id*="feedback"], [class*="feedback"]')];
+        const feedback = feedbacks.find(el => el.offsetParent !== null && el.textContent.trim());
+        return feedback ? feedback.textContent.trim().replace(/\s+/g, ' ') : '';
+      }
+
+      function findSolutionText(feedback, answer) {
+        if (!feedback) return answer;
+        const patterns = [
+          /Eine mögliche Lösung lautet:\s*(.+?)(?:\.|$)/i,
+          /Die Lösung lautet\s*(.+?)(?:\.|$)/i,
+          /Die Lösung ist\s*(.+?)(?:\.|$)/i,
+          /Lösung:\s*(.+?)(?:\.|$)/i,
+          /Richtig ist\s*(.+?)(?:\.|$)/i,
+          /Gesucht war\s*(.+?)(?:\.|$)/i,
+          /Es gilt\s*(.+?)(?:\.|$)/i,
+          /Eine passende Rechnung lautet\s*(.+?)(?:\.|$)/i
+        ];
+        for (const pattern of patterns) {
+          const match = feedback.match(pattern);
+          if (match) return match[1].trim();
+        }
+        if (/^Richtig|^Korrekt/i.test(feedback) && answer) return answer;
+        return feedback;
+      }
+
+      function generateNextTask(panel) {
+        const nextButton = [...panel.querySelectorAll('button')].find(candidate =>
+          /Neue Aufgabe|Nächste Aufgabe|Weiter|Neue Rechnung/i.test(candidate.textContent.trim())
+        );
+        if (nextButton) {
+          nextButton.click();
+          return;
+        }
+        const checkedRadio = panel.querySelector('input[type="radio"]:checked');
+        if (checkedRadio) {
+          checkedRadio.dispatchEvent(new Event('change', { bubbles: true }));
+          return;
+        }
+        const activeChoice = panel.querySelector('.choice.active, .op-choice.active');
+        if (activeChoice) {
+          activeChoice.click();
+          return;
+        }
+        const firstChoice = panel.querySelector('button[data-level], button[data-operation], button[data-equations-level]');
+        if (firstChoice) firstChoice.click();
+      }
+
+      document.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const panel = button.closest('.app-panel');
+        if (!panel || panel.id === 'matheband') return;
+        if (/Statistik zurücksetzen/i.test(button.textContent)) {
+          writeHistory(panel.id, []);
+          renderHistory(panel, panel.id);
+          return;
+        }
+        if (['number-order', 'linear-functions', 'quadratic-functions', 'conversion'].includes(panel.id)) return;
+        const text = button.textContent.trim();
+        if (!/Prüfen|Prüfe|Kontrollieren|check/i.test(text)) return;
+        const checkedTask = findTaskText(panel);
+        window.setTimeout(() => {
+          const feedback = findFeedback(panel);
+          if (!feedback) return;
+          if (/^Bitte gib|^Wähle zuerst|^Stelle zuerst/i.test(feedback)) return;
+          const good = !!panel.querySelector('.good') || /richtig|korrekt|gelöst/i.test(feedback);
+          const bad = /nicht richtig|falsch|leider|falsche|fehler/i.test(feedback);
+          const correct = bad ? false : good;
+          const answer = findAnswerText(panel);
+          window.addTrainerHistory(panel.id, {
+            task: findTaskText(panel),
+            answer,
+            solution: findSolutionText(feedback, answer),
+            correct
+          });
+        }, 120);
+
+        window.setTimeout(() => {
+          if (findTaskText(panel) !== checkedTask) return;
+          generateNextTask(panel);
+        }, 1000);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        const target = event.target;
+        if (!target.matches('input')) return;
+        const panel = target.closest('.app-panel');
+        if (!panel || panel.id === 'matheband') return;
+        const checkedTask = findTaskText(panel);
+        window.setTimeout(() => {
+          const feedback = findFeedback(panel);
+          if (!feedback) return;
+          if (/^Bitte gib|^Wähle zuerst|^Stelle zuerst/i.test(feedback)) return;
+
+          if (!['number-order', 'linear-functions', 'quadratic-functions', 'conversion'].includes(panel.id)) {
+            const good = !!panel.querySelector('.good') || /richtig|korrekt|gelöst/i.test(feedback);
+            const bad = /nicht richtig|falsch|leider|falsche|fehler/i.test(feedback);
+            const correct = bad ? false : good;
+            const answer = findAnswerText(panel);
+            window.addTrainerHistory(panel.id, {
+              task: checkedTask,
+              answer,
+              solution: findSolutionText(feedback, answer),
+              correct
+            });
+          }
+        }, 120);
+
+        window.setTimeout(() => {
+          if (findTaskText(panel) !== checkedTask) return;
+          generateNextTask(panel);
+        }, 1000);
       });
     })();
   </script>
