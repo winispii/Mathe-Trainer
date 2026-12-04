@@ -1725,6 +1725,7 @@
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="terms" checked> Terme</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="conversion" checked> Umrechnungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="number-order" checked> Zahlen ordnen</label>
                 </div>
               </fieldset>
               <fieldset class="matheband-subtopic-settings">
@@ -4439,7 +4440,8 @@
         ['rounding', 'Runden'],
         ['terms', 'Terme'],
         ['conversion', 'Umrechnungen'],
-        ['numberline', 'Zahlenstrahl']
+        ['numberline', 'Zahlenstrahl'],
+        ['number-order', 'Zahlen ordnen']
       ];
       const subtopics = {
         fraction: [
@@ -4520,6 +4522,14 @@
         numberline: [
           ['numberline-read', 'Zahl ablesen'],
           ['numberline-place', 'Zahl eintragen']
+        ],
+        'number-order': [
+          ['number-order-compare-1', 'Zahlen vergleichen · natürliche Zahlen'],
+          ['number-order-compare-2', 'Zahlen vergleichen · ganze Zahlen'],
+          ['number-order-compare-3', 'Zahlen vergleichen · mit Brüchen'],
+          ['number-order-sort-1', 'Zahlen ordnen · natürliche Zahlen'],
+          ['number-order-sort-2', 'Zahlen ordnen · ganze Zahlen'],
+          ['number-order-sort-3', 'Zahlen ordnen · mit Brüchen']
         ],
         terms: [
           ['terms-set-up-1', 'Terme aufstellen · Stufe 1'],
@@ -4901,6 +4911,60 @@
           }
           const k = randomInt(2, 6);
           return { question: `Berechne ${k}c − (a + b) für a = ${a}, b = ${b} und c = ${c}.`, answer: String(k * c - (a + b)) };
+        }
+
+        if (topic === 'number-order') {
+          const [kind, levelText] = subtopicId.replace('number-order-', '').split('-');
+          const level = Number(levelText);
+          const makeNumber = () => {
+            if (level === 1) {
+              const value = randomInt(0, 100);
+              return { value, text: String(value) };
+            }
+            if (level === 2) {
+              const value = randomInt(-100, 100);
+              return { value, text: String(value) };
+            }
+            let denominator = randomInt(2, 12);
+            let numerator = randomInt(-24, 24);
+            if (numerator === 0) numerator = randomInt(1, 12);
+            if (denominator < 0) {
+              denominator *= -1;
+              numerator *= -1;
+            }
+            const divisor = gcd(Math.abs(numerator), denominator) || 1;
+            const reducedNumerator = numerator / divisor;
+            const reducedDenominator = denominator / divisor;
+            return {
+              value: numerator / denominator,
+              text: reducedDenominator === 1 ? String(reducedNumerator) : `${reducedNumerator}/${reducedDenominator}`
+            };
+          };
+
+          if (kind === 'compare') {
+            let left = makeNumber();
+            let right = makeNumber();
+            if (randomInt(0, 4) === 0) right = { ...left };
+            while (right.value === left.value && randomInt(0, 1) === 0) right = makeNumber();
+            const symbol = left.value < right.value ? '<' : left.value > right.value ? '>' : '=';
+            return {
+              question: `Vergleiche: ${left.text}  ___  ${right.text}`,
+              answer: symbol
+            };
+          }
+
+          const count = level === 1 ? randomInt(3, 5) : level === 2 ? randomInt(4, 6) : randomInt(5, 8);
+          const numbers = new Map();
+          while (numbers.size < count) {
+            const number = makeNumber();
+            if (!numbers.has(number.text)) numbers.set(number.text, number);
+          }
+          const shuffled = [...numbers.values()].sort(() => Math.random() - 0.5);
+          const ascending = [...numbers.values()].sort((a, b) => a.value - b.value);
+          return {
+            question: `Ordne die Zahlen der Größe nach von klein nach groß: ${shuffled.map(number => number.text).join(', ')}`,
+            answer: ascending.map(number => number.text).join(', ')
+          };
         }
 
         if (topic === 'coordinates') {
