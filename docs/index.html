@@ -85,12 +85,20 @@
       display: none;
       width: min(100%, 980px);
     }
+    .app-panel > .card,
+    .app-panel > .rounding-card,
+    .app-panel > section.card,
+    .functions-coordinates-subpanel > .card,
+    .numberline-group-subpanel > .card,
+    .fractions-group-subpanel > .card {
+      width: 100%;
+      max-width: 980px;
+    }
 
     .app-panel.active { display: block; }
 
     .rounding-shell {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
+      display: block;
       gap: 20px;
       align-items: start;
     }
@@ -101,6 +109,8 @@
       border-radius: 24px;
       box-shadow: var(--shadow);
       overflow: hidden;
+      width: 100%;
+      max-width: 980px;
     }
 
     .card {
@@ -109,6 +119,8 @@
       border: 1px solid rgba(219, 228, 240, .85);
       border-radius: 24px;
       box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 980px;
     }
 
     header {
@@ -267,7 +279,7 @@
     }
     #frac-arithmetic .frac-calc-grid {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: minmax(0, 1fr) !important;
       gap: 20px;
       align-items: start;
     }
@@ -826,6 +838,34 @@
     #quadratic-functions .quadratic-stat strong { display: block; font-size: 1.4rem; }
     #quadratic-functions .quadratic-stat span { color: var(--muted); font-size: .88rem; }
     #quadratic-functions [hidden] { display: none; }
+    #functions-coordinates .functions-coordinates-content { padding: 24px 32px 32px; }
+    #functions-coordinates .functions-coordinates-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
+    #functions-coordinates .functions-coordinates-tab { cursor: pointer; border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font: inherit; font-weight: 800; }
+    #functions-coordinates .functions-coordinates-tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #functions-coordinates .functions-coordinates-subpanel { display: none; }
+    #functions-coordinates .functions-coordinates-subpanel.active { display: block; }
+    #functions-coordinates .functions-coordinates-subpanel > .card { box-shadow: none; }
+    #numberline-group .numberline-group-content { padding: 24px 32px 32px; }
+    #numberline-group .numberline-group-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
+    #numberline-group .numberline-group-tab { cursor: pointer; border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font: inherit; font-weight: 800; }
+    #numberline-group .numberline-group-tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #numberline-group .numberline-group-subpanel { display: none; }
+    #numberline-group .numberline-group-subpanel.active { display: block; }
+    #numberline-group .numberline-group-subpanel > .card { box-shadow: none; }
+    #fractions-group .fractions-group-content { padding: 24px 32px 32px; }
+    #fractions-group .fractions-group-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
+    #fractions-group .fractions-group-tab { cursor: pointer; border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font: inherit; font-weight: 800; }
+    #fractions-group .fractions-group-tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #fractions-group .fractions-group-subpanel { display: none; }
+    #fractions-group .fractions-group-subpanel.active { display: block; }
+    #fractions-group .fractions-group-subpanel > .card { box-shadow: none; }
+    #algebra-group .algebra-group-content { padding: 24px 32px 32px; }
+    #algebra-group .algebra-group-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 20px; }
+    #algebra-group .algebra-group-tab { cursor: pointer; border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font: inherit; font-weight: 800; }
+    #algebra-group .algebra-group-tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #algebra-group .algebra-group-subpanel { display: none; }
+    #algebra-group .algebra-group-subpanel.active { display: block; }
+    #algebra-group .algebra-group-subpanel > .card { box-shadow: none; }
     #matheband .matheband-content { padding: 28px 32px 32px; }
     #matheband .matheband-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     #matheband .matheband-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
@@ -838,6 +878,13 @@
     #matheband .matheband-subtopic-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; padding: 0 10px 10px; }
     #matheband .matheband-subtopic { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 7px; background: #f8fafc; cursor: pointer; }
     #matheband .matheband-subtopic input { flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--primary); }
+    #matheband .matheband-subtopic-stage-group { grid-column: 1 / -1; padding: 8px; border-radius: 8px; background: #f8fafc; }
+    #matheband .matheband-subtopic-stage-parent { display: flex; align-items: center; gap: 8px; padding: 3px 2px 7px; font-weight: 800; cursor: pointer; }
+    #matheband .matheband-subtopic-stage-parent input, #matheband .matheband-subtopic-stage-option input { flex: 0 0 auto; accent-color: var(--primary); }
+    #matheband .matheband-subtopic-stage-options { display: flex; gap: 8px; flex-wrap: wrap; padding-left: 22px; }
+    #matheband .matheband-subtopic-stage-option { display: inline-flex; align-items: center; gap: 6px; min-width: 76px; padding: 6px 9px; border-radius: 7px; background: #fff; cursor: pointer; }
+    #matheband .matheband-subtopic-stage-group.is-disabled { background: #e5e7eb; }
+    #matheband .matheband-subtopic-stage-group.is-disabled .matheband-subtopic-stage-option { background: #d1d5db; color: #64748b; cursor: not-allowed; }
     #matheband .matheband-identity { grid-column: 1 / -1; }
     #matheband .matheband-field { justify-content: space-between; font-weight: 700; }
     #matheband .matheband-field input { width: min(62%, 230px); min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; }
@@ -852,7 +899,12 @@
     #matheband .matheband-submit { min-height: 42px; }
     #matheband .matheband-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
     #terms-app .terms-body { padding: 28px 32px 32px; }
-    #terms-app .terms-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #terms-app .terms-layout { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    #equations-app .equations-layout,
+    #terms-app .terms-layout,
+    #powers-app .powers-layout {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
     #terms-app .terms-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
     #terms-app .terms-controls { display: grid; gap: 16px; }
     #terms-app .terms-options { display: grid; gap: 7px; }
@@ -872,7 +924,7 @@
     #terms-app .terms-stat span { color: var(--muted); font-size: .82rem; }
     #terms-app [hidden] { display: none !important; }
     #powers-app .powers-body { padding: 28px 32px 32px; }
-    #powers-app .powers-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #powers-app .powers-layout { display: grid; grid-template-columns: 1fr; gap: 22px; }
     #powers-app .powers-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
     #powers-app .powers-controls { display: grid; gap: 16px; }
     #powers-app .powers-options { display: grid; gap: 7px; }
@@ -896,7 +948,7 @@
     #powers-app .powers-stat span { color: var(--muted); font-size: .82rem; }
     #powers-app .powers-hint { color: var(--muted); font-size: .9rem; }
     #equations-app .equations-body { padding: 28px 32px 32px; }
-    #equations-app .equations-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 22px; }
+    #equations-app .equations-layout { display: grid; grid-template-columns: 1fr; gap: 22px; }
     #equations-app .equations-card { border: 1px solid var(--border); border-radius: 16px; background: #f8fafc; padding: 22px; }
     #equations-app .equations-controls { display: grid; gap: 16px; }
     #equations-app .equations-levels { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -950,6 +1002,321 @@
     #number-order .number-order-stat strong { display: block; font-size: 1.45rem; }
     #number-order .number-order-stat span { color: var(--muted); font-size: .82rem; }
     #number-order [hidden] { display: none !important; }
+    #statistics .statistics-content { padding: 28px 32px 32px; }
+    #statistics .statistics-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    #statistics .statistics-mode-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    #statistics .statistics-mode { cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font-weight: 800; }
+    #statistics .statistics-mode.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #statistics .statistics-task { padding-top: 26px; text-align: center; }
+    #statistics .statistics-level-info { color: var(--muted); font-weight: 750; }
+    #statistics .statistics-values { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 18px 0 24px; }
+    #statistics .statistics-value { min-width: 62px; padding: 11px 12px; border: 2px solid #bfdbfe; border-radius: 12px; background: #eff6ff; color: #102a63; font-size: 1.25rem; font-weight: 850; }
+    #statistics .statistics-value-card { width: 82px; min-height: 82px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; border: 2px solid #bfdbfe; border-radius: 12px; background: #eff6ff; color: #102a63; font-size: 1.25rem; font-weight: 850; cursor: grab; user-select: none; }
+    #statistics .statistics-value-card.dragging { opacity: .55; transform: scale(.96); }
+    #statistics .statistics-value-card.drag-over { border-color: var(--primary); background: #dbeafe; }
+    #statistics .statistics-sort-list { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: 9px; min-height: 92px; }
+    #statistics .statistics-sort-item { width: 82px; min-height: 82px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; border: 2px solid #bfdbfe; border-radius: 12px; background: #eff6ff; color: #102a63; font-size: 1.25rem; font-weight: 850; }
+    #statistics .statistics-sort-item.dragging { opacity: .72; transform: scale(1.04); }
+    #statistics .statistics-sort-buttons { display: flex; gap: 4px; }
+    #statistics .statistics-sort-button { width: 31px; height: 28px; padding: 0; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #334155; font-weight: 900; }
+    #statistics .statistics-sort-button:disabled { opacity: .35; cursor: default; }
+    #statistics .statistics-answer-grid { display: grid; grid-template-columns: repeat(3, minmax(140px, 220px)); justify-content: center; gap: 12px; }
+    #statistics .statistics-answer-grid.two { grid-template-columns: repeat(2, minmax(150px, 240px)); }
+    #statistics .statistics-answer-field { display: flex; flex-direction: column; gap: 7px; color: #334155; font-weight: 800; text-align: left; }
+    #statistics .statistics-answer-field input { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 11px; outline: none; text-align: center; font-size: 1.15rem; font-weight: 800; }
+    #statistics .statistics-answer-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; }
+    #statistics .statistics-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    #statistics .statistics-feedback { min-height: 30px; margin: 15px 0 5px; font-size: 1.05rem; font-weight: 800; }
+    #statistics .statistics-feedback.good { color: var(--good); }
+    #statistics .statistics-feedback.bad { color: var(--bad); }
+    #statistics .statistics-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 14px auto 0; }
+    #statistics .statistics-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #f8fafc; }
+    #statistics .statistics-stat strong { display: block; font-size: 1.45rem; }
+    #statistics .statistics-stat span { color: var(--muted); font-size: .82rem; }
+    #statistics .statistics-reset { display: block; margin: 16px auto 0; }
+    #percentages .percentages-content { padding: 28px 32px 32px; }
+    #percentages .percentages-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    #percentages .percentages-mode-row, #percentages .percentages-level-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    #percentages .percentages-mode, #percentages .percentages-level { cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font-weight: 800; }
+    #percentages .percentages-mode.active, #percentages .percentages-level.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #percentages .percentages-task { padding-top: 26px; text-align: center; }
+    #percentages .percentages-level-info { min-height: 24px; color: var(--muted); font-weight: 750; }
+    #percentages .percentages-prompt { min-height: 82px; display: flex; align-items: center; justify-content: center; margin: 12px 0 18px; font-size: clamp(1.35rem, 4vw, 2.2rem); font-weight: 850; }
+    #percentages .percentages-strip-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 14px; cursor: pointer; font-weight: 800; }
+    #percentages .percentages-strip-toggle input { accent-color: var(--primary); }
+    #percentages .percentages-strip { max-width: 720px; margin: 0 auto 22px; padding: 10px 10px 4px; border: 1px solid var(--border); border-radius: 13px; background: #fff; }
+    #percentages .percentages-strip[hidden] { display: none; }
+    #percentages .percentages-percent-labels { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 7px; color: #1e3a8a; font-size: .82rem; font-weight: 850; }
+    #percentages .percentages-percent-labels span:nth-child(2), #percentages .percentages-percent-labels span:nth-child(3), #percentages .percentages-percent-labels span:nth-child(4) { text-align: center; }
+    #percentages .percentages-percent-labels span:last-child { text-align: right; }
+    #percentages .percentages-strip-bar { position: relative; height: 38px; overflow: hidden; border: 2px solid #93c5fd; border-radius: 8px; background: repeating-linear-gradient(90deg, #eff6ff 0, #eff6ff calc(10% - 1px), #93c5fd calc(10% - 1px), #93c5fd 10%); }
+    #percentages .percentages-strip-fill { position: absolute; inset: 0 auto 0 0; width: 25%; border-radius: 5px 0 0 5px; background: #3b82f6; transition: width .18s ease; }
+    #percentages .percentages-strip-marker { position: absolute; top: 0; bottom: 0; left: 25%; width: 3px; background: #0f3e9a; transform: translateX(-1px); transition: left .18s ease; }
+    #percentages .percentages-marker-percent, #percentages .percentages-marker-euro { position: absolute; left: 50%; z-index: 2; white-space: nowrap; transform: translateX(-50%); font-weight: 850; }
+    #percentages .percentages-marker-percent { top: -20px; color: #1e3a8a; }
+    #percentages .percentages-marker-euro { top: 44px; color: #334155; }
+    #percentages .percentages-euro-labels { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 7px; color: #475569; font-size: .82rem; font-weight: 750; }
+    #percentages .percentages-euro-labels span:nth-child(2), #percentages .percentages-euro-labels span:nth-child(3), #percentages .percentages-euro-labels span:nth-child(4) { text-align: center; }
+    #percentages .percentages-euro-labels span:last-child { text-align: right; }
+    #percentages .percentages-answer-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    #percentages .percentages-unit { font-weight: 850; }
+    #percentages .percentages-answer { width: min(220px, 100%); padding: 12px 14px; border: 2px solid var(--border); border-radius: 11px; text-align: center; font-size: 1.15rem; font-weight: 800; }
+    #percentages .percentages-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; outline: none; }
+    #percentages .percentages-feedback { min-height: 30px; margin: 15px 0 5px; font-size: 1.05rem; font-weight: 800; }
+    #percentages .percentages-feedback.good { color: var(--good); }
+    #percentages .percentages-feedback.bad { color: var(--bad); }
+    #percentages .percentages-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    #percentages .percentages-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 14px auto 0; }
+    #percentages .percentages-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #f8fafc; }
+    #percentages .percentages-stat strong { display: block; font-size: 1.45rem; }
+    #percentages .percentages-stat span { color: var(--muted); font-size: .82rem; }
+    #percentages .percentages-reset { display: block; margin: 16px auto 0; }
+    #divisibility .divisibility-content { padding: 28px 32px 32px; }
+    #divisibility .divisibility-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    #divisibility .divisibility-mode-row, #divisibility .divisibility-level-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    #divisibility .divisibility-mode, #divisibility .divisibility-level { cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font-weight: 800; }
+    #divisibility .divisibility-mode.active, #divisibility .divisibility-level.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #divisibility .divisibility-task { padding-top: 26px; text-align: center; }
+    #divisibility .divisibility-level-info { min-height: 24px; color: var(--muted); font-weight: 750; }
+    #divisibility .divisibility-prompt { min-height: 82px; display: flex; align-items: center; justify-content: center; margin: 12px 0 18px; font-size: clamp(1.35rem, 4vw, 2.2rem); font-weight: 850; }
+    #divisibility .divisibility-answer-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #divisibility .divisibility-answer { width: min(360px, 100%); padding: 12px 14px; border: 2px solid var(--border); border-radius: 11px; text-align: center; font-size: 1.15rem; font-weight: 800; }
+    #divisibility .divisibility-answer:focus { border-color: var(--primary); box-shadow: 0 0 0 4px #dbeafe; outline: none; }
+    #divisibility .divisibility-feedback { min-height: 30px; margin: 15px 0 5px; font-size: 1.05rem; font-weight: 800; }
+    #divisibility .divisibility-feedback.good { color: var(--good); }
+    #divisibility .divisibility-feedback.bad { color: var(--bad); }
+    #divisibility .divisibility-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    #divisibility .divisibility-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 14px auto 0; }
+    #divisibility .divisibility-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #f8fafc; }
+    #divisibility .divisibility-stat strong { display: block; font-size: 1.45rem; }
+    #divisibility .divisibility-stat span { color: var(--muted); font-size: .82rem; }
+    #divisibility .divisibility-reset { display: block; margin: 16px auto 0; }
+    #diagrams .diagrams-content { padding: 28px 32px 32px; }
+    #diagrams .diagrams-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    #diagrams .diagrams-mode-row, #diagrams .diagrams-level-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    #diagrams .diagrams-mode, #diagrams .diagrams-level { cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: #f8fafc; color: var(--ink); font-weight: 800; }
+    #diagrams .diagrams-mode.active, #diagrams .diagrams-level.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    #diagrams .diagrams-task { padding-top: 26px; text-align: center; }
+    #diagrams .diagrams-level-info { min-height: 24px; color: var(--muted); font-weight: 750; }
+    #diagrams .diagrams-prompt { min-height: 54px; display: flex; align-items: center; justify-content: center; margin: 12px 0 18px; font-size: clamp(1.2rem, 3.5vw, 1.8rem); font-weight: 850; }
+    #diagrams .diagrams-workspace { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 1.3fr); gap: 20px; align-items: start; max-width: 920px; margin: 0 auto; }
+    #diagrams .diagrams-workspace.is-read { grid-template-columns: minmax(0, 1fr); max-width: 1100px; }
+    #diagrams .diagrams-table-wrap { overflow-x: auto; }
+    #diagrams .diagrams-table { width: 100%; border-collapse: collapse; background: #fff; text-align: left; }
+    #diagrams .diagrams-table th, #diagrams .diagrams-table td { padding: 9px 11px; border: 1px solid var(--border); }
+    #diagrams .diagrams-table th { background: #eff6ff; font-weight: 850; }
+    #diagrams .diagrams-chart-wrap { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    #diagrams .diagrams-chart { display: block; width: 100%; height: auto; overflow: visible; }
+    #diagrams .diagrams-chart text { fill: #334155; font: 14px sans-serif; }
+    #diagrams .diagrams-chart .tick-label { font-size: 10px; }
+    #diagrams .diagrams-chart .axis-title { fill: #1e3a8a; font-size: 15px; font-weight: 800; }
+    #diagrams .diagrams-chart .chart-bar { cursor: ns-resize; touch-action: none; }
+    #diagrams .diagrams-chart .chart-hit-area { fill: transparent; cursor: ns-resize; pointer-events: all; touch-action: none; }
+    #diagrams .diagrams-chart .chart-bar:hover, #diagrams .diagrams-chart .chart-bar:focus { stroke: #1d4ed8; stroke-width: 2; outline: none; }
+    #diagrams .diagrams-read-answer { display: flex; justify-content: center; align-items: end; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    #diagrams .diagrams-answer-field { display: flex; flex-direction: column; gap: 6px; min-width: 100px; color: #334155; font-weight: 750; text-align: left; }
+    #diagrams .diagrams-answer-field input { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 9px; text-align: center; font: inherit; }
+    #diagrams .diagrams-answer-field input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px #dbeafe; }
+    #diagrams .diagrams-feedback { min-height: 30px; margin: 15px 0 5px; font-size: 1.05rem; font-weight: 800; }
+    #diagrams .diagrams-feedback.good { color: var(--good); }
+    #diagrams .diagrams-feedback.bad { color: var(--bad); }
+    #diagrams .diagrams-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    #diagrams .diagrams-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 14px auto 0; }
+    #diagrams .diagrams-stat { padding: 12px 8px; border: 1px solid var(--border); border-radius: 11px; background: #f8fafc; }
+    #diagrams .diagrams-stat strong { display: block; font-size: 1.45rem; }
+    #diagrams .diagrams-stat span { color: var(--muted); font-size: .82rem; }
+    #diagrams .diagrams-reset { display: block; margin: 16px auto 0; }
+    #diagrams [hidden] { display: none !important; }
+    #equations-app .equations-layout,
+    #terms-app .terms-layout,
+    #powers-app .powers-layout,
+    #fraction-arithmetic .frac-calc-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #equations-app .equations-answer-row,
+    #terms-app .terms-answer-row,
+    #powers-app .powers-answer-row,
+    #fraction-arithmetic .frac-answer-row,
+    #rounding .round-answer-row,
+    #numberline .numberline-answer-row,
+    #number-order .number-order-actions,
+    #coordinates .coordinates-answer-row,
+    #numberline-calc .calculation-answer-row,
+    #linear-functions .linear-answer-row,
+    #quadratic-functions .quadratic-answer-row,
+    #conversion-app .conversion-answer-row,
+    #statistics .statistics-actions {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+    }
+    #equations-app .equations-answer-row > *,
+    #terms-app .terms-answer-row > *,
+    #powers-app .powers-answer-row > *,
+    #fraction-arithmetic .frac-answer-row > *,
+    #rounding .round-answer-row > *,
+    #numberline .numberline-answer-row > *,
+    #number-order .number-order-actions > *,
+    #coordinates .coordinates-answer-row > *,
+    #numberline-calc .calculation-answer-row > *,
+    #linear-functions .linear-answer-row > *,
+    #quadratic-functions .quadratic-answer-row > *,
+    #conversion-app .conversion-answer-row > *,
+    #statistics .statistics-actions > * {
+      width: auto;
+    }
+    #frac-arithmetic .frac-calc-modes,
+    #terms-app .terms-options,
+    #powers-app .powers-options,
+    #statistics .statistics-mode-row,
+    #numberline .numberline-mode-options,
+    #coordinates .coordinates-mode-options,
+    #calculation .calculation-mode-options,
+    #linear-functions .linear-mode-options,
+    #quadratic-functions .quadratic-mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #frac-arithmetic .frac-calc-mode,
+    #terms-app .terms-option,
+    #powers-app .powers-option {
+      flex: 1 1 210px;
+    }
+    .unified-result-layout {
+      display: block;
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+      margin-top: 18px;
+    }
+    .unified-action-column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      align-items: center;
+      width: 100%;
+    }
+    .unified-action-column button {
+      width: 100% !important;
+    }
+    .unified-statistics-column {
+      min-width: 0;
+    }
+    .unified-statistics-column .stats,
+    .unified-statistics-column [class$="-stats"] {
+      margin-top: 0 !important;
+    }
+    @media (max-width: 820px) {
+      .unified-result-layout {
+        grid-template-columns: 1fr;
+      }
+      .unified-action-column {
+        max-width: 320px;
+        width: 100%;
+        margin: 0 auto;
+      }
+    }
+    /* Einheitliche Ergebnisdarstellung direkt unter der Aufgabe */
+    .app-panel .stats,
+    #equations-app .equations-stats,
+    #terms-app .terms-stats,
+    #powers-app .powers-stats,
+    #fraction-arithmetic .frac-stats,
+    #rounding .round-stats,
+    #numberline .numberline-stats,
+    #number-order .number-order-stats,
+    #coordinates .coordinates-stats,
+    #numberline-calc .calculation-stats,
+    #linear-functions .linear-stats,
+    #quadratic-functions .quadratic-stats,
+    #conversion-app .conversion-stats,
+    #statistics .statistics-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: none;
+      margin: 27px 0 0;
+    }
+    .app-panel .stats .stat,
+    #equations-app .equations-stat,
+    #terms-app .terms-stat,
+    #powers-app .powers-stat,
+    #fraction-arithmetic .frac-stat,
+    #rounding .round-stat,
+    #numberline .numberline-stat,
+    #number-order .number-order-stat,
+    #coordinates .coordinates-stat,
+    #numberline-calc .calculation-stat,
+    #linear-functions .linear-stat,
+    #quadratic-functions .quadratic-stat,
+    #conversion-app .conversion-stat,
+    #statistics .statistics-stat {
+      min-width: 0;
+      padding: 15px 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .app-panel .stats .stat strong,
+    #equations-app .equations-stat strong,
+    #terms-app .terms-stat strong,
+    #powers-app .powers-stat strong,
+    #fraction-arithmetic .frac-stat strong,
+    #numberline .numberline-stat strong,
+    #number-order .number-order-stat strong,
+    #coordinates .coordinates-stat strong,
+    #numberline-calc .calculation-stat strong,
+    #linear-functions .linear-stat strong,
+    #quadratic-functions .quadratic-stat strong,
+    #conversion-app .conversion-stat strong,
+    #statistics .statistics-stat strong {
+      display: block;
+      font-size: 1.6rem;
+    }
+    #rounding .round-stat b {
+      display: block;
+      font-size: 1.6rem;
+    }
+    .app-panel .stats .stat span,
+    #equations-app .equations-stat span,
+    #terms-app .terms-stat span,
+    #powers-app .powers-stat span,
+    #fraction-arithmetic .frac-stat span,
+    #rounding .round-stat span,
+    #numberline .numberline-stat span,
+    #number-order .number-order-stat span,
+    #coordinates .coordinates-stat span,
+    #numberline-calc .calculation-stat span,
+    #linear-functions .linear-stat span,
+    #quadratic-functions .quadratic-stat span,
+    #conversion-app .conversion-stat span,
+    #statistics .statistics-stat span {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 650;
+    }
+    @media (max-width: 560px) {
+      #statistics .statistics-content { padding: 22px 18px; }
+      #statistics .statistics-settings { grid-template-columns: 1fr; }
+      #statistics .statistics-answer-grid, #statistics .statistics-answer-grid.two { grid-template-columns: 1fr; }
+      #diagrams .diagrams-chart .tick-label { font-size: 16px; }
+      #diagrams .diagrams-chart.is-wide-range .tick-label-minor { display: none; }
+      #percentages .percentages-content { padding: 22px 18px; }
+      #percentages .percentages-settings { grid-template-columns: 1fr; }
+      #percentages .percentages-answer { width: 100%; }
+      #percentages .percentages-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #divisibility .divisibility-content { padding: 22px 18px; }
+      #divisibility .divisibility-settings { grid-template-columns: 1fr; }
+      #divisibility .divisibility-answer { width: 100%; }
+      #divisibility .divisibility-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #diagrams .diagrams-content { padding: 22px 18px; }
+      #diagrams .diagrams-settings { grid-template-columns: 1fr; }
+      #diagrams .diagrams-workspace { grid-template-columns: 1fr; }
+      #diagrams .diagrams-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .trainer-history { width: calc(100% - 64px); max-width: 916px; margin: 18px auto 24px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 24px rgba(30,64,175,.06); }
     .trainer-history summary { cursor: pointer; padding: 14px 16px; font-weight: 800; color: #334155; }
     .trainer-history .trainer-history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 10px; }
@@ -993,20 +1360,18 @@
     <aside class="sidebar">
       <div class="brand">Mathe-Trainings</div>
       <nav aria-label="Programmauswahl">
-        <button class="nav-btn" type="button" data-view="fraction">Bruch-Darstellungen</button>
-        <button class="nav-btn" type="button" data-view="fraction-arithmetic">Bruchrechnen</button>
-        <button class="nav-btn" type="button" data-view="equations">Gleichungen</button>
+        <button class="nav-btn" type="button" data-view="fractions-group">Brüche</button>
+        <button class="nav-btn" type="button" data-view="diagrams">Diagramm und Wahrscheinlichkeit</button>
+        <button class="nav-btn" type="button" data-view="functions-coordinates">Funktionen &amp; Koordinaten</button>
+        <button class="nav-btn" type="button" data-view="algebra-group">Gleichungen &amp; Terme</button>
         <button class="nav-btn active" type="button" data-view="arithmetic">Grundrechenarten</button>
-        <button class="nav-btn" type="button" data-view="coordinates">Koordinatensystem</button>
-        <button class="nav-btn" type="button" data-view="linear-functions">Lineare Funktionen</button>
         <button class="nav-btn" type="button" data-view="powers">Potenzen</button>
-        <button class="nav-btn" type="button" data-view="quadratic-functions">Quadratische Funktionen</button>
-        <button class="nav-btn" type="button" data-view="numberline-calc">Rechnen am Zahlenstrahl</button>
+        <button class="nav-btn" type="button" data-view="percentages">Prozentrechnung</button>
         <button class="nav-btn" type="button" data-view="rounding">Runden</button>
-        <button class="nav-btn" type="button" data-view="terms">Terme</button>
+        <button class="nav-btn" type="button" data-view="statistics">Statistik</button>
+        <button class="nav-btn" type="button" data-view="divisibility">Teilbarkeit und Primzahlen</button>
         <button class="nav-btn" type="button" data-view="conversion">Umrechnungen</button>
-        <button class="nav-btn" type="button" data-view="numberline">Zahlenstrahl</button>
-        <button class="nav-btn" type="button" data-view="number-order">Zahlen ordnen</button>
+        <button class="nav-btn" type="button" data-view="numberline-group">Zahlenstrahl</button>
         <button class="nav-btn" type="button" data-view="matheband">Matheband</button>
       </nav>
     </aside>
@@ -1104,10 +1469,6 @@
 
       <section id="fraction" class="app-panel">
         <div class="card" id="frac-app">
-          <header>
-            <h1>Bruch-Darstellungen</h1>
-            <p>Wandle zwischen Modellen, Brüchen, Prozenten und Dezimalzahlen um.</p>
-          </header>
           <div class="grid" style="display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:start; padding:22px;">
             <article class="task">
               <h2 id="frac-taskTitle">Aufgabe</h2>
@@ -1156,15 +1517,11 @@
 
       <section id="fraction-arithmetic" class="app-panel">
         <div class="card" id="frac-arithmetic">
-          <header>
-            <h1>Bruchrechnen</h1>
-            <p>Übe Addition, Subtraktion, Multiplikation und Division mit Brüchen.</p>
-          </header>
           <div class="frac-calc-body">
             <div class="frac-calc-grid">
               <div class="frac-calc-card">
-                <h2 style="margin:0 0 12px;">Aufgabentyp</h2>
-                <div class="frac-calc-modes" aria-label="Aufgabentypen">
+                <h2 style="margin:0 0 12px;">Aufgabenart</h2>
+                <div class="frac-calc-modes" aria-label="Aufgabenarten">
                   <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="same-add" checked> Addition gleichnamiger Brüche</label>
                   <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="same-sub"> Subtraktion gleichnamiger Brüche</label>
                   <label class="frac-calc-mode"><input type="radio" name="frac-calc-mode" value="unlike-add"> Addition ungleichnamiger Brüche</label>
@@ -1191,10 +1548,7 @@
                   <div class="frac-stat"><strong id="frac-calc-streak">0</strong><span>Serie</span></div>
                   <div class="frac-stat"><strong id="frac-calc-rate">0 %</strong><span>Quote</span></div>
                 </div>
-                <p class="frac-help" style="margin-top:18px;">
-                  <strong>Tipp:</strong> Gib Brüche in normaler Bruchschreibweise oder als Dezimalzahl ein. Bei Division und Multiplikation wird das Ergebnis automatisch geprüft.
-                </p>
-                <button id="frac-calc-next" class="frac-btn frac-next" type="button">Nächste Aufgabe</button>
+                <button id="frac-calc-next" class="frac-btn frac-next" type="button">Neue Aufgabe</button>
                 <button id="frac-calc-reset" class="secondary" type="button" style="width:100%; margin-top:12px;">Statistik zurücksetzen</button>
               </aside>
             </div>
@@ -1221,8 +1575,8 @@
               </div>
               <aside class="terms-card terms-controls">
                 <fieldset>
-                  <legend>Unterthema</legend>
-                  <div class="terms-options" aria-label="Unterthemen">
+                  <legend>Aufgabenart</legend>
+                  <div class="terms-options" aria-label="Aufgabenarten">
                     <label class="terms-option"><input type="radio" name="terms-mode" value="set-up" checked> <span><strong>Terme aufstellen</strong><br><span class="small">Umfang oder Flächeninhalt</span></span></label>
                     <label class="terms-option"><input type="radio" name="terms-mode" value="simplify"> <span><strong>Terme vereinfachen</strong></span></label>
                     <label class="terms-option"><input type="radio" name="terms-mode" value="evaluate"> <span><strong>Wert eines Terms</strong></span></label>
@@ -1272,11 +1626,11 @@
               </article>
               <aside class="powers-card powers-controls">
                 <fieldset>
-                  <legend>Aufgabentyp</legend>
-                  <div class="powers-options" aria-label="Aufgabentypen">
+                  <legend>Aufgabenart</legend>
+                  <div class="powers-options" aria-label="Aufgabenarten">
                     <label class="powers-option"><input type="radio" name="powers-mode" value="product-to-power" checked> <span><strong>Produkt als Potenz</strong><br><span class="small">Auch mit negativen Faktoren</span></span></label>
                     <label class="powers-option"><input type="radio" name="powers-mode" value="power-to-product"> <span><strong>Potenz als Produkt</strong></span></label>
-                    <label class="powers-option"><input type="radio" name="powers-mode" value="laws"> <span><strong>Mit Potenzgesetzen vereinfachen</strong></span></label>
+                    <label class="powers-option"><input type="radio" name="powers-mode" value="laws"> <span><strong>Mit Potenzgesetzen vereinfachen</strong><br><span class="small">Gleicher Exponent und gleiche Basis</span></span></label>
                   </div>
                 </fieldset>
                 <div>
@@ -1327,7 +1681,7 @@
                   <label for="round-answer" class="small" style="align-self:center;">Deine Antwort:</label>
                   <input id="round-answer" class="round-input" inputmode="decimal" placeholder="z. B. 3,14" />
                   <button id="round-checkBtn" class="round-check" type="button">Prüfen</button>
-                  <button id="round-nextBtn" class="round-secondary" type="button">Nächste Aufgabe</button>
+                  <button id="round-nextBtn" class="round-secondary" type="button">Neue Aufgabe</button>
                 </div>
                 <div class="round-feedback" id="round-feedback"></div>
 
@@ -1337,23 +1691,11 @@
                   <div class="round-stat"><b id="round-streak">0</b><span>Serie</span></div>
                   <div class="round-stat"><b id="round-rate">0 %</b><span>Quote</span></div>
                 </div>
+                <button id="round-resetBtn" class="round-secondary" type="button" style="display:block;margin:16px auto 0;">Statistik zurücksetzen</button>
 
                 <div class="round-history" id="round-history"></div>
               </div>
 
-              <aside class="card" style="padding:22px;">
-                <h2 style="margin:0 0 10px;">Einstellungen</h2>
-                <div style="margin-bottom:10px;">
-                  <label class="small"><input type="checkbox" id="round-commaToggle" checked /> Dezimalkomma erlauben</label>
-                </div>
-                <p class="small">Hinweis: In der Eingabe kannst du ein Komma oder einen Punkt verwenden. Die App vergleicht den gerundeten Wert automatisch.</p>
-                <button id="round-resetBtn" class="round-secondary" style="width:100%;margin-top:12px;" type="button">Statistik zurücksetzen</button>
-                <div style="margin-top:16px;line-height:1.6;color:var(--ink);font-size:0.92rem;">
-                  <b>So funktioniert es:</b><br>
-                  • Wähle 0 bis 4 Nachkommastellen oder lasse die Anzahl zufällig bestimmen; 0 bedeutet Runden auf ganze Zahlen.<br>
-                  • Jede Aufgabe erzeugt eine Zahl mit 1 bis 7 Nachkommastellen.
-                </div>
-              </aside>
             </div>
           </div>
         </div>
@@ -1361,10 +1703,6 @@
 
       <section id="numberline" class="app-panel">
         <div class="card" id="numberline-app">
-          <header>
-            <h1>Zahlenstrahl</h1>
-            <p>Lies markierte Zahlen ab oder trage Zahlen passend ein.</p>
-          </header>
           <div class="numberline-body">
             <div class="numberline-task">
               <fieldset class="numberline-modes">
@@ -1405,10 +1743,6 @@
 
       <section id="number-order" class="app-panel">
         <div class="card">
-          <header>
-            <h1>Zahlen ordnen</h1>
-            <p>Vergleiche Zahlen oder bringe mehrere Zahlen durch Verschieben in die richtige Reihenfolge.</p>
-          </header>
           <div class="number-order-body">
             <div class="number-order-settings">
               <fieldset>
@@ -1459,10 +1793,6 @@
 
       <section id="coordinates" class="app-panel">
         <div class="card" id="coordinates-app">
-          <header>
-            <h1>Koordinatensystem</h1>
-            <p>Lies Punkte ab oder trage sie ins Koordinatensystem ein.</p>
-          </header>
           <div class="coordinates-body">
             <div class="coordinates-task">
               <fieldset class="coordinates-modes">
@@ -1502,10 +1832,6 @@
 
       <section id="numberline-calc" class="app-panel">
         <div class="card" id="numberline-calc-app">
-          <header>
-            <h1>Rechnen am Zahlenstrahl</h1>
-            <p>Lies Pfeile als Rechnung ab oder stelle eine Rechnung mit einem Pfeil dar.</p>
-          </header>
           <div class="calculation-body">
             <div class="calculation-task">
               <fieldset class="calculation-modes">
@@ -1564,10 +1890,6 @@
       </section>
       <section id="linear-functions" class="app-panel">
         <div class="card">
-          <header>
-            <h1>Lineare Funktionen</h1>
-            <p>Lies Funktionsgleichungen aus Graphen ab oder zeichne sie selbst.</p>
-          </header>
           <div class="linear-body">
             <div class="linear-task">
               <fieldset class="linear-modes">
@@ -1610,10 +1932,6 @@
       </section>
       <section id="quadratic-functions" class="app-panel">
         <div class="card">
-          <header>
-            <h1>Quadratische Funktionen</h1>
-            <p>Bestimme die Scheitelpunktform oder trage den Scheitelpunkt im Diagramm ein.</p>
-          </header>
           <div class="quadratic-body">
             <div class="quadratic-task">
               <fieldset class="quadratic-modes">
@@ -1701,6 +2019,308 @@
           </div>
         </div>
       </section>
+      <section id="percentages" class="app-panel">
+        <div class="card" id="percentages-app">
+          <header>
+            <h1>Prozentrechnung</h1>
+            <p>Übe Grundwert, Prozentwert, Prozentsatz, Rabatte und Preiserhöhungen.</p>
+          </header>
+          <div class="percentages-content">
+            <div class="percentages-settings">
+              <fieldset>
+                <legend>Aufgabenart</legend>
+                <div class="percentages-mode-row">
+                  <button class="percentages-mode active" type="button" data-percentages-mode="percent-of">Prozentwert</button>
+                  <button class="percentages-mode" type="button" data-percentages-mode="base">Grundwert</button>
+                  <button class="percentages-mode" type="button" data-percentages-mode="rate">Prozentsatz</button>
+                  <button class="percentages-mode" type="button" data-percentages-mode="discount">Rabatte</button>
+                  <button class="percentages-mode" type="button" data-percentages-mode="increase">Preiserhöhungen</button>
+                  <button class="percentages-mode" type="button" data-percentages-mode="mixed">Vermischte Aufgaben</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="percentages-level-row">
+                  <button class="choice percentages-level active" type="button" data-percentages-level="1">Stufe 1</button>
+                  <button class="choice percentages-level" type="button" data-percentages-level="2">Stufe 2</button>
+                  <button class="choice percentages-level" type="button" data-percentages-level="3">Stufe 3</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="percentages-task">
+              <div class="percentages-level-info" id="percentages-level-info">Stufe 1: einfache Prozentsätze</div>
+              <div class="percentages-prompt" id="percentages-prompt" aria-live="polite"></div>
+              <label class="percentages-strip-toggle">
+                <input id="percentages-strip-toggle" type="checkbox" checked>
+                Prozentstreifen anzeigen
+              </label>
+              <div class="percentages-strip" id="percentages-strip" aria-label="Hilfsmittel Prozentstreifen">
+                <div class="percentages-percent-labels" id="percentages-percent-labels" aria-hidden="true">
+                  <span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>
+                </div>
+                <div class="percentages-strip-bar">
+                  <div class="percentages-strip-fill" id="percentages-strip-fill"></div>
+                  <div class="percentages-strip-marker" id="percentages-strip-marker">
+                    <span class="percentages-marker-percent" id="percentages-marker-percent"></span>
+                    <span class="percentages-marker-euro" id="percentages-marker-euro"></span>
+                  </div>
+                </div>
+                <div class="percentages-euro-labels" id="percentages-euro-labels" aria-hidden="true">
+                  <span>0 €</span><span>50 €</span><span>100 €</span><span>150 €</span><span>200 €</span>
+                </div>
+              </div>
+              <div class="percentages-answer-row">
+                <input class="percentages-answer" id="percentages-answer" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" placeholder="Antwort">
+                <span class="percentages-unit" id="percentages-unit">€</span>
+                <button class="primary" id="percentages-check" type="button">Prüfen</button>
+              </div>
+              <div class="percentages-feedback" id="percentages-feedback" aria-live="polite"></div>
+              <div class="percentages-actions">
+                <button class="secondary" id="percentages-next" type="button">Neue Aufgabe</button>
+              </div>
+              <div class="percentages-stats" aria-label="Statistik">
+                <div class="percentages-stat"><strong id="percentages-correct">0</strong><span>Richtig</span></div>
+                <div class="percentages-stat"><strong id="percentages-attempts">0</strong><span>Versuche</span></div>
+                <div class="percentages-stat"><strong id="percentages-streak">0</strong><span>Serie</span></div>
+                <div class="percentages-stat"><strong id="percentages-rate">0 %</strong><span>Quote</span></div>
+              </div>
+              <button class="secondary percentages-reset" id="percentages-reset" type="button">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="divisibility" class="app-panel">
+        <div class="card" id="divisibility-app">
+          <header>
+            <h1>Teilbarkeit und Primzahlen</h1>
+            <p>Prüfe Teilbarkeit, bestimme Teiler und arbeite mit Primzahlen, ggT und kgV.</p>
+          </header>
+          <div class="divisibility-content">
+            <div class="divisibility-settings">
+              <fieldset>
+                <legend>Aufgabenart</legend>
+                <div class="divisibility-mode-row">
+                  <button class="divisibility-mode active" type="button" data-divisibility-mode="divisible">Teilbarkeit prüfen</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="prime">Primzahl prüfen</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="divisors">Teiler bestimmen</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="factorization">Primfaktorzerlegung</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="gcd">ggT bestimmen</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="lcm">kgV bestimmen</button>
+                  <button class="divisibility-mode" type="button" data-divisibility-mode="mixed">Vermischte Aufgaben</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="divisibility-level-row">
+                  <button class="choice divisibility-level active" type="button" data-divisibility-level="1">Stufe 1</button>
+                  <button class="choice divisibility-level" type="button" data-divisibility-level="2">Stufe 2</button>
+                  <button class="choice divisibility-level" type="button" data-divisibility-level="3">Stufe 3</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="divisibility-task">
+              <div class="divisibility-level-info" id="divisibility-level-info">Stufe 1: Zahlen bis 100</div>
+              <div class="divisibility-prompt" id="divisibility-prompt" aria-live="polite"></div>
+              <div class="divisibility-answer-row">
+                <input class="divisibility-answer" id="divisibility-answer" type="text" autocomplete="off" aria-label="Deine Antwort" placeholder="Antwort eingeben">
+                <button class="primary" id="divisibility-check" type="button">Prüfen</button>
+              </div>
+              <div class="divisibility-feedback" id="divisibility-feedback" aria-live="polite"></div>
+              <div class="divisibility-actions">
+                <button class="secondary" id="divisibility-next" type="button">Neue Aufgabe</button>
+              </div>
+              <div class="divisibility-stats" aria-label="Statistik">
+                <div class="divisibility-stat"><strong id="divisibility-correct">0</strong><span>Richtig</span></div>
+                <div class="divisibility-stat"><strong id="divisibility-attempts">0</strong><span>Versuche</span></div>
+                <div class="divisibility-stat"><strong id="divisibility-streak">0</strong><span>Serie</span></div>
+                <div class="divisibility-stat"><strong id="divisibility-rate">0 %</strong><span>Quote</span></div>
+              </div>
+              <button class="secondary divisibility-reset" id="divisibility-reset" type="button">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="diagrams" class="app-panel">
+        <div class="card" id="diagrams-app">
+          <header>
+            <h1>Diagramm und Wahrscheinlichkeit</h1>
+            <p>Lies Werte aus Säulendiagrammen ab und übertrage Tabellenwerte in ein Säulendiagramm.</p>
+          </header>
+          <div class="diagrams-content">
+            <div class="diagrams-settings">
+              <fieldset>
+                <legend>Aufgabenart</legend>
+                <div class="diagrams-mode-row">
+                  <button class="diagrams-mode active" type="button" data-diagrams-mode="read">Werte ablesen</button>
+                  <button class="diagrams-mode" type="button" data-diagrams-mode="enter">Säulendiagramm erstellen</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="diagrams-level-row">
+                  <button class="choice diagrams-level active" type="button" data-diagrams-level="1">Stufe 1</button>
+                  <button class="choice diagrams-level" type="button" data-diagrams-level="2">Stufe 2</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="diagrams-task">
+              <div class="diagrams-level-info" id="diagrams-level-info">Stufe 1: Werte bis 20</div>
+              <div class="diagrams-prompt" id="diagrams-prompt" aria-live="polite"></div>
+              <div class="diagrams-workspace is-read" id="diagrams-workspace">
+                <div class="diagrams-table-wrap" id="diagrams-table-wrap" hidden>
+                  <table class="diagrams-table">
+                    <thead><tr><th>Kategorie</th><th>Anzahl</th></tr></thead>
+                    <tbody id="diagrams-table-body"></tbody>
+                  </table>
+                </div>
+                <div class="diagrams-chart-wrap">
+                  <svg class="diagrams-chart" id="diagrams-chart" viewBox="0 0 600 360" role="img"></svg>
+                </div>
+              </div>
+              <div class="diagrams-read-answer" id="diagrams-read-answer">
+                <label class="diagrams-answer-field">Wert
+                  <input id="diagrams-answer" type="number" step="1" inputmode="numeric" aria-label="Abgelesener Wert">
+                </label>
+              </div>
+              <div class="diagrams-actions">
+                <button class="primary" id="diagrams-check" type="button">Prüfen</button>
+                <button class="secondary" id="diagrams-next" type="button">Neue Aufgabe</button>
+              </div>
+              <div class="diagrams-feedback" id="diagrams-feedback" aria-live="polite"></div>
+              <div class="diagrams-stats" aria-label="Statistik">
+                <div class="diagrams-stat"><strong id="diagrams-correct">0</strong><span>Richtig</span></div>
+                <div class="diagrams-stat"><strong id="diagrams-attempts">0</strong><span>Versuche</span></div>
+                <div class="diagrams-stat"><strong id="diagrams-streak">0</strong><span>Serie</span></div>
+                <div class="diagrams-stat"><strong id="diagrams-rate">0 %</strong><span>Quote</span></div>
+              </div>
+              <button class="secondary diagrams-reset" id="diagrams-reset" type="button">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="statistics" class="app-panel">
+        <div class="card" id="statistics-app">
+          <header>
+            <h1>Statistik</h1>
+            <p>Bestimme Kennwerte einer gegebenen Zahlenliste.</p>
+          </header>
+          <div class="statistics-content">
+            <div class="statistics-settings">
+              <fieldset>
+                <legend>Aufgabenart</legend>
+                <div class="statistics-mode-row">
+                  <button class="statistics-mode active" id="statistics-mode-range" type="button" data-statistics-mode="range">Maximum, Minimum und Spannweite</button>
+                  <button class="statistics-mode" id="statistics-mode-average" type="button" data-statistics-mode="average">Durchschnitt und Median</button>
+                  <button class="statistics-mode" id="statistics-mode-sort" type="button" data-statistics-mode="sort">Rangliste erstellen</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Schwierigkeit</legend>
+                <div class="choice-row">
+                  <button class="choice statistics-level active" type="button" data-statistics-level="1">Stufe 1</button>
+                  <button class="choice statistics-level" type="button" data-statistics-level="2">Stufe 2</button>
+                  <button class="choice statistics-level" type="button" data-statistics-level="3">Stufe 3</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="statistics-task">
+              <div class="statistics-level-info" id="statistics-level-info">Stufe 1: natürliche Zahlen</div>
+              <div class="statistics-values" id="statistics-values" aria-live="polite"></div>
+              <div class="statistics-answer-grid" id="statistics-answer-grid">
+                <label class="statistics-answer-field">Maximum
+                  <input id="statistics-maximum" type="text" inputmode="decimal" autocomplete="off" aria-label="Maximum">
+                </label>
+                <label class="statistics-answer-field">Minimum
+                  <input id="statistics-minimum" type="text" inputmode="decimal" autocomplete="off" aria-label="Minimum">
+                </label>
+                <label class="statistics-answer-field">Spannweite
+                  <input id="statistics-range" type="text" inputmode="decimal" autocomplete="off" aria-label="Spannweite">
+                </label>
+              </div>
+              <div class="statistics-actions">
+                <button class="primary" id="statistics-check" type="button">Prüfen</button>
+                <button class="secondary" id="statistics-next" type="button">Neue Aufgabe</button>
+              </div>
+              <div class="statistics-feedback" id="statistics-feedback" aria-live="polite"></div>
+              <div class="statistics-stats" aria-label="Ergebnis">
+                <div class="statistics-stat"><strong id="statistics-correct">0</strong><span>Richtig</span></div>
+                <div class="statistics-stat"><strong id="statistics-attempts">0</strong><span>Versuche</span></div>
+                <div class="statistics-stat"><strong id="statistics-streak">0</strong><span>Serie</span></div>
+                <div class="statistics-stat"><strong id="statistics-rate">0 %</strong><span>Quote</span></div>
+              </div>
+              <button class="secondary statistics-reset" id="statistics-reset" type="button">Statistik zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="functions-coordinates" class="app-panel">
+        <section class="card" aria-labelledby="functions-coordinates-title">
+          <header>
+            <h1 id="functions-coordinates-title">Funktionen &amp; Koordinaten</h1>
+            <p>Arbeite mit Punkten, linearen Funktionen und quadratischen Funktionen.</p>
+          </header>
+          <div class="functions-coordinates-content">
+            <nav class="functions-coordinates-tabs" aria-label="Unterreiter Funktionen und Koordinaten">
+              <button class="functions-coordinates-tab active" type="button" data-functions-tab="coordinates">Koordinatensystem</button>
+              <button class="functions-coordinates-tab" type="button" data-functions-tab="linear-functions">Lineare Funktionen</button>
+              <button class="functions-coordinates-tab" type="button" data-functions-tab="quadratic-functions">Quadratische Funktionen</button>
+            </nav>
+            <div id="functions-coordinates-coordinates"></div>
+            <div id="functions-coordinates-linear-functions"></div>
+            <div id="functions-coordinates-quadratic-functions"></div>
+          </div>
+        </section>
+      </section>
+      <section id="numberline-group" class="app-panel">
+        <section class="card" aria-labelledby="numberline-group-title">
+          <header>
+            <h1 id="numberline-group-title">Zahlenstrahl</h1>
+            <p>Arbeite mit Zahlen auf dem Zahlenstrahl, Rechenpfeilen und Zahlenreihenfolgen.</p>
+          </header>
+          <div class="numberline-group-content">
+            <nav class="numberline-group-tabs" aria-label="Unterreiter Zahlenstrahl">
+              <button class="numberline-group-tab active" type="button" data-numberline-tab="numberline">Zahlenstrahl</button>
+              <button class="numberline-group-tab" type="button" data-numberline-tab="numberline-calc">Rechnen am Zahlenstrahl</button>
+              <button class="numberline-group-tab" type="button" data-numberline-tab="number-order">Zahlen ordnen</button>
+            </nav>
+            <div id="numberline-group-numberline"></div>
+            <div id="numberline-group-numberline-calc"></div>
+            <div id="numberline-group-number-order"></div>
+          </div>
+        </section>
+      </section>
+      <section id="fractions-group" class="app-panel">
+        <section class="card" aria-labelledby="fractions-group-title">
+          <header>
+            <h1 id="fractions-group-title">Brüche</h1>
+            <p>Arbeite mit Bruchdarstellungen und übe das Rechnen mit Brüchen.</p>
+          </header>
+          <div class="fractions-group-content">
+            <nav class="fractions-group-tabs" aria-label="Unterreiter Brüche">
+              <button class="fractions-group-tab active" type="button" data-fractions-tab="fraction">Bruch-Darstellungen</button>
+              <button class="fractions-group-tab" type="button" data-fractions-tab="fraction-arithmetic">Bruchrechnen</button>
+            </nav>
+            <div id="fractions-group-fraction"></div>
+            <div id="fractions-group-fraction-arithmetic"></div>
+          </div>
+        </section>
+      </section>
+      <section id="algebra-group" class="app-panel">
+        <section class="card" aria-labelledby="algebra-group-title">
+          <header>
+            <h1 id="algebra-group-title">Gleichungen &amp; Terme</h1>
+            <p>Bearbeite Gleichungen und Terme in eigenen Unterreitern.</p>
+          </header>
+          <div class="algebra-group-content">
+            <nav class="algebra-group-tabs" aria-label="Unterreiter Gleichungen und Terme">
+              <button class="algebra-group-tab active" type="button" data-algebra-tab="equations">Gleichungen</button>
+              <button class="algebra-group-tab" type="button" data-algebra-tab="terms">Terme</button>
+            </nav>
+            <div id="algebra-group-equations"></div>
+            <div id="algebra-group-terms"></div>
+          </div>
+        </section>
+      </section>
       <section id="matheband" class="app-panel">
         <section class="card" aria-labelledby="matheband-title">
           <header>
@@ -1710,26 +2330,24 @@
           <div class="matheband-content">
             <div class="matheband-settings">
               <fieldset class="matheband-topic-settings">
-                <legend>Themen auswählen</legend>
+                <legend>Aufgabenarten auswählen</legend>
                 <div class="matheband-topics">
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction" checked> Bruch-Darstellungen</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fraction-arithmetic" checked> Bruchrechnen</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="equations" checked> Gleichungen</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="fractions" checked> Brüche</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="diagrams" checked> Diagramm und Wahrscheinlichkeit</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="functions-coordinates" checked> Funktionen &amp; Koordinaten</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="algebra" checked> Gleichungen &amp; Terme</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="arithmetic" checked> Grundrechenarten</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="coordinates" checked> Koordinatensystem</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="linear-functions" checked> Lineare Funktionen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="powers" checked> Potenzen</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="quadratic-functions" checked> Quadratische Funktionen</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline-calc" checked> Rechnen am Zahlenstrahl</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="percentages" checked> Prozentrechnung</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="rounding" checked> Runden</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="terms" checked> Terme</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="statistics" checked> Statistik</label>
+                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="divisibility" checked> Teilbarkeit und Primzahlen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="conversion" checked> Umrechnungen</label>
                   <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="numberline" checked> Zahlenstrahl</label>
-                  <label class="matheband-topic"><input type="checkbox" name="matheband-topic" value="number-order" checked> Zahlen ordnen</label>
                 </div>
               </fieldset>
               <fieldset class="matheband-subtopic-settings">
-                <legend>Unterthemen auswählen</legend>
+                <legend>Aufgabenarten auswählen</legend>
                 <div class="matheband-subtopics" id="matheband-subtopics" aria-live="polite"></div>
               </fieldset>
               <fieldset class="matheband-identity">
@@ -1761,6 +2379,323 @@
 
   <script>
     (() => {
+      const moveStatsBelowTask = (panelId, statsSelector, taskSelector) => {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        const stats = panel.querySelector(statsSelector);
+        const task = panel.querySelector(taskSelector);
+        if (!stats || !task) return;
+        task.appendChild(stats);
+      };
+
+      moveStatsBelowTask('equations', '.equations-stats', '.equations-card:not(.equations-controls)');
+      moveStatsBelowTask('terms', '.terms-stats', '.terms-card:not(.terms-controls)');
+      moveStatsBelowTask('powers', '.powers-stats', '.powers-card:not(.powers-controls)');
+
+      ['equations', 'terms', 'powers'].forEach(panelId => {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        panel.querySelectorAll('.equations-controls, .terms-controls, .powers-controls').forEach(controls => {
+          controls.querySelectorAll('h3').forEach(heading => {
+            if (/^Statistik$/i.test(heading.textContent.trim())) heading.remove();
+          });
+          controls.querySelectorAll('.equations-stats, .terms-stats, .powers-stats').forEach(stats => stats.remove());
+        });
+      });
+
+      moveStatsBelowTask('fraction', '#frac-app .stats', '#frac-app article.task');
+      const fracStatsHeading = document.querySelector('#frac-app aside h3');
+      if (fracStatsHeading && /Ergebnis/i.test(fracStatsHeading.textContent)) fracStatsHeading.remove();
+
+      moveStatsBelowTask('fraction-arithmetic', '.frac-stats', '#frac-arithmetic .frac-task-box');
+      const fracArithmeticAside = document.querySelector('#frac-arithmetic aside');
+      if (fracArithmeticAside) {
+        fracArithmeticAside.querySelectorAll('h2').forEach(heading => {
+          if (/^Statistik$/i.test(heading.textContent.trim())) heading.remove();
+        });
+        fracArithmeticAside.querySelectorAll('.frac-stats').forEach(stats => stats.remove());
+      }
+    })();
+
+    (() => {
+      document.querySelectorAll('button').forEach(button => {
+        if (/^Nächste Aufgabe$/.test(button.textContent.trim())) {
+          button.textContent = 'Neue Aufgabe';
+        }
+      });
+
+      const placeNextBelowCheck = (checkSelector, nextSelector) => {
+        const check = document.querySelector(checkSelector);
+        const next = document.querySelector(nextSelector);
+        if (!check || !next) return;
+        const row = check.parentElement;
+        if (row && row.contains(next)) {
+          row.insertBefore(next, null);
+          return;
+        }
+        if (row) row.appendChild(next);
+      };
+
+      placeNextBelowCheck('#equations-check', '#equations-next');
+      placeNextBelowCheck('#terms-check', '#terms-next');
+      placeNextBelowCheck('#powers-check', '#powers-next');
+      placeNextBelowCheck('#frac-calc-check', '#frac-calc-next');
+      placeNextBelowCheck('#round-checkBtn', '#round-nextBtn');
+      placeNextBelowCheck('#numberline-check', '#numberline-next');
+      placeNextBelowCheck('#number-order-check', '#number-order-next');
+      placeNextBelowCheck('#coordinates-check', '#coordinates-next');
+      placeNextBelowCheck('#calculation-check', '#calculation-next');
+      placeNextBelowCheck('#linear-check', '#linear-next');
+      placeNextBelowCheck('#quadratic-check', '#quadratic-next');
+      placeNextBelowCheck('#conversion-check', '#conversion-next');
+      placeNextBelowCheck('#statistics-check', '#statistics-next');
+
+      const placeResetBelowStats = (statsSelector, resetSelector) => {
+        const stats = document.querySelector(statsSelector);
+        const reset = document.querySelector(resetSelector);
+        if (!stats || !reset) return;
+        stats.insertAdjacentElement('afterend', reset);
+      };
+
+      placeResetBelowStats('.equations-stats', '#equations-reset');
+      placeResetBelowStats('.terms-stats', '#terms-reset');
+      placeResetBelowStats('.powers-stats', '#powers-reset');
+      placeResetBelowStats('#frac-app .stats', '#frac-reset');
+      placeResetBelowStats('.frac-stats', '#frac-calc-reset');
+      placeResetBelowStats('.round-stats', '#round-resetBtn');
+      placeResetBelowStats('.numberline-stats', '#numberline-reset');
+      placeResetBelowStats('.number-order-stats', '#number-order-reset');
+      placeResetBelowStats('.coordinates-stats', '#coordinates-reset');
+      placeResetBelowStats('.calculation-stats', '#calculation-reset');
+      placeResetBelowStats('.linear-stats', '#linear-reset');
+      placeResetBelowStats('.quadratic-stats', '#quadratic-reset');
+      placeResetBelowStats('.conversion-stats', '#conversion-reset');
+      placeResetBelowStats('.statistics-stats', '#statistics-reset');
+
+      const createUnifiedResultLayout = (checkSelector, nextSelector, statsSelector, resetSelector) => {
+        const check = document.querySelector(checkSelector);
+        const stats = document.querySelector(statsSelector);
+        if (!check || !stats) return;
+        const next = nextSelector ? document.querySelector(nextSelector) : null;
+        const reset = resetSelector ? document.querySelector(resetSelector) : null;
+        if (stats.closest('.unified-result-layout')) return;
+
+        const layout = document.createElement('div');
+        layout.className = 'unified-result-layout';
+        const actionColumn = document.createElement('div');
+        actionColumn.className = 'unified-action-column';
+
+        stats.replaceWith(layout);
+        actionColumn.appendChild(check);
+        if (next) actionColumn.appendChild(next);
+        actionColumn.appendChild(stats);
+        if (reset) {
+          reset.style.marginTop = '12px';
+          actionColumn.appendChild(reset);
+        }
+        layout.appendChild(actionColumn);
+
+        if (statsSelector === '.frac-stats') {
+          const fracAside = document.querySelector('#fraction-arithmetic aside');
+          if (fracAside) fracAside.remove();
+        }
+      };
+
+      createUnifiedResultLayout('#checkButton', null, '#arithmetic .stats', '#resetButton');
+      createUnifiedResultLayout('#frac-calc-check', '#frac-calc-next', '.frac-stats', '#frac-calc-reset');
+      createUnifiedResultLayout('#equations-check', '#equations-next', '.equations-stats', '#equations-reset');
+      createUnifiedResultLayout('#terms-check', '#terms-next', '.terms-stats', '#terms-reset');
+      createUnifiedResultLayout('#powers-check', '#powers-next', '.powers-stats', '#powers-reset');
+      createUnifiedResultLayout('#round-checkBtn', '#round-nextBtn', '.round-stats', '#round-resetBtn');
+      createUnifiedResultLayout('#numberline-check', '#numberline-next', '.numberline-stats', '#numberline-reset');
+      createUnifiedResultLayout('#number-order-check', '#number-order-next', '.number-order-stats', '#number-order-reset');
+      createUnifiedResultLayout('#coordinates-check', '#coordinates-next', '.coordinates-stats', '#coordinates-reset');
+      createUnifiedResultLayout('#calculation-check', '#calculation-next', '.calculation-stats', '#calculation-reset');
+      createUnifiedResultLayout('#linear-check', '#linear-next', '.linear-stats', '#linear-reset');
+      createUnifiedResultLayout('#quadratic-check', '#quadratic-next', '.quadratic-stats', '#quadratic-reset');
+      createUnifiedResultLayout('#conversion-check', '#conversion-next', '.conversion-stats', '#conversion-reset');
+      createUnifiedResultLayout('#statistics-check', '#statistics-next', '.statistics-stats', '#statistics-reset');
+
+      const moveSelectionAboveTask = (panelId, controlsSelector, taskSelector) => {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        const controls = panel.querySelector(controlsSelector);
+        const task = panel.querySelector(taskSelector);
+        if (!controls || !task) return;
+        const fieldsets = [...controls.querySelectorAll(':scope > fieldset')];
+        fieldsets.forEach(fieldset => task.insertBefore(fieldset, task.firstChild));
+        controls.remove();
+      };
+
+      moveSelectionAboveTask('equations', '.equations-controls', '.equations-card:not(.equations-controls)');
+      moveSelectionAboveTask('terms', '.terms-controls', '.terms-card:not(.terms-controls)');
+      moveSelectionAboveTask('powers', '.powers-controls', '.powers-card:not(.powers-controls)');
+
+      const arithmeticReset = document.querySelector('#resetButton');
+      const arithmeticStats = document.querySelector('#arithmetic .stats');
+      if (arithmeticReset && arithmeticStats) arithmeticStats.insertAdjacentElement('afterend', arithmeticReset.closest('.actions') || arithmeticReset);
+    })();
+
+    (() => {
+      const destinations = {
+        coordinates: 'functions-coordinates-coordinates',
+        'linear-functions': 'functions-coordinates-linear-functions',
+        'quadratic-functions': 'functions-coordinates-quadratic-functions'
+      };
+
+      Object.entries(destinations).forEach(([panelId, destinationId], index) => {
+        const panel = document.getElementById(panelId);
+        const destination = document.getElementById(destinationId);
+        if (!panel || !destination) return;
+        panel.classList.remove('app-panel', 'active');
+        panel.classList.add('functions-coordinates-subpanel');
+        if (index === 0) panel.classList.add('active');
+        destination.appendChild(panel);
+      });
+
+      const tabButtons = document.querySelectorAll('[data-functions-tab]');
+      const subpanels = document.querySelectorAll('#functions-coordinates .functions-coordinates-subpanel');
+
+      function setActiveSubtab(tabId) {
+        tabButtons.forEach(button =>
+          button.classList.toggle('active', button.dataset.functionsTab === tabId)
+        );
+        subpanels.forEach(panel =>
+          panel.classList.toggle('active', panel.id === tabId)
+        );
+        localStorage.setItem('mathTrainerFunctionsTab', tabId);
+      }
+
+      tabButtons.forEach(button =>
+        button.addEventListener('click', () => setActiveSubtab(button.dataset.functionsTab))
+      );
+
+      const savedTab = localStorage.getItem('mathTrainerFunctionsTab');
+      if ([...tabButtons].some(button => button.dataset.functionsTab === savedTab)) {
+        setActiveSubtab(savedTab);
+      }
+    })();
+
+    (() => {
+      const destinations = {
+        numberline: 'numberline-group-numberline',
+        'numberline-calc': 'numberline-group-numberline-calc',
+        'number-order': 'numberline-group-number-order'
+      };
+
+      Object.entries(destinations).forEach(([panelId, destinationId], index) => {
+        const panel = document.getElementById(panelId);
+        const destination = document.getElementById(destinationId);
+        if (!panel || !destination) return;
+        panel.classList.remove('app-panel', 'active');
+        panel.classList.add('numberline-group-subpanel');
+        if (index === 0) panel.classList.add('active');
+        destination.appendChild(panel);
+      });
+
+      const tabButtons = document.querySelectorAll('[data-numberline-tab]');
+      const subpanels = document.querySelectorAll('#numberline-group .numberline-group-subpanel');
+
+      function setActiveSubtab(tabId) {
+        tabButtons.forEach(button =>
+          button.classList.toggle('active', button.dataset.numberlineTab === tabId)
+        );
+        subpanels.forEach(panel =>
+          panel.classList.toggle('active', panel.id === tabId)
+        );
+        localStorage.setItem('mathTrainerNumberlineTab', tabId);
+      }
+
+      tabButtons.forEach(button =>
+        button.addEventListener('click', () => setActiveSubtab(button.dataset.numberlineTab))
+      );
+
+      const savedTab = localStorage.getItem('mathTrainerNumberlineTab');
+      if ([...tabButtons].some(button => button.dataset.numberlineTab === savedTab)) {
+        setActiveSubtab(savedTab);
+      }
+    })();
+
+    (() => {
+      const destinations = {
+        fraction: 'fractions-group-fraction',
+        'fraction-arithmetic': 'fractions-group-fraction-arithmetic'
+      };
+
+      Object.entries(destinations).forEach(([panelId, destinationId], index) => {
+        const panel = document.getElementById(panelId);
+        const destination = document.getElementById(destinationId);
+        if (!panel || !destination) return;
+        panel.classList.remove('app-panel', 'active');
+        panel.classList.add('fractions-group-subpanel');
+        if (index === 0) panel.classList.add('active');
+        destination.appendChild(panel);
+      });
+
+      const tabButtons = document.querySelectorAll('[data-fractions-tab]');
+      const subpanels = document.querySelectorAll('#fractions-group .fractions-group-subpanel');
+
+      function setActiveSubtab(tabId) {
+        tabButtons.forEach(button =>
+          button.classList.toggle('active', button.dataset.fractionsTab === tabId)
+        );
+        subpanels.forEach(panel =>
+          panel.classList.toggle('active', panel.id === tabId)
+        );
+        localStorage.setItem('mathTrainerFractionsTab', tabId);
+      }
+
+      tabButtons.forEach(button =>
+        button.addEventListener('click', () => setActiveSubtab(button.dataset.fractionsTab))
+      );
+
+      const savedTab = localStorage.getItem('mathTrainerFractionsTab');
+      if ([...tabButtons].some(button => button.dataset.fractionsTab === savedTab)) {
+        setActiveSubtab(savedTab);
+      }
+    })();
+
+    (() => {
+      const destinations = {
+        equations: 'algebra-group-equations',
+        terms: 'algebra-group-terms'
+      };
+
+      Object.entries(destinations).forEach(([panelId, destinationId], index) => {
+        const panel = document.getElementById(panelId);
+        const destination = document.getElementById(destinationId);
+        if (!panel || !destination) return;
+        panel.classList.remove('app-panel', 'active');
+        panel.classList.add('algebra-group-subpanel');
+        panel.querySelector(':scope > .card > header')?.remove();
+        if (index === 0) panel.classList.add('active');
+        destination.appendChild(panel);
+      });
+
+      const tabButtons = document.querySelectorAll('[data-algebra-tab]');
+      const subpanels = document.querySelectorAll('#algebra-group .algebra-group-subpanel');
+
+      function setActiveSubtab(tabId) {
+        tabButtons.forEach(button =>
+          button.classList.toggle('active', button.dataset.algebraTab === tabId)
+        );
+        subpanels.forEach(panel =>
+          panel.classList.toggle('active', panel.id === tabId)
+        );
+        localStorage.setItem('mathTrainerAlgebraTab', tabId);
+      }
+
+      tabButtons.forEach(button =>
+        button.addEventListener('click', () => setActiveSubtab(button.dataset.algebraTab))
+      );
+
+      const savedTab = localStorage.getItem('mathTrainerAlgebraTab');
+      if ([...tabButtons].some(button => button.dataset.algebraTab === savedTab)) {
+        setActiveSubtab(savedTab);
+      }
+    })();
+
+    (() => {
       const navButtons = document.querySelectorAll('.nav-btn');
       const panels = document.querySelectorAll('.app-panel');
       const STORAGE_KEY = 'mathTrainerLastView';
@@ -1772,10 +2707,40 @@
       };
 
       const savedView = localStorage.getItem(STORAGE_KEY) || 'arithmetic';
-      const hasSavedView = document.querySelector(`.nav-btn[data-view="${savedView}"]`);
+      let migratedView = savedView;
+      if (['coordinates', 'linear-functions', 'quadratic-functions'].includes(savedView)) {
+        migratedView = 'functions-coordinates';
+      } else if (['numberline', 'numberline-calc', 'number-order'].includes(savedView)) {
+        migratedView = 'numberline-group';
+      } else if (['fraction', 'fraction-arithmetic'].includes(savedView)) {
+        migratedView = 'fractions-group';
+      } else if (['equations', 'terms'].includes(savedView)) {
+        migratedView = 'algebra-group';
+      }
+      if (migratedView !== savedView) {
+        localStorage.setItem(STORAGE_KEY, migratedView);
+        if (migratedView === 'functions-coordinates') {
+          localStorage.setItem('mathTrainerFunctionsTab', savedView);
+          const savedTabButton = document.querySelector(`[data-functions-tab="${savedView}"]`);
+          if (savedTabButton) savedTabButton.click();
+        } else if (migratedView === 'numberline-group') {
+          localStorage.setItem('mathTrainerNumberlineTab', savedView);
+          const savedTabButton = document.querySelector(`[data-numberline-tab="${savedView}"]`);
+          if (savedTabButton) savedTabButton.click();
+        } else if (migratedView === 'fractions-group') {
+          localStorage.setItem('mathTrainerFractionsTab', savedView);
+          const savedTabButton = document.querySelector(`[data-fractions-tab="${savedView}"]`);
+          if (savedTabButton) savedTabButton.click();
+        } else if (migratedView === 'algebra-group') {
+          localStorage.setItem('mathTrainerAlgebraTab', savedView);
+          const savedTabButton = document.querySelector(`[data-algebra-tab="${savedView}"]`);
+          if (savedTabButton) savedTabButton.click();
+        }
+      }
+      const hasSavedView = document.querySelector(`.nav-btn[data-view="${migratedView}"]`);
 
       if (hasSavedView) {
-        setActiveView(savedView);
+        setActiveView(migratedView);
       } else {
         setActiveView('arithmetic');
       }
@@ -2418,7 +3383,6 @@
       const streakEl = document.getElementById('round-streak');
       const rateEl = document.getElementById('round-rate');
       const historyEl = document.getElementById('round-history');
-      const commaToggle = document.getElementById('round-commaToggle');
 
       let current = { number: 0, decimals: 0, roundTo: 0, answer: 0 };
       let score = 0;
@@ -2435,7 +3399,6 @@
       }
 
       function parseInput(v) {
-        if (!commaToggle.checked) return NaN;
         return Number(String(v).trim().replace(',', '.'));
       }
 
@@ -4145,7 +5108,7 @@
           answerEl.placeholder = 'Produkt eingeben';
         } else {
           state.base = createBase();
-          const law = pick(['product', 'power', 'quotient']);
+          const law = pick(['product', 'power', 'quotient', 'same-exponent']);
           let expression;
           let resultExponent;
 
@@ -4159,11 +5122,30 @@
             const secondExponent = randomInt(2, 5);
             expression = `(${formatPower(state.base, firstExponent)})${formatExponent(secondExponent)}`;
             resultExponent = firstExponent * secondExponent;
-          } else {
+          } else if (law === 'quotient') {
             const largerExponent = randomInt(4, 6);
             const smallerExponent = randomInt(2, largerExponent - 2);
             expression = `${formatPower(state.base, largerExponent)} : ${formatPower(state.base, smallerExponent)}`;
             resultExponent = largerExponent - smallerExponent;
+          } else {
+            const exponent = randomInt(2, 5);
+            const operation = randomInt(0, 1) ? 'multiply' : 'divide';
+            if (operation === 'multiply') {
+              const firstBase = randomInt(2, 9);
+              const secondBase = randomInt(2, 9);
+              const resultBase = normalizedBase(firstBase * secondBase, 1);
+              state.base = { ...resultBase, display: String(firstBase * secondBase) };
+              expression = `${formatPower({ numerator: firstBase, denominator: 1, display: String(firstBase) }, exponent)} · ${formatPower({ numerator: secondBase, denominator: 1, display: String(secondBase) }, exponent)} `;
+              resultExponent = exponent;
+            } else {
+              const secondBase = randomInt(2, 6);
+              const quotient = randomInt(2, 5);
+              const firstBase = secondBase * quotient;
+              const resultBase = normalizedBase(quotient, 1);
+              state.base = { ...resultBase, display: String(quotient) };
+              expression = `${formatPower({ numerator: firstBase, denominator: 1, display: String(firstBase) }, exponent)} : ${formatPower({ numerator: secondBase, denominator: 1, display: String(secondBase) }, exponent)} `;
+              resultExponent = exponent;
+            }
           }
 
           state.exponent = resultExponent;
@@ -4428,23 +5410,21 @@
 
     (() => {
       const topics = [
-        ['fraction', 'Bruch-Darstellungen'],
-        ['fraction-arithmetic', 'Bruchrechnen'],
-        ['equations', 'Gleichungen'],
+        ['fractions', 'Brüche'],
+        ['diagrams', 'Diagramm und Wahrscheinlichkeit'],
+        ['functions-coordinates', 'Funktionen & Koordinaten'],
+        ['algebra', 'Gleichungen & Terme'],
         ['arithmetic', 'Grundrechenarten'],
-        ['coordinates', 'Koordinatensystem'],
-        ['linear-functions', 'Lineare Funktionen'],
         ['powers', 'Potenzen'],
-        ['quadratic-functions', 'Quadratische Funktionen'],
-        ['numberline-calc', 'Rechnen am Zahlenstrahl'],
+        ['percentages', 'Prozentrechnung'],
         ['rounding', 'Runden'],
-        ['terms', 'Terme'],
+        ['statistics', 'Statistik'],
+        ['divisibility', 'Teilbarkeit und Primzahlen'],
         ['conversion', 'Umrechnungen'],
-        ['numberline', 'Zahlenstrahl'],
-        ['number-order', 'Zahlen ordnen']
+        ['numberline', 'Zahlenstrahl']
       ];
       const subtopics = {
-        fraction: [
+        fractions: [
           ['color', 'Bruchmodell einfärben'],
           ['identify', 'Eingefärbten Bruch bestimmen'],
           ['fraction-to-percent', 'Bruch in Prozent umwandeln'],
@@ -4452,20 +5432,13 @@
           ['percent-to-fraction', 'Prozent in Bruch umwandeln'],
           ['percent-to-decimal', 'Prozent in Dezimalzahl umwandeln'],
           ['decimal-to-fraction', 'Dezimalzahl in Bruch umwandeln'],
-          ['decimal-to-percent', 'Dezimalzahl in Prozent umwandeln']
-        ],
-        'fraction-arithmetic': [
+          ['decimal-to-percent', 'Dezimalzahl in Prozent umwandeln'],
           ['same-add', 'Addition gleichnamiger Brüche'],
           ['same-sub', 'Subtraktion gleichnamiger Brüche'],
           ['unlike-add', 'Addition ungleichnamiger Brüche'],
           ['unlike-sub', 'Subtraktion ungleichnamiger Brüche'],
           ['multiply', 'Multiplikation von Brüchen'],
           ['divide', 'Division von Brüchen']
-        ],
-        equations: [
-          ['equations-1', 'Gleichungen · Stufe 1'],
-          ['equations-2', 'Gleichungen · Stufe 2'],
-          ['equations-3', 'Gleichungen · Stufe 3']
         ],
         arithmetic: [
           ['arithmetic-add-1', 'Addition · Stufe 1'],
@@ -4477,40 +5450,95 @@
           ['arithmetic-divide-1', 'Division · Stufe 1'],
           ['arithmetic-divide-2', 'Division · Stufe 2']
         ],
-        coordinates: [
-          ['coordinates-read', 'Punkt ablesen'],
-          ['coordinates-place', 'Punkt eintragen']
+        algebra: [
+          ['equations-1', 'Gleichungen · Stufe 1'],
+          ['equations-2', 'Gleichungen · Stufe 2'],
+          ['equations-3', 'Gleichungen · Stufe 3'],
+          ['terms-set-up-1', 'Terme aufstellen · Stufe 1'],
+          ['terms-set-up-2', 'Terme aufstellen · Stufe 2'],
+          ['terms-set-up-3', 'Terme aufstellen · Stufe 3'],
+          ['terms-simplify-1', 'Terme vereinfachen · Stufe 1'],
+          ['terms-simplify-2', 'Terme vereinfachen · Stufe 2'],
+          ['terms-simplify-3', 'Terme vereinfachen · Stufe 3'],
+          ['terms-evaluate-1', 'Wert eines Terms · Stufe 1'],
+          ['terms-evaluate-2', 'Wert eines Terms · Stufe 2'],
+          ['terms-evaluate-3', 'Wert eines Terms · Stufe 3']
         ],
-        'linear-functions': [
-          ['linear-read', 'Funktionsgleichung bestimmen'],
-          ['linear-draw', 'Graph zeichnen']
+        'functions-coordinates': [
+          ['coordinates-read', 'Koordinatensystem: Punkt ablesen'],
+          ['coordinates-place', 'Koordinatensystem: Punkt eintragen'],
+          ['linear-read', 'Lineare Funktionen: Funktionsgleichung bestimmen'],
+          ['linear-draw', 'Lineare Funktionen: Graph zeichnen'],
+          ['quadratic-vertex', 'Quadratische Funktionen: Scheitelpunkt ablesen'],
+          ['quadratic-equation', 'Quadratische Funktionen: Scheitelpunktform bestimmen'],
+          ['quadratic-place', 'Quadratische Funktionen: Scheitelpunkt eintragen']
         ],
         powers: [
           ['powers-product-to-power', 'Produkt als Potenz schreiben'],
           ['powers-power-to-product', 'Potenz als Produkt schreiben'],
-          ['powers-laws', 'Mit Potenzgesetzen vereinfachen']
+          ['powers-laws', 'Mit Potenzgesetzen vereinfachen · gleicher Exponent']
         ],
-        'quadratic-functions': [
-          ['quadratic-vertex', 'Scheitelpunkt ablesen'],
-          ['quadratic-equation', 'Scheitelpunktform bestimmen'],
-          ['quadratic-place', 'Scheitelpunkt eintragen']
+        percentages: [
+          ['percentages-percent-of-1', 'Prozentwert · Stufe 1'],
+          ['percentages-percent-of-2', 'Prozentwert · Stufe 2'],
+          ['percentages-percent-of-3', 'Prozentwert · Stufe 3'],
+          ['percentages-base-1', 'Grundwert · Stufe 1'],
+          ['percentages-base-2', 'Grundwert · Stufe 2'],
+          ['percentages-base-3', 'Grundwert · Stufe 3'],
+          ['percentages-rate-1', 'Prozentsatz · Stufe 1'],
+          ['percentages-rate-2', 'Prozentsatz · Stufe 2'],
+          ['percentages-rate-3', 'Prozentsatz · Stufe 3'],
+          ['percentages-discount-1', 'Rabatte · Stufe 1'],
+          ['percentages-discount-2', 'Rabatte · Stufe 2'],
+          ['percentages-discount-3', 'Rabatte · Stufe 3'],
+          ['percentages-increase-1', 'Preiserhöhungen · Stufe 1'],
+          ['percentages-increase-2', 'Preiserhöhungen · Stufe 2'],
+          ['percentages-increase-3', 'Preiserhöhungen · Stufe 3']
         ],
-        'numberline-calc': [
-          ['numberline-calc-add', 'Addition am Zahlenstrahl'],
-          ['numberline-calc-subtract', 'Subtraktion am Zahlenstrahl'],
-          ['numberline-calc-multiply', 'Multiplikation am Zahlenstrahl']
+        divisibility: [
+          ['divisibility-divisible-1', 'Teilbarkeit prüfen · Stufe 1'],
+          ['divisibility-divisible-2', 'Teilbarkeit prüfen · Stufe 2'],
+          ['divisibility-divisible-3', 'Teilbarkeit prüfen · Stufe 3'],
+          ['divisibility-prime-1', 'Primzahl prüfen · Stufe 1'],
+          ['divisibility-prime-2', 'Primzahl prüfen · Stufe 2'],
+          ['divisibility-prime-3', 'Primzahl prüfen · Stufe 3'],
+          ['divisibility-divisors-1', 'Teiler bestimmen · Stufe 1'],
+          ['divisibility-divisors-2', 'Teiler bestimmen · Stufe 2'],
+          ['divisibility-divisors-3', 'Teiler bestimmen · Stufe 3'],
+          ['divisibility-factorization-1', 'Primfaktorzerlegung · Stufe 1'],
+          ['divisibility-factorization-2', 'Primfaktorzerlegung · Stufe 2'],
+          ['divisibility-factorization-3', 'Primfaktorzerlegung · Stufe 3'],
+          ['divisibility-gcd-1', 'ggT bestimmen · Stufe 1'],
+          ['divisibility-gcd-2', 'ggT bestimmen · Stufe 2'],
+          ['divisibility-gcd-3', 'ggT bestimmen · Stufe 3'],
+          ['divisibility-lcm-1', 'kgV bestimmen · Stufe 1'],
+          ['divisibility-lcm-2', 'kgV bestimmen · Stufe 2'],
+          ['divisibility-lcm-3', 'kgV bestimmen · Stufe 3']
         ],
         rounding: [
           ['rounding-0', 'Auf ganze Zahlen runden'],
           ['rounding-1', 'Auf 1 Nachkommastelle runden'],
           ['rounding-2', 'Auf 2 Nachkommastellen runden'],
           ['rounding-3', 'Auf 3 Nachkommastellen runden'],
-          ['rounding-4', 'Auf 4 Nachkommastellen runden'],
-          ['rounding-random', 'Zufällige Nachkommastellen']
+          ['rounding-4', 'Auf 4 Nachkommastellen runden']
+        ],
+        statistics: [
+          ['statistics-range-1', 'Maximum, Minimum und Spannweite · Stufe 1'],
+          ['statistics-range-2', 'Maximum, Minimum und Spannweite · Stufe 2'],
+          ['statistics-range-3', 'Maximum, Minimum und Spannweite · Stufe 3'],
+          ['statistics-average-1', 'Durchschnitt und Median · Stufe 1'],
+          ['statistics-average-2', 'Durchschnitt und Median · Stufe 2'],
+          ['statistics-average-3', 'Durchschnitt und Median · Stufe 3'],
+          ['statistics-sort-1', 'Rangliste erstellen · Stufe 1'],
+          ['statistics-sort-2', 'Rangliste erstellen · Stufe 2'],
+          ['statistics-sort-3', 'Rangliste erstellen · Stufe 3']
+        ],
+        diagrams: [
+          ['diagrams-read', 'Werte aus Säulendiagrammen ablesen'],
+          ['diagrams-create', 'Säulendiagramme aus Tabellen erstellen']
         ],
         conversion: [
           ['conversion-bundle', 'Zeit, Geld und Länge'],
-          ['conversion-mixed', 'Gemischte Größen'],
           ['conversion-length', 'Länge'],
           ['conversion-time', 'Zeit'],
           ['conversion-money', 'Geld (Euro)'],
@@ -4521,9 +5549,10 @@
         ],
         numberline: [
           ['numberline-read', 'Zahl ablesen'],
-          ['numberline-place', 'Zahl eintragen']
-        ],
-        'number-order': [
+          ['numberline-place', 'Zahl eintragen'],
+          ['numberline-calc-add', 'Addition am Zahlenstrahl'],
+          ['numberline-calc-subtract', 'Subtraktion am Zahlenstrahl'],
+          ['numberline-calc-multiply', 'Multiplikation am Zahlenstrahl'],
           ['number-order-compare-1', 'Zahlen vergleichen · natürliche Zahlen'],
           ['number-order-compare-2', 'Zahlen vergleichen · ganze Zahlen'],
           ['number-order-compare-3', 'Zahlen vergleichen · mit Brüchen'],
@@ -4531,23 +5560,44 @@
           ['number-order-sort-2', 'Zahlen ordnen · ganze Zahlen'],
           ['number-order-sort-3', 'Zahlen ordnen · mit Brüchen']
         ],
-        terms: [
-          ['terms-set-up-1', 'Terme aufstellen · Stufe 1'],
-          ['terms-set-up-2', 'Terme aufstellen · Stufe 2'],
-          ['terms-set-up-3', 'Terme aufstellen · Stufe 3'],
-          ['terms-simplify-1', 'Terme vereinfachen · Stufe 1'],
-          ['terms-simplify-2', 'Terme vereinfachen · Stufe 2'],
-          ['terms-simplify-3', 'Terme vereinfachen · Stufe 3'],
-          ['terms-evaluate-1', 'Wert eines Terms · Stufe 1'],
-          ['terms-evaluate-2', 'Wert eines Terms · Stufe 2'],
-          ['terms-evaluate-3', 'Wert eines Terms · Stufe 3']
-        ]
       };
       const selectedSubtopicsByTopic = Object.fromEntries(
         Object.entries(subtopics).map(([topicId, options]) => [topicId, options.map(([id]) => id)])
       );
       const subtopicsEl = document.getElementById('matheband-subtopics');
       const topicInputs = document.querySelectorAll('input[name="matheband-topic"]');
+      function getTopicSubtopicInputs(topicId) {
+        return Array.from(subtopicsEl.querySelectorAll(
+          `input[name="matheband-subtopic"][data-topic="${topicId}"][value]`
+        ));
+      }
+      function syncSubtopicGroups(topicId) {
+        const checkboxes = getTopicSubtopicInputs(topicId);
+        selectedSubtopicsByTopic[topicId] = checkboxes
+          .filter(checkbox => checkbox.checked)
+          .map(checkbox => checkbox.value);
+        subtopicsEl.querySelectorAll(
+          `input[name="matheband-subtopic"][data-topic="${topicId}"][data-stage-parent]`
+        ).forEach(parent => {
+          const group = parent.dataset.stageParent;
+          const children = Array.from(subtopicsEl.querySelectorAll(
+            `input[name="matheband-subtopic"][data-topic="${topicId}"][data-stage-child="${group}"]`
+          ));
+          const selectedCount = children.filter(child => child.checked).length;
+          const disabled = selectedCount === 0;
+          parent.checked = selectedCount === children.length && selectedCount > 0;
+          parent.indeterminate = selectedCount > 0 && selectedCount < children.length;
+          children.forEach(child => {
+            child.disabled = disabled;
+          });
+          parent.closest('.matheband-subtopic-stage-group').classList.toggle('is-disabled', disabled);
+        });
+        const options = subtopics[topicId];
+        const checkedCount = selectedSubtopicsByTopic[topicId].length;
+        const topicName = topics.find(([id]) => id === topicId)[1];
+        const summary = subtopicsEl.querySelector(`details[data-topic="${topicId}"] summary`);
+        if (summary) summary.textContent = `${topicName} – Aufgabenarten (${checkedCount}/${options.length})`;
+      }
       function renderSubtopics() {
         subtopicsEl.innerHTML = Array.from(topicInputs)
           .filter(input => input.checked)
@@ -4557,7 +5607,37 @@
             const options = subtopics[topicId];
             const selected = selectedSubtopicsByTopic[topicId];
             const checkedCount = options.filter(([id]) => selected.includes(id)).length;
-            return `<details class="matheband-subtopic-group" data-topic="${topicId}"><summary>${topicName} – Unterthemen (${checkedCount}/${options.length})</summary><div class="matheband-subtopic-options">${options.map(([id, label]) => `<label class="matheband-subtopic"><input type="checkbox" name="matheband-subtopic" data-topic="${topicId}" value="${id}"${selected.includes(id) ? ' checked' : ''}><span>${label}</span></label>`).join('')}</div></details>`;
+            const stagedGroups = new Map();
+            options.forEach(([id, label]) => {
+              const match = label.match(/^(.*?) · Stufe (\d+)$/);
+              if (!match) return;
+              if (!stagedGroups.has(match[1])) stagedGroups.set(match[1], []);
+              stagedGroups.get(match[1]).push({ id, level: match[2], label });
+            });
+            const groupedByFirstId = new Map();
+            const groupedIds = new Set();
+            let groupIndex = 0;
+            stagedGroups.forEach((levels, name) => {
+              if (levels.length < 2) return;
+              const groupId = `${topicId}-stages-${groupIndex++}`;
+              groupedByFirstId.set(levels[0].id, { groupId, name, levels });
+              levels.forEach(level => groupedIds.add(level.id));
+            });
+            const renderedOptions = [];
+            options.forEach(([id, label]) => {
+              const group = groupedByFirstId.get(id);
+              if (group) {
+                const hasSelectedLevel = group.levels.some(level => selected.includes(level.id));
+                renderedOptions.push(
+                  `<div class="matheband-subtopic-stage-group${hasSelectedLevel ? '' : ' is-disabled'}"><label class="matheband-subtopic-stage-parent"><input type="checkbox" name="matheband-subtopic" data-topic="${topicId}" data-stage-parent="${group.groupId}"${hasSelectedLevel ? ' checked' : ''}><span>${group.name}</span></label><div class="matheband-subtopic-stage-options">${group.levels.map(level => `<label class="matheband-subtopic-stage-option"><input type="checkbox" name="matheband-subtopic" data-topic="${topicId}" data-stage-child="${group.groupId}" value="${level.id}"${selected.includes(level.id) ? ' checked' : ''}${hasSelectedLevel ? '' : ' disabled'}><span>Stufe ${level.level}</span></label>`).join('')}</div></div>`
+                );
+              } else if (!groupedIds.has(id)) {
+                renderedOptions.push(
+                  `<label class="matheband-subtopic"><input type="checkbox" name="matheband-subtopic" data-topic="${topicId}" value="${id}"${selected.includes(id) ? ' checked' : ''}><span>${label}</span></label>`
+                );
+              }
+            });
+            return `<details class="matheband-subtopic-group" data-topic="${topicId}"><summary>${topicName} – Aufgabenarten (${checkedCount}/${options.length})</summary><div class="matheband-subtopic-options">${renderedOptions.join('')}</div></details>`;
           })
           .join('');
       }
@@ -4566,14 +5646,15 @@
         const input = event.target.closest('input[name="matheband-subtopic"]');
         if (!input) return;
         const topicId = input.dataset.topic;
-        selectedSubtopicsByTopic[topicId] = Array.from(
-          subtopicsEl.querySelectorAll(`input[name="matheband-subtopic"][data-topic="${topicId}"]:checked`)
-        ).map(checkbox => checkbox.value);
-        const topicName = topics.find(([id]) => id === topicId)[1];
-        const options = subtopics[topicId];
-        const checkedCount = selectedSubtopicsByTopic[topicId].length;
-        subtopicsEl.querySelector(`details[data-topic="${topicId}"] summary`).textContent =
-          `${topicName} – Unterthemen (${checkedCount}/${options.length})`;
+        if (input.dataset.stageParent) {
+          const group = input.dataset.stageParent;
+          subtopicsEl.querySelectorAll(
+            `input[name="matheband-subtopic"][data-topic="${topicId}"][data-stage-child="${group}"]`
+          ).forEach(child => {
+            child.checked = input.checked;
+          });
+        }
+        syncSubtopicGroups(topicId);
       });
       renderSubtopics();
       const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -4624,7 +5705,7 @@
           };
         }
 
-        const law = pick(['product', 'power', 'quotient']);
+        const law = pick(['product', 'power', 'quotient', 'same-exponent']);
         let expression;
         let resultExponent;
         if (law === 'product') {
@@ -4637,11 +5718,30 @@
           const secondExponent = randomInt(2, 5);
           expression = `(${power(firstExponent)})${exponentText(secondExponent)}`;
           resultExponent = firstExponent * secondExponent;
-        } else {
+        } else if (law === 'quotient') {
           const largerExponent = randomInt(4, 6);
           const smallerExponent = randomInt(2, largerExponent - 2);
           expression = `${power(largerExponent)} : ${power(smallerExponent)}`;
           resultExponent = largerExponent - smallerExponent;
+        } else {
+          const exponent = randomInt(2, 5);
+          if (randomInt(0, 1) === 1) {
+            const firstBase = randomInt(2, 9);
+            const secondBase = randomInt(2, 9);
+            const resultBase = firstBase * secondBase;
+            expression = `${firstBase}${exponentText(exponent)} · ${secondBase}${exponentText(exponent)}`;
+            return {
+              question: `Vereinfache mit Potenzgesetzen (gleicher Exponent): ${expression}`,
+              answer: `${resultBase}${exponentText(exponent)}`
+            };
+          }
+          const secondBase = randomInt(2, 6);
+          const quotient = randomInt(2, 5);
+          const firstBase = secondBase * quotient;
+          return {
+            question: `Vereinfache mit Potenzgesetzen (gleicher Exponent): ${firstBase}${exponentText(exponent)} : ${secondBase}${exponentText(exponent)}`,
+            answer: `${quotient}${exponentText(exponent)}`
+          };
         }
         return {
           question: `Vereinfache mit Potenzgesetzen: ${expression}`,
@@ -4650,7 +5750,231 @@
       }
 
       function createExercise(topic, subtopicId) {
+        if (topic === 'divisibility') {
+          const match = subtopicId.match(/^divisibility-(divisible|prime|divisors|factorization|gcd|lcm|mixed)-([123])$/);
+          if (match) {
+            const [, kind, levelText] = match;
+            const level = Number(levelText);
+            const effectiveKind = kind === 'mixed'
+              ? pick(['divisible', 'prime', 'divisors', 'factorization', 'gcd', 'lcm'])
+              : kind;
+            const isPrimeNumber = value => {
+              if (value < 2) return false;
+              for (let divisor = 2; divisor * divisor <= value; divisor++) {
+                if (value % divisor === 0) return false;
+              }
+              return true;
+            };
+            const gcdValues = (a, b) => b === 0 ? a : gcdValues(b, a % b);
+            const lcmValues = (a, b) => (a * b) / gcdValues(a, b);
+            const factorize = value => {
+              const factors = [];
+              let rest = value;
+              for (let divisor = 2; divisor * divisor <= rest;) {
+                if (rest % divisor === 0) {
+                  factors.push(divisor);
+                  rest /= divisor;
+                } else {
+                  divisor++;
+                }
+              }
+              if (rest > 1) factors.push(rest);
+              return factors;
+            };
+
+            if (effectiveKind === 'divisible') {
+              const divisor = level === 1 ? pick([2, 5, 10]) : level === 2 ? pick([3, 4, 6, 9]) : pick([6, 7, 8, 9, 11, 12]);
+              const max = level === 1 ? 100 : level === 2 ? 300 : 1000;
+              const number = randomInt(20, max);
+              const divisible = number % divisor === 0;
+              return {
+                question: `Ist ${number} durch ${divisor} teilbar?`,
+                answer: divisible ? 'Ja' : 'Nein'
+              };
+            }
+            if (effectiveKind === 'prime') {
+              const max = level === 1 ? 50 : level === 2 ? 150 : 500;
+              const number = randomInt(level === 1 ? 10 : 20, max);
+              return {
+                question: `Ist ${number} eine Primzahl?`,
+                answer: isPrimeNumber(number) ? 'Ja' : 'Nein'
+              };
+            }
+            if (effectiveKind === 'divisors') {
+              const max = level === 1 ? 60 : level === 2 ? 120 : 300;
+              const number = randomInt(level === 1 ? 12 : 20, max);
+              const divisors = [];
+              for (let divisor = 1; divisor <= number; divisor++) {
+                if (number % divisor === 0) divisors.push(divisor);
+              }
+              return {
+                question: `Nenne alle Teiler von ${number}.`,
+                answer: divisors.join(', ')
+              };
+            }
+            if (effectiveKind === 'factorization') {
+              const max = level === 1 ? 100 : level === 2 ? 300 : 1000;
+              const number = randomInt(level === 1 ? 12 : 20, max);
+              const factors = factorize(number);
+              return {
+                question: `Zerlege ${number} in Primfaktoren.`,
+                answer: factors.join(' · ')
+              };
+            }
+            if (effectiveKind === 'gcd') {
+              const max = level === 1 ? 50 : level === 2 ? 100 : 300;
+              const a = randomInt(12, max);
+              const b = randomInt(12, max);
+              return {
+                question: `Bestimme den größten gemeinsamen Teiler von ${a} und ${b}.`,
+                answer: String(gcdValues(a, b))
+              };
+            }
+            const max = level === 1 ? 30 : level === 2 ? 60 : 150;
+            const a = randomInt(4, max);
+            const b = randomInt(4, max);
+            return {
+              question: `Bestimme das kleinste gemeinsame Vielfache von ${a} und ${b}.`,
+              answer: String(lcmValues(a, b))
+            };
+          }
+        }
+        if (topic === 'fractions') {
+          if (['same-add', 'same-sub', 'unlike-add', 'unlike-sub', 'multiply', 'divide', 'mixed'].includes(subtopicId)) {
+            return createExercise('fraction-arithmetic', subtopicId);
+          }
+          return createExercise('fraction', subtopicId);
+        }
+        if (topic === 'functions-coordinates') {
+          if (subtopicId.startsWith('coordinates')) return createExercise('coordinates', subtopicId);
+          if (subtopicId.startsWith('linear')) return createExercise('linear-functions', subtopicId);
+          if (subtopicId.startsWith('quadratic')) return createExercise('quadratic-functions', subtopicId);
+        }
+        if (topic === 'numberline') {
+          if (subtopicId.startsWith('numberline-calc')) return createExercise('numberline-calc', subtopicId);
+          if (subtopicId.startsWith('number-order')) return createExercise('number-order', subtopicId);
+          return createExercise('numberline', subtopicId);
+        }
+        if (topic === 'statistics') {
+          const [, kind, levelText] = subtopicId.match(/^statistics-(range|average|sort)-([123])$/);
+          const level = Number(levelText);
+          const count = randomInt(5, 10);
+          const values = Array.from({ length: count }, () => {
+            if (level === 1) return randomInt(0, 100);
+            if (level === 2) return randomInt(1, 100) / 10;
+            return randomInt(-100, 100) / 10;
+          });
+          const sorted = [...values].sort((a, b) => a - b);
+          const format = value => Number.isInteger(value)
+            ? String(value)
+            : new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2, useGrouping: false }).format(value);
+          if (kind === 'range') {
+            const range = sorted.at(-1) - sorted[0];
+            return { question: `Gegeben: ${values.map(format).join(', ')}. Bestimme Maximum, Minimum und Spannweite.`, answer: `Maximum: ${format(sorted.at(-1))}; Minimum: ${format(sorted[0])}; Spannweite: ${format(range)}` };
+          }
+          if (kind === 'average') {
+            const middle = Math.floor(sorted.length / 2);
+            const median = sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+            const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+            return { question: `Gegeben: ${values.map(format).join(', ')}. Bestimme Durchschnitt und Median.`, answer: `Durchschnitt: ${format(average)}; Median: ${format(median)}` };
+          }
+          const ascending = randomInt(0, 1) === 1;
+          const expected = [...values].sort((a, b) => ascending ? a - b : b - a).map(format).join(', ');
+          return { question: `Erstelle eine Rangliste ${ascending ? 'aufsteigend' : 'absteigend'}: ${values.map(format).join(', ')}`, answer: expected };
+        }
+        if (topic === 'diagrams' && ['diagrams-read', 'diagrams-create'].includes(subtopicId)) {
+          const categories = ['A', 'B', 'C', 'D', 'E'];
+          const maxValue = 20;
+          const values = categories.map(() => randomInt(1, maxValue));
+          const visual = { type: 'column-chart', categories, values, maxValue };
+          if (subtopicId === 'diagrams-read') {
+            const index = randomInt(0, categories.length - 1);
+            return {
+              question: `Lies den Wert für Kategorie ${categories[index]} ab.`,
+              answer: String(values[index]),
+              visual
+            };
+          }
+          return {
+            question: 'Ergänze das Säulendiagramm.',
+            answer: categories.map((category, index) => `${category}: ${values[index]}`).join(', '),
+            visual: { ...visual, values: categories.map(() => null), tableValues: values }
+          };
+        }
+        if (topic === 'algebra') {
+          return subtopicId.startsWith('equations')
+            ? createExercise('equations', subtopicId)
+            : createExercise('terms', subtopicId);
+        }
         if (topic === 'powers') return createPowersExercise(subtopicId);
+        if (topic === 'percentages') {
+          const match = subtopicId.match(/^percentages-(percent-of|base|rate|discount|increase|mixed)-([123])$/);
+          if (match) {
+            const [, kind, levelText] = match;
+            const level = Number(levelText);
+            const effectiveKind = kind === 'mixed'
+              ? pick(['percent-of', 'base', 'rate', 'discount', 'increase'])
+              : kind;
+            let percent;
+            let base;
+            if (level === 1) {
+              percent = pick([10, 20, 25, 50, 75]);
+              base = randomInt(1, 10) * 100;
+            } else if (level === 2) {
+              percent = randomInt(1, 8) * 5;
+              base = randomInt(8, 50) * 10;
+            } else {
+              percent = pick([12, 12.5, 15, 17.5, 22.5, 32, 37.5, 45]);
+              base = randomInt(12, 96) * 10;
+            }
+            const percentValue = base * percent / 100;
+            const formatPercentValue = value =>
+              new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2, useGrouping: false }).format(value);
+            if (effectiveKind === 'percent-of') {
+              return {
+                question: `${formatPercentValue(percent)} % von ${formatPercentValue(base)} € sind … €`,
+                answer: `${formatPercentValue(percentValue)} €`
+              };
+            }
+            if (effectiveKind === 'base') {
+              return {
+                question: `${formatPercentValue(percent)} % sind ${formatPercentValue(percentValue)} €. Wie viel ist das Ganze?`,
+                answer: `${formatPercentValue(base)} €`
+              };
+            }
+            if (effectiveKind === 'rate') {
+              return {
+                question: `${formatPercentValue(percentValue)} € von ${formatPercentValue(base)} € sind … %`,
+                answer: `${formatPercentValue(percent)} %`
+              };
+            }
+            const targetOld = randomInt(0, 1) === 0;
+            if (effectiveKind === 'discount') {
+              const newPrice = base * (1 - percent / 100);
+              if (targetOld) {
+                return {
+                  question: `Nach einem Rabatt von ${formatPercentValue(percent)} % kostet ein Artikel ${formatPercentValue(newPrice)} €. Wie viel kostete der Artikel vorher?`,
+                  answer: `${formatPercentValue(base)} €`
+                };
+              }
+              return {
+                question: `Ein Artikel kostet ${formatPercentValue(base)} €. Auf den Artikel gibt es ${formatPercentValue(percent)} % Rabatt. Wie viel kostet der Artikel mit Rabatt?`,
+                answer: `${formatPercentValue(newPrice)} €`
+              };
+            }
+            const newPrice = base * (1 + percent / 100);
+            if (targetOld) {
+              return {
+                question: `Nach einer Preiserhöhung von ${formatPercentValue(percent)} % kostet ein Artikel ${formatPercentValue(newPrice)} €. Wie viel kostete der Artikel vorher?`,
+                answer: `${formatPercentValue(base)} €`
+              };
+            }
+            return {
+              question: `Ein Artikel kostet ${formatPercentValue(base)} €. Der Artikel wird um ${formatPercentValue(percent)} % teurer. Wie viel kostet der Artikel mit Preiserhöhung?`,
+              answer: `${formatPercentValue(newPrice)} €`
+            };
+          }
+        }
 
         if (topic === 'equations') {
           const difficulty = Number(subtopicId.match(/^equations-([123])$/)?.[1] || 1);
@@ -5417,8 +6741,39 @@
         drawXMarker(commands, grid.xAt(visual.d), grid.yAt(visual.e), 3.5, 2, '0.82 0.12 0.12 RG');
       }
 
+      function drawColumnChart(commands, visual, x, top, width, height, showSolution = false) {
+        const tableWidth = visual.tableValues ? Math.min(64, width * 0.32) : 0;
+        if (visual.tableValues) {
+          visual.categories.forEach((category, index) => {
+            drawText(commands, `${category}: ${visual.tableValues[index]}`, x + 2, top + 14 + index * 14, 8);
+          });
+        }
+        const left = x + tableWidth + 24;
+        const right = x + width - 3;
+        const plotTop = top + 5;
+        const bottom = top + height - 19;
+        for (let value = 0; value <= visual.maxValue; value += 2) {
+          const y = bottom - (value / visual.maxValue) * (bottom - plotTop);
+          const major = value === 0 || value % 10 === 0;
+          drawRule(commands, left, y, right, y, value === 0 ? 0.7 : major ? 0.45 : 0.25, value === 0 ? '0.16 0.25 0.42 RG' : '0.78 G');
+          if (visual.maxValue <= 20 || major) drawText(commands, String(value), x + 1, y + 3, 7);
+        }
+        drawRule(commands, left, plotTop, left, bottom, 0.7, '0.16 0.25 0.42 RG');
+        const cellWidth = (right - left) / visual.categories.length;
+        visual.categories.forEach((category, index) => {
+          const value = showSolution && visual.tableValues ? visual.tableValues[index] : visual.values[index];
+          const barWidth = cellWidth * 0.56;
+          const barHeight = Number.isFinite(value) ? (value / visual.maxValue) * (bottom - plotTop) : 0;
+          if (barHeight > 0) drawFilledRect(commands, left + cellWidth * index + (cellWidth - barWidth) / 2, bottom - barHeight, barWidth, barHeight, '0.29 0.54 0.95');
+          drawText(commands, category, left + cellWidth * index + cellWidth / 2 - 3, bottom + 12, 8, true);
+        });
+      }
+
       function getExerciseVisualDimensions(exercise, width, height) {
         if (!exercise.visual) return null;
+        if (exercise.visual.type === 'column-chart') {
+          return { width: Math.min(220, width * 0.7), height: Math.min(120, height - 12) };
+        }
         if (exercise.visual.type === 'fraction-bar') {
           return { width: Math.min(150, width * 0.55), height: Math.min(32, height - 12) };
         }
@@ -5521,6 +6876,9 @@
         if (exercise.visual && exercise.visual.type === 'numberline-blank') {
           drawNumberLine(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight);
         }
+        if (exercise.visual && exercise.visual.type === 'column-chart') {
+          drawColumnChart(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth, visualHeight, showSolution);
+        }
         if (exercise.visual && (exercise.visual.type === 'coordinate-grid' || exercise.visual.type === 'blank-grid')) {
           drawCoordinateGrid(commands, exercise.visual, visualX, top + (height - visualHeight) / 2, visualWidth);
         }
@@ -5536,7 +6894,9 @@
           ? top + height - 11
           : Math.min(top + height - 11, top + 13 + visibleLines.length * 13.5);
         if (showSolution) {
-          drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, solutionBaseline, 12, true);
+          if (!(exercise.visual && exercise.visual.type === 'column-chart' && exercise.visual.tableValues)) {
+            drawRichText(commands, `Lösung: ${exercise.answer}`, questionX, solutionBaseline, 12, true);
+          }
         } else if (!compact) {
           drawRule(commands, questionX, solutionBaseline + 6, questionX + Math.min(120, width - 30), solutionBaseline + 6);
         }
@@ -5779,9 +7139,10 @@
       function createWordDiagram(visual) {
         const isFraction = visual.type === 'fraction-bar';
         const isNumberLine = ['numberline-point', 'numberline-blank', 'numberline-group'].includes(visual.type);
+        const isColumnChart = visual.type === 'column-chart';
         const canvas = document.createElement('canvas');
-        canvas.width = isFraction || isNumberLine ? 900 : 620;
-        canvas.height = isFraction ? 150 : visual.type === 'numberline-group' ? 280 : isNumberLine ? 180 : 620;
+        canvas.width = isFraction || isNumberLine || isColumnChart ? 900 : 620;
+        canvas.height = isFraction ? 150 : isColumnChart ? 430 : visual.type === 'numberline-group' ? 280 : isNumberLine ? 180 : 620;
         const context = canvas.getContext('2d');
         if (!context) throw new Error('Das Diagramm konnte nicht gezeichnet werden.');
         context.fillStyle = '#ffffff';
@@ -5793,7 +7154,60 @@
         context.textAlign = 'center';
         context.textBaseline = 'middle';
 
-        if (isFraction) {
+        if (isColumnChart) {
+          const tableWidth = visual.tableValues ? 220 : 0;
+          const left = 78 + tableWidth;
+          const right = canvas.width - 30;
+          const top = 32;
+          const bottom = canvas.height - 70;
+          const plotHeight = bottom - top;
+          if (visual.tableValues) {
+            context.textAlign = 'left';
+            context.fillStyle = '#17233a';
+            context.font = 'bold 18px Arial, sans-serif';
+            context.fillText('Tabelle', 20, 42);
+            context.font = '18px Arial, sans-serif';
+            visual.categories.forEach((category, index) => {
+              context.fillText(`${category}: ${visual.tableValues[index]}`, 24, 86 + index * 36);
+            });
+          }
+          context.textAlign = 'right';
+          for (let value = 0; value <= visual.maxValue; value += 2) {
+            const y = bottom - plotHeight * value / visual.maxValue;
+            const major = value === 0 || value % 10 === 0;
+            context.strokeStyle = value === 0 ? '#334155' : major ? '#94a3b8' : '#dbe2ea';
+            context.lineWidth = value === 0 ? 2 : major ? 1.4 : 0.7;
+            context.beginPath();
+            context.moveTo(left, y);
+            context.lineTo(right, y);
+            context.stroke();
+            if (visual.maxValue <= 20 || major) {
+              context.fillStyle = '#334155';
+              context.font = '16px Arial, sans-serif';
+              context.fillText(String(value), left - 12, y);
+            }
+          }
+          context.textAlign = 'center';
+          const cellWidth = (right - left) / visual.categories.length;
+          visual.categories.forEach((category, index) => {
+            const value = visual.values[index];
+            if (Number.isFinite(value)) {
+              const barHeight = (value / visual.maxValue) * plotHeight;
+              context.fillStyle = '#4b89f4';
+              context.fillRect(left + cellWidth * index + cellWidth * 0.22, bottom - barHeight, cellWidth * 0.56, barHeight);
+            }
+            context.fillStyle = '#17233a';
+            context.font = 'bold 17px Arial, sans-serif';
+            context.fillText(category, left + cellWidth * (index + 0.5), bottom + 32);
+          });
+          context.strokeStyle = '#213c75';
+          context.lineWidth = 2;
+          context.beginPath();
+          context.moveTo(left, top);
+          context.lineTo(left, bottom);
+          context.lineTo(right, bottom);
+          context.stroke();
+        } else if (isFraction) {
           const left = 24;
           const top = 36;
           const width = canvas.width - left * 2;
@@ -5953,7 +7367,7 @@
         const data = atob(canvas.toDataURL('image/png').split(',')[1]);
         const bytes = new Uint8Array(data.length);
         for (let index = 0; index < data.length; index++) bytes[index] = data.charCodeAt(index);
-        const widthInches = isFraction || isNumberLine ? 5.3 : 3.65;
+        const widthInches = isFraction || isNumberLine || isColumnChart ? 5.3 : 3.65;
         return {
           bytes,
           width: Math.round(widthInches * 914400),
@@ -6228,7 +7642,7 @@
             .filter(value => subtopics[topicId].some(([id]) => id === value))
         ]));
         if (selectedTopics.some(topicId => !selectedSubtopics[topicId].length)) {
-          window.alert('Bitte wähle für jedes ausgewählte Thema mindestens ein Unterthema aus.');
+          window.alert('Bitte wähle für jedes ausgewählte Thema mindestens eine Aufgabenart aus.');
           return null;
         }
         const parsedDate = parseGermanDate(dateInput.value);
@@ -6520,6 +7934,1042 @@
     })();
 
     (() => {
+      const state = {
+        level: 1,
+        mode: 'range',
+        values: [],
+        maximum: 0,
+        minimum: 0,
+        range: 0,
+        average: 0,
+        median: 0,
+        sortDirection: 'ascending',
+        sortItems: [],
+        correct: 0,
+        attempts: 0,
+        streak: 0,
+        locked: false
+      };
+
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+      const formatNumber = value => {
+        if (Math.abs(value - Math.round(value)) < 0.000001) return String(Math.round(value));
+        return new Intl.NumberFormat('de-DE', {
+          maximumFractionDigits: 2,
+          useGrouping: false
+        }).format(value);
+      };
+
+      const parseNumber = text => {
+        const normalized = String(text).trim().replace(/\s/g, '').replace(',', '.');
+        if (!normalized) return null;
+        const value = Number(normalized);
+        return Number.isFinite(value) ? value : null;
+      };
+
+      function updateStats() {
+        document.getElementById('statistics-correct').textContent = state.correct;
+        document.getElementById('statistics-attempts').textContent = state.attempts;
+        document.getElementById('statistics-streak').textContent = state.streak;
+        document.getElementById('statistics-rate').textContent =
+          `${state.attempts ? Math.round(state.correct / state.attempts * 100) : 0} %`;
+      }
+
+      function createTask() {
+        state.locked = false;
+        state.draggingIndex = null;
+        const count = randomInt(5, 10);
+        state.values = [];
+
+        for (let i = 0; i < count; i++) {
+          let value;
+          if (state.level === 1) {
+            value = randomInt(0, 100);
+          } else if (state.level === 2) {
+            value = randomInt(1, 100) / 10;
+          } else {
+            value = randomInt(-100, 100) / 10;
+          }
+          state.values.push(value);
+        }
+
+        const sorted = [...state.values].sort((a, b) => a - b);
+        state.minimum = sorted[0];
+        state.maximum = sorted[sorted.length - 1];
+        state.range = Math.round((state.maximum - state.minimum) * 100) / 100;
+        state.average = Math.round(state.values.reduce((sum, value) => sum + value, 0) / state.values.length * 100) / 100;
+        const middle = Math.floor(sorted.length / 2);
+        state.median = sorted.length % 2
+          ? sorted[middle]
+          : Math.round((sorted[middle - 1] + sorted[middle]) / 2 * 100) / 100;
+        state.sortDirection = Math.random() < 0.5 ? 'ascending' : 'descending';
+        state.sortItems = [...state.values];
+        for (let i = state.sortItems.length - 1; i > 0; i--) {
+          const j = randomInt(0, i);
+          [state.sortItems[i], state.sortItems[j]] = [state.sortItems[j], state.sortItems[i]];
+        }
+
+        renderStatisticsValues();
+
+        document.getElementById('statistics-feedback').textContent = '';
+        document.getElementById('statistics-feedback').className = 'statistics-feedback';
+        [...document.querySelectorAll('#statistics-answer-grid input')].forEach(input => {
+          input.value = '';
+        });
+
+        const levelInfo = document.getElementById('statistics-level-info');
+        levelInfo.textContent =
+          state.level === 1 ? 'Stufe 1: natürliche Zahlen' :
+          state.level === 2 ? 'Stufe 2: positive Dezimalzahlen' :
+          'Stufe 3: negative und positive Dezimalzahlen';
+
+        renderAnswerFields();
+      }
+
+      function renderStatisticsValues() {
+        const valuesEl = document.getElementById('statistics-values');
+        const directionText = state.mode === 'sort'
+          ? state.sortDirection === 'ascending'
+            ? '<div style="flex-basis:100%;font-weight:800;color:#334155;margin-bottom:4px;">Rangliste: Sortiere von klein nach groß.</div>'
+            : '<div style="flex-basis:100%;font-weight:800;color:#334155;margin-bottom:4px;">Rangliste: Sortiere von groß nach klein.</div>'
+          : '<div style="flex-basis:100%;font-weight:800;color:#334155;margin-bottom:4px;">Hilfsmittel: Die Kästchen können in eine gewünschte Reihenfolge gebracht werden.</div>';
+
+        valuesEl.innerHTML = directionText + state.sortItems.map((value, index) =>
+          `<div class="statistics-value-card" draggable="true" data-statistics-sort-index="${index}">
+            <span>${formatNumber(value)}</span>
+            <div class="statistics-sort-buttons">
+              <button class="statistics-sort-button" type="button" data-statistics-sort-move="-1" aria-label="Nach links verschieben" ${index === 0 ? 'disabled' : ''}>←</button>
+              <button class="statistics-sort-button" type="button" data-statistics-sort-move="1" aria-label="Nach rechts verschieben" ${index === state.sortItems.length - 1 ? 'disabled' : ''}>→</button>
+            </div>
+          </div>`
+        ).join('');
+      }
+
+      function renderAnswerFields() {
+        const grid = document.getElementById('statistics-answer-grid');
+        if (state.mode === 'sort') {
+          grid.className = 'statistics-answer-grid';
+          grid.innerHTML = '<div style="grid-column:1/-1;color:#334155;font-weight:800;">Ordne die Kästchen oben zur Rangliste an.</div>';
+          return;
+        }
+        grid.className = state.mode === 'average'
+          ? 'statistics-answer-grid two'
+          : 'statistics-answer-grid';
+
+        if (state.mode === 'range') {
+          grid.innerHTML = `<label class="statistics-answer-field">Maximum
+              <input id="statistics-maximum" type="text" inputmode="decimal" autocomplete="off" aria-label="Maximum">
+            </label>
+            <label class="statistics-answer-field">Minimum
+              <input id="statistics-minimum" type="text" inputmode="decimal" autocomplete="off" aria-label="Minimum">
+            </label>
+            <label class="statistics-answer-field">Spannweite
+              <input id="statistics-range" type="text" inputmode="decimal" autocomplete="off" aria-label="Spannweite">
+            </label>`;
+        } else {
+          grid.innerHTML = `<label class="statistics-answer-field">Durchschnitt
+              <input id="statistics-average" type="text" inputmode="decimal" autocomplete="off" aria-label="Durchschnitt">
+            </label>
+            <label class="statistics-answer-field">Median
+              <input id="statistics-median" type="text" inputmode="decimal" autocomplete="off" aria-label="Median">
+            </label>`;
+        }
+      }
+
+      function renderSortItems() {
+        const grid = document.getElementById('statistics-answer-grid');
+        const directionText = state.sortDirection === 'ascending'
+          ? 'Sortiere von klein nach groß.'
+          : 'Sortiere von groß nach klein.';
+        grid.innerHTML = `<div style="flex-basis:100%;font-weight:800;color:#334155;margin-bottom:4px;">${directionText}</div>` +
+          state.sortItems.map((value, index) =>
+            `<div class="statistics-sort-item" data-sort-index="${index}">
+              <span>${formatNumber(value)}</span>
+              <div class="statistics-sort-buttons">
+                <button class="statistics-sort-button" type="button" data-sort-move="-1" aria-label="Nach links verschieben" ${index === 0 ? 'disabled' : ''}>←</button>
+                <button class="statistics-sort-button" type="button" data-sort-move="1" aria-label="Nach rechts verschieben" ${index === state.sortItems.length - 1 ? 'disabled' : ''}>→</button>
+              </div>
+            </div>`
+          ).join('');
+      }
+
+      function checkAnswer() {
+        if (state.locked) return;
+        let supplied;
+        let expected;
+        let solution;
+        let correct;
+
+        if (state.mode === 'range') {
+          supplied = [
+            parseNumber(document.getElementById('statistics-maximum').value),
+            parseNumber(document.getElementById('statistics-minimum').value),
+            parseNumber(document.getElementById('statistics-range').value)
+          ];
+          if (supplied.some(value => value === null)) {
+            const feedback = document.getElementById('statistics-feedback');
+            feedback.textContent = 'Bitte gib Maximum, Minimum und Spannweite ein.';
+            feedback.className = 'statistics-feedback bad';
+            return;
+          }
+          expected = [state.maximum, state.minimum, state.range];
+          correct = supplied.every((value, index) =>
+            Math.abs(value - expected[index]) < 0.000001
+          );
+          solution = `Maximum: ${formatNumber(state.maximum)} · Minimum: ${formatNumber(state.minimum)} · Spannweite: ${formatNumber(state.range)}`;
+        } else if (state.mode === 'sort') {
+          const sorted = [...state.sortItems].sort((a, b) =>
+            state.sortDirection === 'ascending' ? a - b : b - a
+          );
+          correct = state.sortItems.every((value, index) => value === sorted[index]);
+          solution = `${state.sortDirection === 'ascending' ? 'Aufsteigend' : 'Absteigend'}: ${sorted.map(formatNumber).join(', ')}`;
+        } else {
+          const averageAnswer = parseNumber(document.getElementById('statistics-average').value);
+          const medianAnswer = parseNumber(document.getElementById('statistics-median').value);
+          if (averageAnswer === null || medianAnswer === null) {
+            const feedback = document.getElementById('statistics-feedback');
+            feedback.textContent = 'Bitte gib Durchschnitt und Median ein.';
+            feedback.className = 'statistics-feedback bad';
+            return;
+          }
+          correct =
+            Math.abs(averageAnswer - state.average) < 0.000001 &&
+            Math.abs(medianAnswer - state.median) < 0.000001;
+          solution = `Durchschnitt: ${formatNumber(state.average)} · Median: ${formatNumber(state.median)}`;
+        }
+
+        state.locked = true;
+        state.attempts++;
+        if (correct) state.correct++;
+        state.streak = correct ? state.streak + 1 : 0;
+        updateStats();
+
+        const feedback = document.getElementById('statistics-feedback');
+        feedback.className = `statistics-feedback ${correct ? 'good' : 'bad'}`;
+        feedback.textContent = correct
+          ? `Richtig! Lösung: ${solution}`
+          : `Nicht ganz richtig. Lösung: ${solution}`;
+
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('statistics', {
+            task: `Statistik: ${state.values.map(formatNumber).join(', ')}`,
+            answer: state.mode === 'range'
+              ? `Maximum ${document.getElementById('statistics-maximum').value}; Minimum ${document.getElementById('statistics-minimum').value}; Spannweite ${document.getElementById('statistics-range').value}`
+              : state.mode === 'sort'
+                ? `Reihenfolge ${state.sortItems.map(formatNumber).join(', ')}`
+                : `Durchschnitt ${document.getElementById('statistics-average').value}; Median ${document.getElementById('statistics-median').value}`,
+            solution,
+            correct
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-statistics-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.mode = button.dataset.statisticsMode;
+          document.querySelectorAll('[data-statistics-mode]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+
+      document.querySelectorAll('[data-statistics-level]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.level = Number(button.dataset.statisticsLevel);
+          document.querySelectorAll('[data-statistics-level]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+
+      document.getElementById('statistics-values').addEventListener('click', event => {
+        const moveButton = event.target.closest('[data-statistics-sort-move]');
+        if (!moveButton) return;
+        const item = moveButton.closest('[data-statistics-sort-index]');
+        if (!item) return;
+        const index = Number(item.dataset.statisticsSortIndex);
+        const offset = Number(moveButton.dataset.statisticsSortMove);
+        const target = index + offset;
+        if (target < 0 || target >= state.sortItems.length) return;
+        [state.sortItems[index], state.sortItems[target]] =
+          [state.sortItems[target], state.sortItems[index]];
+        renderStatisticsValues();
+      });
+
+      const statisticsValuesEl = document.getElementById('statistics-values');
+      statisticsValuesEl.addEventListener('dragstart', event => {
+        const card = event.target.closest('[data-statistics-sort-index]');
+        if (!card) return;
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', card.dataset.statisticsSortIndex);
+        card.classList.add('dragging');
+      });
+
+      statisticsValuesEl.addEventListener('dragover', event => {
+        const card = event.target.closest('[data-statistics-sort-index]');
+        if (!card) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        statisticsValuesEl.querySelectorAll('.drag-over').forEach(candidate =>
+          candidate.classList.remove('drag-over')
+        );
+        card.classList.add('drag-over');
+      });
+
+      statisticsValuesEl.addEventListener('dragleave', event => {
+        const card = event.target.closest('[data-statistics-sort-index]');
+        if (card) card.classList.remove('drag-over');
+      });
+
+      statisticsValuesEl.addEventListener('drop', event => {
+        event.preventDefault();
+        const targetCard = event.target.closest('[data-statistics-sort-index]');
+        if (!targetCard) return;
+        const from = Number(event.dataTransfer.getData('text/plain'));
+        const to = Number(targetCard.dataset.statisticsSortIndex);
+        if (!Number.isInteger(from) || from === to) return;
+        const [moved] = state.sortItems.splice(from, 1);
+        state.sortItems.splice(to, 0, moved);
+        renderStatisticsValues();
+      });
+
+      statisticsValuesEl.addEventListener('dragend', event => {
+        statisticsValuesEl.querySelectorAll('.dragging, .drag-over').forEach(candidate => {
+          candidate.classList.remove('dragging', 'drag-over');
+        });
+      });
+
+      document.getElementById('statistics-check').addEventListener('click', checkAnswer);
+      document.getElementById('statistics-next').addEventListener('click', createTask);
+      document.getElementById('statistics-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        updateStats();
+        document.getElementById('statistics-feedback').textContent = '';
+        document.getElementById('statistics-feedback').className = 'statistics-feedback';
+      });
+
+      document.getElementById('statistics-answer-grid').addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+
+      createTask();
+      updateStats();
+    })();
+
+    (() => {
+      const state = {
+        mode: 'divisible',
+        level: 1,
+        effectiveMode: 'divisible',
+        answer: '',
+        prompt: '',
+        correct: 0,
+        attempts: 0,
+        streak: 0,
+        locked: false
+      };
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = values => values[randomInt(0, values.length - 1)];
+      const gcdValues = (a, b) => b === 0 ? Math.abs(a) : gcdValues(b, a % b);
+      const lcmValues = (a, b) => (a * b) / gcdValues(a, b);
+      const isPrimeNumber = value => {
+        if (value < 2) return false;
+        for (let divisor = 2; divisor * divisor <= value; divisor++) {
+          if (value % divisor === 0) return false;
+        }
+        return true;
+      };
+      const factorize = value => {
+        const factors = [];
+        let rest = value;
+        for (let divisor = 2; divisor * divisor <= rest;) {
+          if (rest % divisor === 0) {
+            factors.push(divisor);
+            rest /= divisor;
+          } else {
+            divisor++;
+          }
+        }
+        if (rest > 1) factors.push(rest);
+        return factors;
+      };
+
+      function updateStats() {
+        document.getElementById('divisibility-correct').textContent = state.correct;
+        document.getElementById('divisibility-attempts').textContent = state.attempts;
+        document.getElementById('divisibility-streak').textContent = state.streak;
+        const rate = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
+        document.getElementById('divisibility-rate').textContent = `${rate} %`;
+      }
+
+      function createTask() {
+        state.locked = false;
+        state.effectiveMode = state.mode === 'mixed'
+          ? pick(['divisible', 'prime', 'divisors', 'factorization', 'gcd', 'lcm'])
+          : state.mode;
+
+        if (state.effectiveMode === 'divisible') {
+          const divisor = state.level === 1
+            ? pick([2, 5, 10])
+            : state.level === 2
+              ? pick([3, 4, 6, 9])
+              : pick([6, 7, 8, 9, 11, 12]);
+          const max = state.level === 1 ? 100 : state.level === 2 ? 300 : 1000;
+          const number = randomInt(20, max);
+          state.prompt = `Ist ${number} durch ${divisor} teilbar?`;
+          state.answer = number % divisor === 0 ? 'ja' : 'nein';
+        } else if (state.effectiveMode === 'prime') {
+          const max = state.level === 1 ? 50 : state.level === 2 ? 150 : 500;
+          const number = randomInt(state.level === 1 ? 10 : 20, max);
+          state.prompt = `Ist ${number} eine Primzahl?`;
+          state.answer = isPrimeNumber(number) ? 'ja' : 'nein';
+        } else if (state.effectiveMode === 'divisors') {
+          const max = state.level === 1 ? 60 : state.level === 2 ? 120 : 300;
+          const number = randomInt(state.level === 1 ? 12 : 20, max);
+          const divisors = [];
+          for (let divisor = 1; divisor <= number; divisor++) {
+            if (number % divisor === 0) divisors.push(divisor);
+          }
+          state.prompt = `Nenne alle Teiler von ${number}.`;
+          state.answer = divisors.join(',');
+        } else if (state.effectiveMode === 'factorization') {
+          const max = state.level === 1 ? 100 : state.level === 2 ? 300 : 1000;
+          const number = randomInt(state.level === 1 ? 12 : 20, max);
+          state.prompt = `Zerlege ${number} in Primfaktoren.`;
+          state.answer = factorize(number).join(',');
+        } else if (state.effectiveMode === 'gcd') {
+          const max = state.level === 1 ? 50 : state.level === 2 ? 100 : 300;
+          const a = randomInt(12, max);
+          const b = randomInt(12, max);
+          state.prompt = `Bestimme den größten gemeinsamen Teiler von ${a} und ${b}.`;
+          state.answer = String(gcdValues(a, b));
+        } else {
+          const max = state.level === 1 ? 30 : state.level === 2 ? 60 : 150;
+          const a = randomInt(4, max);
+          const b = randomInt(4, max);
+          state.prompt = `Bestimme das kleinste gemeinsame Vielfache von ${a} und ${b}.`;
+          state.answer = String(lcmValues(a, b));
+        }
+
+        document.getElementById('divisibility-prompt').textContent = state.prompt;
+        document.getElementById('divisibility-answer').value = '';
+        document.getElementById('divisibility-feedback').textContent = '';
+        document.getElementById('divisibility-feedback').className = 'divisibility-feedback';
+        document.getElementById('divisibility-level-info').textContent =
+          state.level === 1 ? 'Stufe 1: Zahlen bis 100' :
+          state.level === 2 ? 'Stufe 2: Zahlen bis 300' :
+          'Stufe 3: Zahlen bis 1000';
+      }
+
+      function normalizeList(value) {
+        return value
+          .trim()
+          .toLowerCase()
+          .replace(/[×·x*]/g, ',')
+          .replace(/\s*[,;]\s*/g, ',')
+          .replace(/^\,+|\,+$/g, '')
+          .split(',')
+          .map(part => part.trim())
+          .filter(Boolean)
+          .sort((a, b) => {
+            const na = Number(a);
+            const nb = Number(b);
+            return Number.isFinite(na) && Number.isFinite(nb) ? na - nb : a.localeCompare(b);
+          })
+          .join(',');
+      }
+
+      function checkAnswer() {
+        if (state.locked) return;
+        const raw = document.getElementById('divisibility-answer').value.trim();
+        if (!raw) {
+          document.getElementById('divisibility-feedback').textContent = 'Bitte gib eine Antwort ein.';
+          document.getElementById('divisibility-feedback').className = 'divisibility-feedback bad';
+          return;
+        }
+        let correct = false;
+        if (['divisible', 'prime'].includes(state.effectiveMode)) {
+          correct = raw.toLowerCase() === state.answer;
+        } else if (['divisors', 'factorization'].includes(state.effectiveMode)) {
+          correct = normalizeList(raw) === normalizeList(state.answer);
+        } else {
+          correct = raw.replace(/\s/g, '') === state.answer;
+        }
+        const feedback = document.getElementById('divisibility-feedback');
+        const solution = ['divisors', 'factorization'].includes(state.effectiveMode)
+          ? state.answer.replace(/,/g, ' · ')
+          : state.answer;
+        state.locked = true;
+        state.attempts++;
+        if (correct) state.correct++;
+        state.streak = correct ? state.streak + 1 : 0;
+        updateStats();
+        feedback.className = `divisibility-feedback ${correct ? 'good' : 'bad'}`;
+        feedback.textContent = correct
+          ? `Richtig! Lösung: ${solution}`
+          : `Nicht ganz richtig. Lösung: ${solution}`;
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('divisibility', {
+            task: state.prompt,
+            answer: raw,
+            solution,
+            correct
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-divisibility-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.mode = button.dataset.divisibilityMode;
+          document.querySelectorAll('[data-divisibility-mode]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      document.querySelectorAll('[data-divisibility-level]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.level = Number(button.dataset.divisibilityLevel);
+          document.querySelectorAll('[data-divisibility-level]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      document.getElementById('divisibility-check').addEventListener('click', checkAnswer);
+      document.getElementById('divisibility-next').addEventListener('click', createTask);
+      document.getElementById('divisibility-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        updateStats();
+        document.getElementById('divisibility-feedback').textContent = '';
+        document.getElementById('divisibility-feedback').className = 'divisibility-feedback';
+      });
+      document.getElementById('divisibility-answer').addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      createTask();
+      updateStats();
+    })();
+    (() => {
+      const state = {
+        mode: 'percent-of',
+        level: 1,
+        percent: 25,
+        base: 200,
+        percentValue: 50,
+        effectiveMode: 'percent-of',
+        expected: 50,
+        targetOld: false,
+        givenPrice: 200,
+        correct: 0,
+        attempts: 0,
+        streak: 0,
+        locked: false
+      };
+
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = values => values[randomInt(0, values.length - 1)];
+      const formatNumber = value => new Intl.NumberFormat('de-DE', {
+        maximumFractionDigits: 2,
+        useGrouping: false
+      }).format(value);
+      const parseNumber = value => {
+        if (typeof value !== 'string') return null;
+        const normalized = value.trim().replace(/\s/g, '').replace(',', '.');
+        if (!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return null;
+        const parsed = Number(normalized);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+
+      function updateStats() {
+        document.getElementById('percentages-correct').textContent = state.correct;
+        document.getElementById('percentages-attempts').textContent = state.attempts;
+        document.getElementById('percentages-streak').textContent = state.streak;
+        const rate = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
+        document.getElementById('percentages-rate').textContent = `${rate} %`;
+      }
+
+      function createTask() {
+        state.locked = false;
+        if (state.level === 1) {
+          state.percent = pick([10, 20, 25, 50, 75]);
+          state.base = randomInt(1, 10) * 100;
+        } else if (state.level === 2) {
+          state.percent = randomInt(1, 8) * 5;
+          state.base = randomInt(8, 50) * 10;
+        } else {
+          state.percent = pick([12, 12.5, 15, 17.5, 22.5, 32, 37.5, 45]);
+          state.base = randomInt(12, 96) * 10;
+        }
+        state.percentValue = state.base * state.percent / 100;
+        state.effectiveMode = state.mode === 'mixed'
+          ? pick(['percent-of', 'base', 'rate', 'discount', 'increase'])
+          : state.mode;
+        state.targetOld = randomInt(0, 1) === 0;
+
+        const prompt = document.getElementById('percentages-prompt');
+        if (state.effectiveMode === 'percent-of') {
+          prompt.textContent = `${formatNumber(state.percent)} % von ${formatNumber(state.base)} € sind … €`;
+          state.expected = state.percentValue;
+        } else if (state.effectiveMode === 'base') {
+          prompt.textContent = `${formatNumber(state.percent)} % sind ${formatNumber(state.percentValue)} €. Wie viel ist das Ganze?`;
+          state.expected = state.base;
+        } else if (state.effectiveMode === 'rate') {
+          prompt.textContent = `${formatNumber(state.percentValue)} € von ${formatNumber(state.base)} € sind … %`;
+          state.expected = state.percent;
+        } else if (state.effectiveMode === 'discount') {
+          const newPrice = state.base * (1 - state.percent / 100);
+          if (state.targetOld) {
+            prompt.textContent = `Nach einem Rabatt von ${formatNumber(state.percent)} % kostet ein Artikel ${formatNumber(newPrice)} €. Wie viel kostete der Artikel vorher?`;
+            state.expected = state.base;
+            state.givenPrice = newPrice;
+          } else {
+            prompt.textContent = `Ein Artikel kostet ${formatNumber(state.base)} €. Auf den Artikel gibt es ${formatNumber(state.percent)} % Rabatt. Wie viel kostet der Artikel mit Rabatt?`;
+            state.expected = newPrice;
+            state.givenPrice = state.base;
+          }
+        } else {
+          const newPrice = state.base * (1 + state.percent / 100);
+          if (state.targetOld) {
+            prompt.textContent = `Nach einer Preiserhöhung von ${formatNumber(state.percent)} % kostet ein Artikel ${formatNumber(newPrice)} €. Wie viel kostete der Artikel vorher?`;
+            state.expected = state.base;
+            state.givenPrice = newPrice;
+          } else {
+            prompt.textContent = `Ein Artikel kostet ${formatNumber(state.base)} €. Der Artikel wird um ${formatNumber(state.percent)} % teurer. Wie viel kostet der Artikel mit Preiserhöhung?`;
+            state.expected = newPrice;
+            state.givenPrice = state.base;
+          }
+        }
+
+        document.getElementById('percentages-unit').textContent =
+          state.effectiveMode === 'rate' ? '%' : '€';
+        document.getElementById('percentages-answer').value = '';
+        document.getElementById('percentages-feedback').textContent = '';
+        document.getElementById('percentages-feedback').className = 'percentages-feedback';
+
+        const stripPercent = state.mode === 'rate'
+          ? state.percent
+          : state.percent;
+        const clamped = Math.max(0, Math.min(100, stripPercent));
+        document.getElementById('percentages-strip-fill').style.width = `${clamped}%`;
+        document.getElementById('percentages-strip-marker').style.left = `${clamped}%`;
+        document.getElementById('percentages-marker-percent').textContent =
+          state.effectiveMode === 'rate' ? '… %' : `${formatNumber(state.percent)} %`;
+        document.getElementById('percentages-marker-euro').textContent =
+          ['percent-of', 'discount', 'increase'].includes(state.effectiveMode)
+            ? state.targetOld
+              ? `${formatNumber(state.givenPrice)} €`
+              : '… €'
+            : state.effectiveMode === 'base'
+              ? `${formatNumber(state.percentValue)} €`
+              : state.effectiveMode === 'rate'
+                ? `${formatNumber(state.percentValue)} €`
+                : `${formatNumber(state.expected)} €`;
+        document.getElementById('percentages-euro-labels').innerHTML =
+          state.effectiveMode === 'percent-of'
+            ? [0, .25, .5, .75, 1].map(factor =>
+                `<span>${formatNumber(state.base * factor)} €</span>`
+              ).join('')
+            : state.effectiveMode === 'base'
+              ? [0, '?', '?', '?', '?'].map((value, index) =>
+                  `<span>${index === 0 ? '0 €' : `${value} €`}</span>`
+                ).join('')
+              : state.effectiveMode === 'discount' || state.effectiveMode === 'increase'
+                ? [0, .25, .5, .75, 1].map(factor =>
+                    `<span>${formatNumber(state.base * factor)} €</span>`
+                  ).join('')
+                : [0, .25, .5, .75, 1].map(factor =>
+                    `<span>${formatNumber(state.base * factor)} €</span>`
+                ).join('');
+        document.getElementById('percentages-level-info').textContent =
+          state.level === 1 ? 'Stufe 1: einfache Prozentsätze' :
+          state.level === 2 ? 'Stufe 2: Prozentsätze in Fünfer-Schritten' :
+          'Stufe 3: Dezimalwerte und schwierigere Prozentsätze';
+      }
+
+      function checkAnswer() {
+        if (state.locked) return;
+        const answer = parseNumber(document.getElementById('percentages-answer').value);
+        const feedback = document.getElementById('percentages-feedback');
+        if (answer === null) {
+          feedback.textContent = 'Bitte gib eine Zahl ein.';
+          feedback.className = 'percentages-feedback bad';
+          return;
+        }
+        const expected = state.expected;
+        const correct = Math.abs(answer - expected) < 0.005;
+        const solution = `${formatNumber(expected)} ${state.effectiveMode === 'rate' ? '%' : '€'}`;
+        state.locked = true;
+        state.attempts++;
+        if (correct) state.correct++;
+        state.streak = correct ? state.streak + 1 : 0;
+        updateStats();
+        feedback.className = `percentages-feedback ${correct ? 'good' : 'bad'}`;
+        feedback.textContent = correct
+          ? `Richtig! Lösung: ${solution}`
+          : `Nicht ganz richtig. Lösung: ${solution}`;
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('percentages', {
+            task: document.getElementById('percentages-prompt').textContent,
+            answer: `${formatNumber(answer)} ${state.effectiveMode === 'rate' ? '%' : '€'}`,
+            solution,
+            correct
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-percentages-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.mode = button.dataset.percentagesMode;
+          document.querySelectorAll('[data-percentages-mode]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      document.querySelectorAll('[data-percentages-level]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.level = Number(button.dataset.percentagesLevel);
+          document.querySelectorAll('[data-percentages-level]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      document.getElementById('percentages-strip-toggle').addEventListener('change', event => {
+        document.getElementById('percentages-strip').hidden = !event.target.checked;
+      });
+      document.getElementById('percentages-check').addEventListener('click', checkAnswer);
+      document.getElementById('percentages-next').addEventListener('click', createTask);
+      document.getElementById('percentages-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        updateStats();
+        document.getElementById('percentages-feedback').textContent = '';
+        document.getElementById('percentages-feedback').className = 'percentages-feedback';
+      });
+      document.getElementById('percentages-answer').addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      createTask();
+      updateStats();
+    })();
+
+    (() => {
+      const categories = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const state = {
+        mode: 'read',
+        level: 1,
+        values: [],
+        activeCategories: [],
+        entryValues: [],
+        maxValue: 20,
+        targetIndex: 0,
+        draggingIndex: null,
+        dragOffsetY: 0,
+        correct: 0,
+        attempts: 0,
+        streak: 0,
+        locked: false
+      };
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const chartEl = document.getElementById('diagrams-chart');
+      const promptEl = document.getElementById('diagrams-prompt');
+      const tableWrapEl = document.getElementById('diagrams-table-wrap');
+      const tableBodyEl = document.getElementById('diagrams-table-body');
+      const workspaceEl = document.getElementById('diagrams-workspace');
+      const readAnswerEl = document.getElementById('diagrams-answer');
+      const feedbackEl = document.getElementById('diagrams-feedback');
+      const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const chartGeometry = { left: 58, right: 584, top: 28, bottom: 304 };
+
+      function updateStats() {
+        document.getElementById('diagrams-correct').textContent = state.correct;
+        document.getElementById('diagrams-attempts').textContent = state.attempts;
+        document.getElementById('diagrams-streak').textContent = state.streak;
+        const rate = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
+        document.getElementById('diagrams-rate').textContent = `${rate} %`;
+      }
+
+      function updateEntryBar(index) {
+        const bar = chartEl.querySelector(`.chart-bar[data-chart-index="${index}"]`);
+        if (!bar) return;
+        const value = state.entryValues[index];
+        const plotHeight = chartGeometry.bottom - chartGeometry.top;
+        const barHeight = Math.max(8, (value / state.maxValue) * plotHeight);
+        bar.setAttribute('y', String(chartGeometry.bottom - barHeight));
+        bar.setAttribute('height', String(barHeight));
+        bar.setAttribute('aria-valuenow', String(value));
+        bar.setAttribute('aria-valuetext', `${value} von ${state.maxValue}`);
+      }
+
+      function getSvgY(clientY) {
+        const bounds = chartEl.getBoundingClientRect();
+        return (clientY - bounds.top) * 360 / bounds.height;
+      }
+
+      function setEntryValue(index, value) {
+        state.entryValues[index] = Math.max(0, Math.min(state.maxValue, value));
+        updateEntryBar(index);
+      }
+
+      function renderChart(values, interactive = false) {
+        chartEl.replaceChildren();
+        chartEl.classList.toggle('is-wide-range', state.maxValue > 20);
+        const title = document.createElementNS(svgNamespace, 'title');
+        title.textContent = state.mode === 'read'
+          ? `Säulendiagramm zum Ablesen von Werten, y-Achse von 0 bis ${state.maxValue} in Zweierschritten`
+          : `Säulendiagramm zum Eintragen der Tabellenwerte, y-Achse von 0 bis ${state.maxValue} in Zweierschritten`;
+        chartEl.appendChild(title);
+        chartEl.setAttribute('aria-label', title.textContent);
+
+        const { left, right, top, bottom } = chartGeometry;
+        const plotHeight = bottom - top;
+        for (let value = 0; value <= state.maxValue; value += 2) {
+          const y = bottom - plotHeight * value / state.maxValue;
+          const major = value === 0 || value % 10 === 0;
+          const line = document.createElementNS(svgNamespace, 'line');
+          line.setAttribute('x1', left);
+          line.setAttribute('x2', right);
+          line.setAttribute('y1', y);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', value === 0 ? '#334155' : major ? '#94a3b8' : '#dbe2ea');
+          line.setAttribute('stroke-width', value === 0 ? '2' : major ? '1.4' : '1');
+          chartEl.appendChild(line);
+
+          const label = document.createElementNS(svgNamespace, 'text');
+          label.classList.add('tick-label');
+          label.classList.add(major ? 'tick-label-major' : 'tick-label-minor');
+          label.setAttribute('x', left - 11);
+          label.setAttribute('y', y + 4);
+          label.setAttribute('text-anchor', 'end');
+          label.dataset.tickValue = String(value);
+          label.textContent = String(value);
+          chartEl.appendChild(label);
+        }
+
+        const axisTitle = document.createElementNS(svgNamespace, 'text');
+        axisTitle.setAttribute('class', 'axis-title');
+        axisTitle.setAttribute('x', left);
+        axisTitle.setAttribute('y', 16);
+        axisTitle.textContent = 'Anzahl';
+        chartEl.appendChild(axisTitle);
+
+        const cellWidth = (right - left) / state.activeCategories.length;
+        state.activeCategories.forEach((category, index) => {
+          const value = values[index];
+          const barWidth = cellWidth * 0.56;
+          if (interactive) {
+            const hitArea = document.createElementNS(svgNamespace, 'rect');
+            hitArea.setAttribute('x', left + cellWidth * index + cellWidth * 0.08);
+            hitArea.setAttribute('y', top);
+            hitArea.setAttribute('width', cellWidth * 0.84);
+            hitArea.setAttribute('height', plotHeight);
+            hitArea.classList.add('chart-hit-area');
+            hitArea.dataset.chartIndex = String(index);
+            hitArea.setAttribute('aria-hidden', 'true');
+            chartEl.appendChild(hitArea);
+          }
+          if (Number.isFinite(value)) {
+            const bar = document.createElementNS(svgNamespace, 'rect');
+            const barHeight = Math.max(interactive ? 8 : 0, (value / state.maxValue) * plotHeight);
+            bar.setAttribute('x', left + cellWidth * index + (cellWidth - barWidth) / 2);
+            bar.setAttribute('y', bottom - barHeight);
+            bar.setAttribute('width', barWidth);
+            bar.setAttribute('height', barHeight);
+            bar.setAttribute('fill', '#4b89f4');
+            if (interactive) {
+              bar.classList.add('chart-bar');
+              bar.dataset.chartIndex = String(index);
+              bar.setAttribute('role', 'slider');
+              bar.setAttribute('tabindex', '0');
+              bar.setAttribute('aria-label', `Wert für Kategorie ${category}`);
+              bar.setAttribute('aria-orientation', 'vertical');
+              bar.setAttribute('aria-valuemin', '0');
+              bar.setAttribute('aria-valuemax', String(state.maxValue));
+              bar.setAttribute('aria-valuenow', String(value));
+              bar.setAttribute('aria-valuetext', `${value} von ${state.maxValue}`);
+            }
+            chartEl.appendChild(bar);
+          }
+          const label = document.createElementNS(svgNamespace, 'text');
+          label.setAttribute('x', left + cellWidth * (index + 0.5));
+          label.setAttribute('y', bottom + 24);
+          label.setAttribute('text-anchor', 'middle');
+          label.textContent = category;
+          chartEl.appendChild(label);
+        });
+      }
+
+      function renderTable() {
+        tableBodyEl.replaceChildren();
+        state.activeCategories.forEach((category, index) => {
+          const row = document.createElement('tr');
+          const categoryCell = document.createElement('td');
+          categoryCell.textContent = category;
+          const valueCell = document.createElement('td');
+          valueCell.textContent = String(state.values[index]);
+          row.append(categoryCell, valueCell);
+          tableBodyEl.appendChild(row);
+        });
+      }
+
+      function createTask() {
+        state.locked = false;
+        state.maxValue = state.level === 1 ? 20 : 50;
+        state.activeCategories = categories.slice(0, state.level === 1 ? 5 : 6);
+        state.values = state.activeCategories.map(() => randomInt(1, state.maxValue));
+        state.entryValues = state.activeCategories.map(() => 0);
+        state.targetIndex = randomInt(0, state.activeCategories.length - 1);
+        document.getElementById('diagrams-level-info').textContent =
+          `Stufe ${state.level}: Werte bis ${state.maxValue}`;
+        tableWrapEl.hidden = state.mode !== 'enter';
+        document.getElementById('diagrams-read-answer').hidden = state.mode !== 'read';
+        workspaceEl.classList.toggle('is-read', state.mode === 'read');
+        promptEl.textContent = state.mode === 'read'
+          ? `Wie viele sind es bei Kategorie ${state.activeCategories[state.targetIndex]}?`
+          : 'Ziehe die Säulen auf die Tabellenwerte.';
+        renderTable();
+        renderChart(state.mode === 'read' ? state.values : state.entryValues, state.mode === 'enter');
+        readAnswerEl.value = '';
+        readAnswerEl.disabled = false;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'diagrams-feedback';
+      }
+
+      function checkAnswer() {
+        if (state.locked) return;
+        let correct = false;
+        let answer;
+        let solution;
+        if (state.mode === 'read') {
+          const value = readAnswerEl.value.trim() ? Number(readAnswerEl.value) : NaN;
+          if (!Number.isInteger(value)) {
+            feedbackEl.textContent = 'Bitte gib einen ganzen Zahlenwert ein.';
+            feedbackEl.className = 'diagrams-feedback bad';
+            return;
+          }
+          correct = value === state.values[state.targetIndex];
+          answer = readAnswerEl.value.trim();
+          solution = String(state.values[state.targetIndex]);
+        } else {
+          correct = state.entryValues.every((value, index) => value === state.values[index]);
+          answer = state.activeCategories.map((category, index) => `${category}: ${state.entryValues[index]}`).join(', ');
+          solution = state.activeCategories.map((category, index) => `${category}: ${state.values[index]}`).join(', ');
+        }
+
+        state.locked = true;
+        state.attempts++;
+        if (correct) state.correct++;
+        state.streak = correct ? state.streak + 1 : 0;
+        updateStats();
+        feedbackEl.className = `diagrams-feedback ${correct ? 'good' : 'bad'}`;
+        feedbackEl.textContent = correct
+          ? `Richtig! Lösung: ${solution}`
+          : `Nicht ganz richtig. Lösung: ${solution}`;
+        if (typeof window.addTrainerHistory === 'function') {
+          window.addTrainerHistory('diagrams', {
+            task: promptEl.textContent,
+            answer,
+            solution,
+            correct
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-diagrams-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.mode = button.dataset.diagramsMode;
+          document.querySelectorAll('[data-diagrams-mode]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      document.querySelectorAll('[data-diagrams-level]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.level = Number(button.dataset.diagramsLevel);
+          document.querySelectorAll('[data-diagrams-level]').forEach(candidate =>
+            candidate.classList.toggle('active', candidate === button)
+          );
+          createTask();
+        });
+      });
+      chartEl.addEventListener('pointerdown', event => {
+        const target = event.target.closest('[data-chart-index]');
+        if (!target || state.mode !== 'enter' || state.locked) return;
+        event.preventDefault();
+        state.draggingIndex = Number(target.dataset.chartIndex);
+        const valueTop = chartGeometry.bottom -
+          (state.entryValues[state.draggingIndex] / state.maxValue) * (chartGeometry.bottom - chartGeometry.top);
+        const pointerY = getSvgY(event.clientY);
+        const hitArea = target.classList.contains('chart-hit-area');
+        state.dragOffsetY = hitArea ? 0 : pointerY - valueTop;
+        if (hitArea) {
+          setEntryValue(
+            state.draggingIndex,
+            Math.round((chartGeometry.bottom - pointerY) /
+              (chartGeometry.bottom - chartGeometry.top) * state.maxValue)
+          );
+        } else {
+          target.focus();
+        }
+        target.setPointerCapture(event.pointerId);
+      });
+      chartEl.addEventListener('pointermove', event => {
+        if (state.draggingIndex === null || state.locked) return;
+        const barTop = getSvgY(event.clientY) - state.dragOffsetY;
+        const value = Math.round(
+          (chartGeometry.bottom - barTop) /
+          (chartGeometry.bottom - chartGeometry.top) * state.maxValue
+        );
+        setEntryValue(state.draggingIndex, value);
+      });
+      chartEl.addEventListener('pointerup', () => {
+        state.draggingIndex = null;
+      });
+      chartEl.addEventListener('pointercancel', () => {
+        state.draggingIndex = null;
+      });
+      chartEl.addEventListener('keydown', event => {
+        const bar = event.target.closest('.chart-bar[data-chart-index]');
+        if (!bar || state.mode !== 'enter' || state.locked) return;
+        const index = Number(bar.dataset.chartIndex);
+        let value = state.entryValues[index];
+        if (event.key === 'ArrowUp' || event.key === 'ArrowRight') value++;
+        else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') value--;
+        else if (event.key === 'Home') value = 0;
+        else if (event.key === 'End') value = state.maxValue;
+        else return;
+        event.preventDefault();
+        setEntryValue(index, value);
+      });
+      document.getElementById('diagrams-check').addEventListener('click', checkAnswer);
+      document.getElementById('diagrams-next').addEventListener('click', createTask);
+      readAnswerEl.addEventListener('keydown', event => {
+        if (event.key === 'Enter') checkAnswer();
+      });
+      document.getElementById('diagrams-reset').addEventListener('click', () => {
+        state.correct = 0;
+        state.attempts = 0;
+        state.streak = 0;
+        updateStats();
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'diagrams-feedback';
+      });
+      createTask();
+      updateStats();
+    })();
+
+    (() => {
       const storagePrefix = 'mathTrainerHistory:';
 
       function readHistory(panelId) {
@@ -6630,6 +9080,12 @@
             const amount = panel.querySelector('#conversion-expression')?.textContent.trim();
             return amount ? `Umrechnung: ${amount}` : 'Umrechnungsaufgabe';
           }
+          case 'statistics':
+            return `Statistik: ${panel.querySelector('#statistics-values')?.textContent.trim().replace(/\s+/g, ', ') || ''}`;
+          case 'percentages':
+            return panel.querySelector('#percentages-prompt')?.textContent.trim() || 'Prozentrechnungsaufgabe';
+          case 'divisibility':
+            return panel.querySelector('#divisibility-prompt')?.textContent.trim() || 'Teilbarkeitsaufgabe';
         }
         const selectors = ['[id="task"]', '[id$="-task"]', '[id$="-prompt"]', '[id$="-question"]'];
         for (const selector of selectors) {
@@ -6715,7 +9171,7 @@
           renderHistory(panel, panel.id);
           return;
         }
-        if (['number-order', 'linear-functions', 'quadratic-functions', 'conversion'].includes(panel.id)) return;
+        if (['number-order', 'statistics', 'linear-functions', 'quadratic-functions', 'conversion', 'divisibility', 'diagrams'].includes(panel.id)) return;
         const text = button.textContent.trim();
         if (!/Prüfen|Prüfe|Kontrollieren|check/i.test(text)) return;
         const checkedTask = findTaskText(panel);
@@ -6747,13 +9203,14 @@
         if (!target.matches('input')) return;
         const panel = target.closest('.app-panel');
         if (!panel || panel.id === 'matheband') return;
+        if (panel.id === 'diagrams') return;
         const checkedTask = findTaskText(panel);
         window.setTimeout(() => {
           const feedback = findFeedback(panel);
           if (!feedback) return;
           if (/^Bitte gib|^Wähle zuerst|^Stelle zuerst/i.test(feedback)) return;
 
-          if (!['number-order', 'linear-functions', 'quadratic-functions', 'conversion'].includes(panel.id)) {
+          if (!['number-order', 'statistics', 'linear-functions', 'quadratic-functions', 'conversion', 'divisibility', 'diagrams'].includes(panel.id)) {
             const good = !!panel.querySelector('.good') || /richtig|korrekt|gelöst/i.test(feedback);
             const bad = /nicht richtig|falsch|leider|falsche|fehler/i.test(feedback);
             const correct = bad ? false : good;
